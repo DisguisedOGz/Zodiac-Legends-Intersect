@@ -1047,19 +1047,19 @@ public static partial class Strings
     public partial struct ClassEditor
     {
 
-        public static LocalizedString abilitypowerboost = @"Ability Pwr (+{00}):";
+        public static LocalizedString abilitypowerboost = @"Intelligence (+{00}):";
 
         public static LocalizedString addsprite = @"Add Sprite";
 
         public static LocalizedString addspell = @"Add Spell";
 
-        public static LocalizedString armorboost = @"Armor (+{00}):";
+        public static LocalizedString armorboost = @"Stamina (+{00}):";
 
         public static LocalizedString attackanimation = @"Extra Attack Animation:";
 
         public static LocalizedString AttackSpriteOverride = @"Sprite Attack Animation:";
 
-        public static LocalizedString attackboost = @"Attack (+{00}):";
+        public static LocalizedString attackboost = @"Strength (+{00}):";
 
         public static LocalizedString attackspeed = @"Attack Speed";
 
@@ -1073,23 +1073,27 @@ public static partial class Strings
 
         public static LocalizedString attackspeedvalue = @"Value:";
 
-        public static LocalizedString baseabilitypower = @"Ability Pwr:";
+        public static LocalizedString baseabilitypower = @"Intelligence:";
 
-        public static LocalizedString basearmor = @"Armor:";
+        public static LocalizedString basearmor = @"Stamina:";
 
-        public static LocalizedString baseattack = @"Attack:";
+        public static LocalizedString baseattack = @"Strength:";
 
         public static LocalizedString basedamage = @"Base Damage:";
 
         public static LocalizedString basehp = @"HP:";
 
-        public static LocalizedString basemagicresist = @"Magic Resist:";
+        public static LocalizedString basemagicresist = @"Spirit:";
 
         public static LocalizedString basemp = @"Mana:";
 
         public static LocalizedString basepoints = @"Points:";
 
-        public static LocalizedString basespeed = @"Speed:";
+        public static LocalizedString basespeed = @"Dexterity:";
+
+        public static LocalizedString baseenergy = @"Energy:";
+
+        public static LocalizedString baseluck = @"Luck:";
 
         public static LocalizedString basestats = @"Base Stats:";
 
@@ -1162,7 +1166,7 @@ public static partial class Strings
 
         public static LocalizedString locked = @"Class Locked";
 
-        public static LocalizedString magicresistboost = @"Magic Resist (+{00}):";
+        public static LocalizedString magicresistboost = @"Spirit (+{00}):";
 
         public static LocalizedString male = @"Male";
 
@@ -1215,7 +1219,9 @@ Tick timer saved in server config.json.";
 
         public static LocalizedString spawnpoint = @"Spawn Point";
 
-        public static LocalizedString speedboost = @"Speed (+{00}):";
+        public static LocalizedString speedboost = @"Dexterity (+{00}):";
+
+        public static LocalizedString luckboost = @"Luck (+{00}):";
 
         public static LocalizedString spell = @"Spell:";
 
@@ -1280,17 +1286,19 @@ Tick timer saved in server config.json.";
 
         public static Dictionary<int, LocalizedString> stats = new Dictionary<int, LocalizedString>
         {
-            {0, @"Attack"},
-            {1, @"Ability Power"},
-            {2, @"Defense"},
-            {3, @"Magic Resist"},
-            {4, @"Speed"},
+            {0, @"Strength"},
+            {1, @"Dexterity"},
+            {2, @"Intelligence"},
+            {3, @"Stamina"},
+            {4, @"Spirit"},
+            {5, @"Luck"},
         };
 
         public static Dictionary<int, LocalizedString> vitals = new Dictionary<int, LocalizedString>
         {
             {0, @"Health"},
             {1, @"Mana"},
+            {2, @"Energy"},
         };
 
     }
@@ -3674,7 +3682,7 @@ Tick timer saved in server config.json.";
     public partial struct ItemEditor
     {
 
-        public static LocalizedString abilitypowerbonus = @"Ability Pwr:";
+        public static LocalizedString abilitypowerbonus = @"Intelligence:";
 
         [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
         public static LocalizedString AddBonusEffect = @"Add";
@@ -3683,7 +3691,7 @@ Tick timer saved in server config.json.";
 
         public static LocalizedString attackanimation = @"Extra Attack Animation:";
 
-        public static LocalizedString attackbonus = @"Attack:";
+        public static LocalizedString attackbonus = @"Strength:";
 
         public static LocalizedString attackspeed = @"Attack Speed";
 
@@ -3793,7 +3801,7 @@ Tick timer saved in server config.json.";
 
         public static LocalizedString damagetype = @"Damage Type:";
 
-        public static LocalizedString defensebonus = @"Defense:";
+        public static LocalizedString defensebonus = @"Stamina:";
 
         public static LocalizedString delete = @"Delete Item";
 
@@ -3857,11 +3865,13 @@ Tick timer saved in server config.json.";
 
         public static LocalizedString items = @"Items";
 
-        public static LocalizedString magicresistbonus = @"Magic Resist:";
+        public static LocalizedString magicresistbonus = @"Spirit:";
 
         public static LocalizedString malepaperdoll = @"Male Paperdoll:";
 
         public static LocalizedString mana = @"Mana:";
+
+        public static LocalizedString energy = @"Energy:";
 
         public static LocalizedString regen = @"Regen";
 
@@ -3928,7 +3938,9 @@ Tick timer saved in server config.json.";
 
         public static LocalizedString slot = @"Equipment Slot:";
 
-        public static LocalizedString speedbonus = @"Speed:";
+        public static LocalizedString speedbonus = @"Dexterity:";
+
+        public static LocalizedString luckbonus = @"Luck:";
 
         public static LocalizedString spell = @"Spell:";
 
@@ -4460,7 +4472,7 @@ Tick timer saved in server config.json.";
     public partial struct NpcEditor
     {
 
-        public static LocalizedString abilitypower = @"Ability Pwr:";
+        public static LocalizedString abilitypower = @"Intelligence:";
 
         public static LocalizedString addhostility = @"Add";
 
@@ -4468,7 +4480,7 @@ Tick timer saved in server config.json.";
 
         public static LocalizedString aggressive = @"Aggressive";
 
-        public static LocalizedString attack = @"Attack:";
+        public static LocalizedString attack = @"Strength:";
 
         public static LocalizedString attackallies = @"Attack Allies?";
 
@@ -4508,7 +4520,7 @@ Tick timer saved in server config.json.";
 
         public static LocalizedString damagetype = @"Damage Type:";
 
-        public static LocalizedString defense = @"Defense:";
+        public static LocalizedString defense = @"Stamina:";
 
         public static LocalizedString delete = @"Delete Npc";
 
@@ -4568,9 +4580,11 @@ Tick timer saved in server config.json.";
 
         public static LocalizedString individualizedloot = @"Spawn loot for all attackers?";
 
-        public static LocalizedString magicresist = @"Magic Resist:";
+        public static LocalizedString magicresist = @"Spirit:";
 
         public static LocalizedString mana = @"Mana:";
+
+        public static LocalizedString energy = @"Energy:";
 
         public static LocalizedString movement = @"Movement";
 
@@ -4631,7 +4645,9 @@ Tick timer saved in server config.json.";
 
         public static LocalizedString spawnduration = @"Spawn Duration: (ms)";
 
-        public static LocalizedString speed = @"Speed:";
+        public static LocalizedString speed = @"Dexterity:";
+
+        public static LocalizedString luck = @"Luck:";
 
         public static LocalizedString spell = @"Spell:";
 
@@ -5231,9 +5247,9 @@ Tick timer saved in server config.json.";
     public partial struct SpellEditor
     {
 
-        public static LocalizedString abilitypower = @"Ability Pwr:";
+        public static LocalizedString abilitypower = @"Intelligence:";
 
-        public static LocalizedString attack = @"Attack:";
+        public static LocalizedString attack = @"Strength:";
 
         public static LocalizedString boostduration = @"Stat Boost/Effect Duration";
 
@@ -5284,7 +5300,7 @@ Tick timer saved in server config.json.";
 
         public static LocalizedString dashrange = @"Dash Range (tiles): {00}";
 
-        public static LocalizedString defense = @"Defense:";
+        public static LocalizedString defense = @"Stamina:";
 
         public static LocalizedString delete = @"Delete Spell";
 
@@ -5361,11 +5377,15 @@ Tick timer saved in server config.json.";
         [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
         public static LocalizedString TickAnimation = @"Tick Animation:";
 
-        public static LocalizedString magicresist = @"Magic Resist:";
+        public static LocalizedString magicresist = @"Spirit:";
 
         public static LocalizedString manacost = @"Mana Cost:";
 
+        public static LocalizedString energycost = @"Energy Cost:";
+
         public static LocalizedString mpdamage = @"Mana Damage:";
+
+        public static LocalizedString energydamage = @"Energy Damage:";
 
         public static LocalizedString name = @"Name:";
 
@@ -5392,7 +5412,9 @@ Tick timer saved in server config.json.";
         [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
         public static LocalizedString sortalphabetically = @"Order Alphabetically";
 
-        public static LocalizedString speed = @"Speed:";
+        public static LocalizedString speed = @"Dexterity:";
+
+        public static LocalizedString luck = @"Luck:";
 
         public static LocalizedString spells = @"Spells";
 

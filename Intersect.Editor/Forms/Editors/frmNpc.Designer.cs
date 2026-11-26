@@ -64,11 +64,15 @@ namespace Intersect.Editor.Forms.Editors
             nudMana = new DarkNumericUpDown();
             nudHp = new DarkNumericUpDown();
             nudSpd = new DarkNumericUpDown();
+            nudEnergy = new DarkNumericUpDown();
+            nudLuck = new DarkNumericUpDown();
             nudMR = new DarkNumericUpDown();
             nudDef = new DarkNumericUpDown();
             nudMag = new DarkNumericUpDown();
             nudStr = new DarkNumericUpDown();
             lblSpd = new Label();
+            lblEnergy = new Label();
+            lblLuck = new Label();
             lblMR = new Label();
             lblDef = new Label();
             lblMag = new Label();
@@ -190,6 +194,8 @@ namespace Intersect.Editor.Forms.Editors
             ((System.ComponentModel.ISupportInitialize)nudMana).BeginInit();
             ((System.ComponentModel.ISupportInitialize)nudHp).BeginInit();
             ((System.ComponentModel.ISupportInitialize)nudSpd).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)nudEnergy).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)nudLuck).BeginInit();
             ((System.ComponentModel.ISupportInitialize)nudMR).BeginInit();
             ((System.ComponentModel.ISupportInitialize)nudDef).BeginInit();
             ((System.ComponentModel.ISupportInitialize)nudMag).BeginInit();
@@ -591,11 +597,15 @@ namespace Intersect.Editor.Forms.Editors
             grpStats.Controls.Add(nudMana);
             grpStats.Controls.Add(nudHp);
             grpStats.Controls.Add(nudSpd);
+            grpStats.Controls.Add(nudEnergy);
+            grpStats.Controls.Add(nudLuck);
             grpStats.Controls.Add(nudMR);
             grpStats.Controls.Add(nudDef);
             grpStats.Controls.Add(nudMag);
             grpStats.Controls.Add(nudStr);
             grpStats.Controls.Add(lblSpd);
+            grpStats.Controls.Add(lblEnergy);
+            grpStats.Controls.Add(lblLuck);
             grpStats.Controls.Add(lblMR);
             grpStats.Controls.Add(lblDef);
             grpStats.Controls.Add(lblMag);
@@ -608,7 +618,7 @@ namespace Intersect.Editor.Forms.Editors
             grpStats.Margin = new Padding(4, 3, 4, 3);
             grpStats.Name = "grpStats";
             grpStats.Padding = new Padding(4, 3, 4, 3);
-            grpStats.Size = new Size(241, 246);
+            grpStats.Size = new Size(241, 296);
             grpStats.TabIndex = 15;
             grpStats.TabStop = false;
             grpStats.Text = "Stats:";
@@ -651,6 +661,32 @@ namespace Intersect.Editor.Forms.Editors
             nudHp.TabIndex = 43;
             nudHp.Value = new decimal(new int[] { 0, 0, 0, 0 });
             nudHp.ValueChanged += nudHp_ValueChanged;
+            // 
+            // nudLuck
+            // 
+            nudLuck.BackColor = System.Drawing.Color.FromArgb(69, 73, 74);
+            nudLuck.ForeColor = System.Drawing.Color.Gainsboro;
+            nudLuck.Location = new System.Drawing.Point(15, 240);
+            nudLuck.Margin = new Padding(4, 3, 4, 3);
+            nudLuck.Maximum = new decimal(new int[] { 255, 0, 0, 0 });
+            nudLuck.Name = "nudLuck";
+            nudLuck.Size = new Size(90, 23);
+            nudLuck.TabIndex = 42;
+            nudLuck.Value = new decimal(new int[] { 0, 0, 0, 0 });
+            nudLuck.ValueChanged += nudLuck_ValueChanged;
+            // 
+            // nudEnergy
+            // 
+            nudEnergy.BackColor = System.Drawing.Color.FromArgb(69, 73, 74);
+            nudEnergy.ForeColor = System.Drawing.Color.Gainsboro;
+            nudEnergy.Location = new System.Drawing.Point(122, 240);
+            nudEnergy.Margin = new Padding(4, 3, 4, 3);
+            nudEnergy.Maximum = new decimal(new int[] { 1000000, 0, 0, 0 });
+            nudEnergy.Name = "nudEnergy";
+            nudEnergy.Size = new Size(90, 23);
+            nudEnergy.TabIndex = 42;
+            nudEnergy.Value = new decimal(new int[] { 0, 0, 0, 0 });
+            nudEnergy.ValueChanged += nudEnergy_ValueChanged;
             // 
             // nudSpd
             // 
@@ -717,15 +753,35 @@ namespace Intersect.Editor.Forms.Editors
             nudStr.Value = new decimal(new int[] { 0, 0, 0, 0 });
             nudStr.ValueChanged += nudStr_ValueChanged;
             // 
+            // lblLuck
+            // 
+            lblLuck.AutoSize = true;
+            lblLuck.Location = new System.Drawing.Point(10, 224);
+            lblLuck.Margin = new Padding(2, 0, 2, 0);
+            lblLuck.Name = "lblLuck";
+            lblLuck.Size = new Size(35, 15);
+            lblLuck.TabIndex = 37;
+            lblLuck.Text = "Luck:";
+            // 
+            // lblEnergy
+            // 
+            lblEnergy.AutoSize = true;
+            lblEnergy.Location = new System.Drawing.Point(121, 224);
+            lblEnergy.Margin = new Padding(2, 0, 2, 0);
+            lblEnergy.Name = "lblEnergy";
+            lblEnergy.Size = new Size(46, 15);
+            lblEnergy.TabIndex = 37;
+            lblEnergy.Text = "Energy:";
+            // 
             // lblSpd
             // 
             lblSpd.AutoSize = true;
             lblSpd.Location = new System.Drawing.Point(12, 175);
             lblSpd.Margin = new Padding(2, 0, 2, 0);
             lblSpd.Name = "lblSpd";
-            lblSpd.Size = new Size(75, 15);
+            lblSpd.Size = new Size(57, 15);
             lblSpd.TabIndex = 37;
-            lblSpd.Text = "Move Speed:";
+            lblSpd.Text = "Dexterity:";
             // 
             // lblMR
             // 
@@ -733,9 +789,9 @@ namespace Intersect.Editor.Forms.Editors
             lblMR.Location = new System.Drawing.Point(121, 123);
             lblMR.Margin = new Padding(2, 0, 2, 0);
             lblMR.Name = "lblMR";
-            lblMR.Size = new Size(76, 15);
+            lblMR.Size = new Size(37, 15);
             lblMR.TabIndex = 36;
-            lblMR.Text = "Magic Resist:";
+            lblMR.Text = "Spirit:";
             // 
             // lblDef
             // 
@@ -743,9 +799,9 @@ namespace Intersect.Editor.Forms.Editors
             lblDef.Location = new System.Drawing.Point(10, 123);
             lblDef.Margin = new Padding(2, 0, 2, 0);
             lblDef.Name = "lblDef";
-            lblDef.Size = new Size(44, 15);
+            lblDef.Size = new Size(53, 15);
             lblDef.TabIndex = 35;
-            lblDef.Text = "Armor:";
+            lblDef.Text = "Stamina:";
             // 
             // lblMag
             // 
@@ -753,9 +809,9 @@ namespace Intersect.Editor.Forms.Editors
             lblMag.Location = new System.Drawing.Point(124, 73);
             lblMag.Margin = new Padding(2, 0, 2, 0);
             lblMag.Name = "lblMag";
-            lblMag.Size = new Size(43, 15);
+            lblMag.Size = new Size(71, 15);
             lblMag.TabIndex = 34;
-            lblMag.Text = "Magic:";
+            lblMag.Text = "Intelligence:";
             // 
             // lblStr
             // 
@@ -2173,6 +2229,8 @@ namespace Intersect.Editor.Forms.Editors
             ((System.ComponentModel.ISupportInitialize)nudMana).EndInit();
             ((System.ComponentModel.ISupportInitialize)nudHp).EndInit();
             ((System.ComponentModel.ISupportInitialize)nudSpd).EndInit();
+            ((System.ComponentModel.ISupportInitialize)nudEnergy).EndInit();
+            ((System.ComponentModel.ISupportInitialize)nudLuck).EndInit();
             ((System.ComponentModel.ISupportInitialize)nudMR).EndInit();
             ((System.ComponentModel.ISupportInitialize)nudDef).EndInit();
             ((System.ComponentModel.ISupportInitialize)nudMag).EndInit();
@@ -2268,11 +2326,15 @@ namespace Intersect.Editor.Forms.Editors
         private DarkComboBox cmbHostileNPC;
         private DarkComboBox cmbSpell;
         private DarkNumericUpDown nudSpd;
+        private DarkNumericUpDown nudEnergy;
+        private DarkNumericUpDown nudLuck;
         private DarkNumericUpDown nudMR;
         private DarkNumericUpDown nudDef;
         private DarkNumericUpDown nudMag;
         private DarkNumericUpDown nudStr;
         private System.Windows.Forms.Label lblSpd;
+        private System.Windows.Forms.Label lblEnergy;
+        private System.Windows.Forms.Label lblLuck;
         private System.Windows.Forms.Label lblMR;
         private System.Windows.Forms.Label lblDef;
         private System.Windows.Forms.Label lblMag;

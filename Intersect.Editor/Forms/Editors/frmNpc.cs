@@ -128,6 +128,7 @@ public partial class FrmNpc : EditorForm
         nudDef.Maximum = Options.Instance.Player.MaxStat;
         nudMR.Maximum = Options.Instance.Player.MaxStat;
         nudSpd.Maximum = Options.Instance.Player.MaxStat;
+        nudLuck.Maximum = Options.Instance.Player.MaxStat;
         InitLocalization();
         UpdateEditor();
     }
@@ -184,6 +185,8 @@ public partial class FrmNpc : EditorForm
         lblStr.Text = Strings.NpcEditor.attack;
         lblDef.Text = Strings.NpcEditor.defense;
         lblSpd.Text = Strings.NpcEditor.speed;
+        lblLuck.Text = Strings.NpcEditor.luck;
+        lblEnergy.Text = Strings.NpcEditor.energy;
         lblMag.Text = Strings.NpcEditor.abilitypower;
         lblMR.Text = Strings.NpcEditor.magicresist;
         lblExp.Text = Strings.NpcEditor.exp;
@@ -308,8 +311,10 @@ public partial class FrmNpc : EditorForm
             nudDef.Value = mEditorItem.Stats[(int)Stat.Stamina];
             nudMR.Value = mEditorItem.Stats[(int)Stat.Spirit];
             nudSpd.Value = mEditorItem.Stats[(int)Stat.Dexterity];
+            nudLuck.Value = mEditorItem.Stats[(int)Stat.Luck];
             nudHp.Value = mEditorItem.MaxVitals[(int)Vital.Health];
             nudMana.Value = mEditorItem.MaxVitals[(int)Vital.Mana];
+            nudEnergy.Value = mEditorItem.MaxVitals[(int)Vital.Energy];
             nudExp.Value = mEditorItem.Experience;
             chkAttackAllies.Checked = mEditorItem.AttackAllies;
             chkEnabled.Checked = mEditorItem.NpcVsNpcEnabled;
@@ -709,6 +714,16 @@ public partial class FrmNpc : EditorForm
     private void nudMana_ValueChanged(object sender, EventArgs e)
     {
         mEditorItem.MaxVitals[(int)Vital.Mana] = (int)nudMana.Value;
+    }
+
+    private void nudLuck_ValueChanged(object sender, EventArgs e)
+    {
+        mEditorItem.Stats[(int)Stat.Luck] = (int)nudLuck.Value;
+    }
+
+    private void nudEnergy_ValueChanged(object sender, EventArgs e)
+    {
+        mEditorItem.MaxVitals[(int)Vital.Energy] = (int)nudEnergy.Value;
     }
 
     private void nudExp_ValueChanged(object sender, EventArgs e)

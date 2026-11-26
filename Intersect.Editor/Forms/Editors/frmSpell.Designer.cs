@@ -62,8 +62,10 @@ namespace Intersect.Editor.Forms.Editors
             this.nudCooldownDuration = new DarkUI.Controls.DarkNumericUpDown();
             this.nudCastDuration = new DarkUI.Controls.DarkNumericUpDown();
             this.nudMpCost = new DarkUI.Controls.DarkNumericUpDown();
+            this.nudEnergyCost = new DarkUI.Controls.DarkNumericUpDown();
             this.nudHPCost = new DarkUI.Controls.DarkNumericUpDown();
             this.lblMPCost = new System.Windows.Forms.Label();
+            this.lblEnergyCost = new System.Windows.Forms.Label();
             this.lblHPCost = new System.Windows.Forms.Label();
             this.lblCastDuration = new System.Windows.Forms.Label();
             this.lblCooldownDuration = new System.Windows.Forms.Label();
@@ -85,26 +87,31 @@ namespace Intersect.Editor.Forms.Editors
             this.grpCombat = new DarkUI.Controls.DarkGroupBox();
             this.grpStats = new DarkUI.Controls.DarkGroupBox();
             this.lblPercentage5 = new System.Windows.Forms.Label();
+            this.lblLuckPercentage = new System.Windows.Forms.Label();
             this.lblPercentage4 = new System.Windows.Forms.Label();
             this.lblPercentage3 = new System.Windows.Forms.Label();
             this.lblPercentage2 = new System.Windows.Forms.Label();
             this.lblPercentage1 = new System.Windows.Forms.Label();
             this.nudSpdPercentage = new DarkUI.Controls.DarkNumericUpDown();
+            this.nudLuckPercentage = new DarkUI.Controls.DarkNumericUpDown();
             this.nudMRPercentage = new DarkUI.Controls.DarkNumericUpDown();
             this.nudDefPercentage = new DarkUI.Controls.DarkNumericUpDown();
             this.nudMagPercentage = new DarkUI.Controls.DarkNumericUpDown();
             this.nudStrPercentage = new DarkUI.Controls.DarkNumericUpDown();
             this.lblPlus5 = new System.Windows.Forms.Label();
+            this.lblLuckPlus = new System.Windows.Forms.Label();
             this.lblPlus4 = new System.Windows.Forms.Label();
             this.lblPlus3 = new System.Windows.Forms.Label();
             this.lblPlus2 = new System.Windows.Forms.Label();
             this.lblPlus1 = new System.Windows.Forms.Label();
             this.nudSpd = new DarkUI.Controls.DarkNumericUpDown();
+            this.nudLuck = new DarkUI.Controls.DarkNumericUpDown();
             this.nudMR = new DarkUI.Controls.DarkNumericUpDown();
             this.nudDef = new DarkUI.Controls.DarkNumericUpDown();
             this.nudMag = new DarkUI.Controls.DarkNumericUpDown();
             this.nudStr = new DarkUI.Controls.DarkNumericUpDown();
             this.lblSpd = new System.Windows.Forms.Label();
+            this.lblLuck = new System.Windows.Forms.Label();
             this.lblMR = new System.Windows.Forms.Label();
             this.lblDef = new System.Windows.Forms.Label();
             this.lblMag = new System.Windows.Forms.Label();
@@ -130,6 +137,7 @@ namespace Intersect.Editor.Forms.Editors
             this.nudCritChance = new DarkUI.Controls.DarkNumericUpDown();
             this.nudScaling = new DarkUI.Controls.DarkNumericUpDown();
             this.nudMPDamage = new DarkUI.Controls.DarkNumericUpDown();
+            this.nudEnergyDamage = new DarkUI.Controls.DarkNumericUpDown();
             this.nudHPDamage = new DarkUI.Controls.DarkNumericUpDown();
             this.cmbScalingStat = new DarkUI.Controls.DarkComboBox();
             this.lblScalingStat = new System.Windows.Forms.Label();
@@ -140,6 +148,7 @@ namespace Intersect.Editor.Forms.Editors
             this.lblDamageType = new System.Windows.Forms.Label();
             this.lblHPDamage = new System.Windows.Forms.Label();
             this.lblManaDamage = new System.Windows.Forms.Label();
+            this.lblEnergyDamage = new System.Windows.Forms.Label();
             this.grpEvent = new DarkUI.Controls.DarkGroupBox();
             this.cmbEvent = new DarkUI.Controls.DarkComboBox();
             this.grpDash = new DarkUI.Controls.DarkGroupBox();
@@ -184,6 +193,7 @@ namespace Intersect.Editor.Forms.Editors
             ((System.ComponentModel.ISupportInitialize)(this.nudCooldownDuration)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.nudCastDuration)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.nudMpCost)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.nudEnergyCost)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.nudHPCost)).BeginInit();
             this.grpRequirements.SuspendLayout();
             this.grpTargetInfo.SuspendLayout();
@@ -193,11 +203,13 @@ namespace Intersect.Editor.Forms.Editors
             this.grpCombat.SuspendLayout();
             this.grpStats.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.nudSpdPercentage)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.nudLuckPercentage)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.nudMRPercentage)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.nudDefPercentage)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.nudMagPercentage)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.nudStrPercentage)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.nudSpd)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.nudLuck)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.nudMR)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.nudDef)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.nudMag)).BeginInit();
@@ -213,6 +225,7 @@ namespace Intersect.Editor.Forms.Editors
             ((System.ComponentModel.ISupportInitialize)(this.nudCritChance)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.nudScaling)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.nudMPDamage)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.nudEnergyDamage)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.nudHPDamage)).BeginInit();
             this.grpEvent.SuspendLayout();
             this.grpDash.SuspendLayout();
@@ -544,15 +557,17 @@ namespace Intersect.Editor.Forms.Editors
             this.grpSpellCost.Controls.Add(this.nudCooldownDuration);
             this.grpSpellCost.Controls.Add(this.nudCastDuration);
             this.grpSpellCost.Controls.Add(this.nudMpCost);
+            this.grpSpellCost.Controls.Add(this.nudEnergyCost);
             this.grpSpellCost.Controls.Add(this.nudHPCost);
             this.grpSpellCost.Controls.Add(this.lblMPCost);
+            this.grpSpellCost.Controls.Add(this.lblEnergyCost);
             this.grpSpellCost.Controls.Add(this.lblHPCost);
             this.grpSpellCost.Controls.Add(this.lblCastDuration);
             this.grpSpellCost.Controls.Add(this.lblCooldownDuration);
             this.grpSpellCost.ForeColor = System.Drawing.Color.Gainsboro;
             this.grpSpellCost.Location = new System.Drawing.Point(286, 5);
             this.grpSpellCost.Name = "grpSpellCost";
-            this.grpSpellCost.Size = new System.Drawing.Size(225, 279);
+            this.grpSpellCost.Size = new System.Drawing.Size(225, 318);
             this.grpSpellCost.TabIndex = 36;
             this.grpSpellCost.TabStop = false;
             this.grpSpellCost.Text = "Spell Cost:";
@@ -560,7 +575,7 @@ namespace Intersect.Editor.Forms.Editors
             // chkIgnoreCdr
             // 
             this.chkIgnoreCdr.AutoSize = true;
-            this.chkIgnoreCdr.Location = new System.Drawing.Point(14, 251);
+            this.chkIgnoreCdr.Location = new System.Drawing.Point(14, 290);
             this.chkIgnoreCdr.Name = "chkIgnoreCdr";
             this.chkIgnoreCdr.Size = new System.Drawing.Size(164, 17);
             this.chkIgnoreCdr.TabIndex = 57;
@@ -570,7 +585,7 @@ namespace Intersect.Editor.Forms.Editors
             // chkIgnoreGlobalCooldown
             // 
             this.chkIgnoreGlobalCooldown.AutoSize = true;
-            this.chkIgnoreGlobalCooldown.Location = new System.Drawing.Point(14, 228);
+            this.chkIgnoreGlobalCooldown.Location = new System.Drawing.Point(14, 267);
             this.chkIgnoreGlobalCooldown.Name = "chkIgnoreGlobalCooldown";
             this.chkIgnoreGlobalCooldown.Size = new System.Drawing.Size(145, 17);
             this.chkIgnoreGlobalCooldown.TabIndex = 56;
@@ -579,7 +594,7 @@ namespace Intersect.Editor.Forms.Editors
             // 
             // btnAddCooldownGroup
             // 
-            this.btnAddCooldownGroup.Location = new System.Drawing.Point(197, 195);
+            this.btnAddCooldownGroup.Location = new System.Drawing.Point(197, 234);
             this.btnAddCooldownGroup.Name = "btnAddCooldownGroup";
             this.btnAddCooldownGroup.Padding = new System.Windows.Forms.Padding(5);
             this.btnAddCooldownGroup.Size = new System.Drawing.Size(18, 21);
@@ -600,7 +615,7 @@ namespace Intersect.Editor.Forms.Editors
             this.cmbCooldownGroup.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.cmbCooldownGroup.ForeColor = System.Drawing.Color.Gainsboro;
             this.cmbCooldownGroup.FormattingEnabled = true;
-            this.cmbCooldownGroup.Location = new System.Drawing.Point(15, 196);
+            this.cmbCooldownGroup.Location = new System.Drawing.Point(15, 235);
             this.cmbCooldownGroup.Name = "cmbCooldownGroup";
             this.cmbCooldownGroup.Size = new System.Drawing.Size(176, 21);
             this.cmbCooldownGroup.TabIndex = 54;
@@ -611,7 +626,7 @@ namespace Intersect.Editor.Forms.Editors
             // lblCooldownGroup
             // 
             this.lblCooldownGroup.AutoSize = true;
-            this.lblCooldownGroup.Location = new System.Drawing.Point(12, 179);
+            this.lblCooldownGroup.Location = new System.Drawing.Point(12, 218);
             this.lblCooldownGroup.Name = "lblCooldownGroup";
             this.lblCooldownGroup.Size = new System.Drawing.Size(89, 13);
             this.lblCooldownGroup.TabIndex = 53;
@@ -621,7 +636,7 @@ namespace Intersect.Editor.Forms.Editors
             // 
             this.nudCooldownDuration.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(69)))), ((int)(((byte)(73)))), ((int)(((byte)(74)))));
             this.nudCooldownDuration.ForeColor = System.Drawing.Color.Gainsboro;
-            this.nudCooldownDuration.Location = new System.Drawing.Point(14, 154);
+            this.nudCooldownDuration.Location = new System.Drawing.Point(14, 193);
             this.nudCooldownDuration.Maximum = new decimal(new int[] {
             -100,
             49,
@@ -641,7 +656,7 @@ namespace Intersect.Editor.Forms.Editors
             // 
             this.nudCastDuration.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(69)))), ((int)(((byte)(73)))), ((int)(((byte)(74)))));
             this.nudCastDuration.ForeColor = System.Drawing.Color.Gainsboro;
-            this.nudCastDuration.Location = new System.Drawing.Point(14, 115);
+            this.nudCastDuration.Location = new System.Drawing.Point(14, 154);
             this.nudCastDuration.Maximum = new decimal(new int[] {
             -100,
             49,
@@ -656,6 +671,31 @@ namespace Intersect.Editor.Forms.Editors
             0,
             0});
             this.nudCastDuration.ValueChanged += new System.EventHandler(this.nudCastDuration_ValueChanged);
+            // 
+            // nudEnergyCost
+            // 
+            this.nudEnergyCost.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(69)))), ((int)(((byte)(73)))), ((int)(((byte)(74)))));
+            this.nudEnergyCost.ForeColor = System.Drawing.Color.Gainsboro;
+            this.nudEnergyCost.Location = new System.Drawing.Point(15, 110);
+            this.nudEnergyCost.Maximum = new decimal(new int[] {
+            10000,
+            0,
+            0,
+            0});
+            this.nudEnergyCost.Minimum = new decimal(new int[] {
+            10000,
+            0,
+            0,
+            -2147483648});
+            this.nudEnergyCost.Name = "nudEnergyCost";
+            this.nudEnergyCost.Size = new System.Drawing.Size(200, 20);
+            this.nudEnergyCost.TabIndex = 37;
+            this.nudEnergyCost.Value = new decimal(new int[] {
+            0,
+            0,
+            0,
+            0});
+            this.nudEnergyCost.ValueChanged += new System.EventHandler(this.nudEnergyCost_ValueChanged);
             // 
             // nudMpCost
             // 
@@ -707,6 +747,15 @@ namespace Intersect.Editor.Forms.Editors
             0});
             this.nudHPCost.ValueChanged += new System.EventHandler(this.nudHPCost_ValueChanged);
             // 
+            // lblEnergyCost
+            // 
+            this.lblEnergyCost.AutoSize = true;
+            this.lblEnergyCost.Location = new System.Drawing.Point(11, 94);
+            this.lblEnergyCost.Name = "lblEnergyCost";
+            this.lblEnergyCost.Size = new System.Drawing.Size(67, 13);
+            this.lblEnergyCost.TabIndex = 23;
+            this.lblEnergyCost.Text = "Energy Cost:";
+            // 
             // lblMPCost
             // 
             this.lblMPCost.AutoSize = true;
@@ -728,7 +777,7 @@ namespace Intersect.Editor.Forms.Editors
             // lblCastDuration
             // 
             this.lblCastDuration.AutoSize = true;
-            this.lblCastDuration.Location = new System.Drawing.Point(11, 99);
+            this.lblCastDuration.Location = new System.Drawing.Point(11, 138);
             this.lblCastDuration.Name = "lblCastDuration";
             this.lblCastDuration.Size = new System.Drawing.Size(79, 13);
             this.lblCastDuration.TabIndex = 7;
@@ -737,7 +786,7 @@ namespace Intersect.Editor.Forms.Editors
             // lblCooldownDuration
             // 
             this.lblCooldownDuration.AutoSize = true;
-            this.lblCooldownDuration.Location = new System.Drawing.Point(11, 138);
+            this.lblCooldownDuration.Location = new System.Drawing.Point(11, 177);
             this.lblCooldownDuration.Name = "lblCooldownDuration";
             this.lblCooldownDuration.Size = new System.Drawing.Size(79, 13);
             this.lblCooldownDuration.TabIndex = 12;
@@ -803,7 +852,7 @@ namespace Intersect.Editor.Forms.Editors
             this.grpTargetInfo.Controls.Add(this.lblProjectile);
             this.grpTargetInfo.Controls.Add(this.cmbProjectile);
             this.grpTargetInfo.ForeColor = System.Drawing.Color.Gainsboro;
-            this.grpTargetInfo.Location = new System.Drawing.Point(286, 297);
+            this.grpTargetInfo.Location = new System.Drawing.Point(286, 336);
             this.grpTargetInfo.Name = "grpTargetInfo";
             this.grpTargetInfo.Size = new System.Drawing.Size(225, 222);
             this.grpTargetInfo.TabIndex = 19;
@@ -973,7 +1022,7 @@ namespace Intersect.Editor.Forms.Editors
             this.grpCombat.ForeColor = System.Drawing.Color.Gainsboro;
             this.grpCombat.Location = new System.Drawing.Point(517, 192);
             this.grpCombat.Name = "grpCombat";
-            this.grpCombat.Size = new System.Drawing.Size(465, 515);
+            this.grpCombat.Size = new System.Drawing.Size(465, 565);
             this.grpCombat.TabIndex = 39;
             this.grpCombat.TabStop = false;
             this.grpCombat.Text = "Combat Spell";
@@ -984,26 +1033,31 @@ namespace Intersect.Editor.Forms.Editors
             this.grpStats.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(45)))), ((int)(((byte)(48)))));
             this.grpStats.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(90)))), ((int)(((byte)(90)))), ((int)(((byte)(90)))));
             this.grpStats.Controls.Add(this.lblPercentage5);
+            this.grpStats.Controls.Add(this.lblLuckPercentage);
             this.grpStats.Controls.Add(this.lblPercentage4);
             this.grpStats.Controls.Add(this.lblPercentage3);
             this.grpStats.Controls.Add(this.lblPercentage2);
             this.grpStats.Controls.Add(this.lblPercentage1);
             this.grpStats.Controls.Add(this.nudSpdPercentage);
+            this.grpStats.Controls.Add(this.nudLuckPercentage);
             this.grpStats.Controls.Add(this.nudMRPercentage);
             this.grpStats.Controls.Add(this.nudDefPercentage);
             this.grpStats.Controls.Add(this.nudMagPercentage);
             this.grpStats.Controls.Add(this.nudStrPercentage);
             this.grpStats.Controls.Add(this.lblPlus5);
+            this.grpStats.Controls.Add(this.lblLuckPlus);
             this.grpStats.Controls.Add(this.lblPlus4);
             this.grpStats.Controls.Add(this.lblPlus3);
             this.grpStats.Controls.Add(this.lblPlus2);
             this.grpStats.Controls.Add(this.lblPlus1);
             this.grpStats.Controls.Add(this.nudSpd);
+            this.grpStats.Controls.Add(this.nudLuck);
             this.grpStats.Controls.Add(this.nudMR);
             this.grpStats.Controls.Add(this.nudDef);
             this.grpStats.Controls.Add(this.nudMag);
             this.grpStats.Controls.Add(this.nudStr);
             this.grpStats.Controls.Add(this.lblSpd);
+            this.grpStats.Controls.Add(this.lblLuck);
             this.grpStats.Controls.Add(this.lblMR);
             this.grpStats.Controls.Add(this.lblDef);
             this.grpStats.Controls.Add(this.lblMag);
@@ -1011,10 +1065,20 @@ namespace Intersect.Editor.Forms.Editors
             this.grpStats.ForeColor = System.Drawing.Color.Gainsboro;
             this.grpStats.Location = new System.Drawing.Point(224, 17);
             this.grpStats.Name = "grpStats";
-            this.grpStats.Size = new System.Drawing.Size(237, 163);
+            this.grpStats.Size = new System.Drawing.Size(237, 191);
             this.grpStats.TabIndex = 50;
             this.grpStats.TabStop = false;
             this.grpStats.Text = "Stat Modifiers";
+            // 
+            // lblLuckPercentage
+            // 
+            this.lblLuckPercentage.AutoSize = true;
+            this.lblLuckPercentage.Location = new System.Drawing.Point(212, 162);
+            this.lblLuckPercentage.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.lblLuckPercentage.Name = "lblLuckPercentage";
+            this.lblLuckPercentage.Size = new System.Drawing.Size(15, 13);
+            this.lblLuckPercentage.TabIndex = 67;
+            this.lblLuckPercentage.Text = "%";
             // 
             // lblPercentage5
             // 
@@ -1065,6 +1129,31 @@ namespace Intersect.Editor.Forms.Editors
             this.lblPercentage1.Size = new System.Drawing.Size(15, 13);
             this.lblPercentage1.TabIndex = 63;
             this.lblPercentage1.Text = "%";
+            // 
+            // nudLuckPercentage
+            // 
+            this.nudLuckPercentage.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(69)))), ((int)(((byte)(73)))), ((int)(((byte)(74)))));
+            this.nudLuckPercentage.ForeColor = System.Drawing.Color.Gainsboro;
+            this.nudLuckPercentage.Location = new System.Drawing.Point(165, 160);
+            this.nudLuckPercentage.Maximum = new decimal(new int[] {
+            1000,
+            0,
+            0,
+            0});
+            this.nudLuckPercentage.Minimum = new decimal(new int[] {
+            100,
+            0,
+            0,
+            -2147483648});
+            this.nudLuckPercentage.Name = "nudLuckPercentage";
+            this.nudLuckPercentage.Size = new System.Drawing.Size(43, 20);
+            this.nudLuckPercentage.TabIndex = 62;
+            this.nudLuckPercentage.Value = new decimal(new int[] {
+            0,
+            0,
+            0,
+            0});
+            this.nudLuckPercentage.ValueChanged += new System.EventHandler(this.nudLuckPercentage_ValueChanged);
             // 
             // nudSpdPercentage
             // 
@@ -1191,6 +1280,16 @@ namespace Intersect.Editor.Forms.Editors
             0});
             this.nudStrPercentage.ValueChanged += new System.EventHandler(this.nudStrPercentage_ValueChanged);
             // 
+            // lblLuckPlus
+            // 
+            this.lblLuckPlus.AutoSize = true;
+            this.lblLuckPlus.Location = new System.Drawing.Point(147, 162);
+            this.lblLuckPlus.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.lblLuckPlus.Name = "lblLuckPlus";
+            this.lblLuckPlus.Size = new System.Drawing.Size(13, 13);
+            this.lblLuckPlus.TabIndex = 57;
+            this.lblLuckPlus.Text = "+";
+            // 
             // lblPlus5
             // 
             this.lblPlus5.AutoSize = true;
@@ -1240,6 +1339,31 @@ namespace Intersect.Editor.Forms.Editors
             this.lblPlus1.Size = new System.Drawing.Size(13, 13);
             this.lblPlus1.TabIndex = 53;
             this.lblPlus1.Text = "+";
+            // 
+            // nudLuck
+            // 
+            this.nudLuck.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(69)))), ((int)(((byte)(73)))), ((int)(((byte)(74)))));
+            this.nudLuck.ForeColor = System.Drawing.Color.Gainsboro;
+            this.nudLuck.Location = new System.Drawing.Point(82, 160);
+            this.nudLuck.Maximum = new decimal(new int[] {
+            255,
+            0,
+            0,
+            0});
+            this.nudLuck.Minimum = new decimal(new int[] {
+            255,
+            0,
+            0,
+            -2147483648});
+            this.nudLuck.Name = "nudLuck";
+            this.nudLuck.Size = new System.Drawing.Size(60, 20);
+            this.nudLuck.TabIndex = 52;
+            this.nudLuck.Value = new decimal(new int[] {
+            0,
+            0,
+            0,
+            0});
+            this.nudLuck.ValueChanged += new System.EventHandler(this.nudLuck_ValueChanged);
             // 
             // nudSpd
             // 
@@ -1366,15 +1490,25 @@ namespace Intersect.Editor.Forms.Editors
             0});
             this.nudStr.ValueChanged += new System.EventHandler(this.nudStr_ValueChanged);
             // 
+            // lblLuck
+            // 
+            this.lblLuck.AutoSize = true;
+            this.lblLuck.Location = new System.Drawing.Point(5, 164);
+            this.lblLuck.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.lblLuck.Name = "lblLuck";
+            this.lblLuck.Size = new System.Drawing.Size(34, 13);
+            this.lblLuck.TabIndex = 47;
+            this.lblLuck.Text = "Luck:";
+            // 
             // lblSpd
             // 
             this.lblSpd.AutoSize = true;
             this.lblSpd.Location = new System.Drawing.Point(5, 136);
             this.lblSpd.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblSpd.Name = "lblSpd";
-            this.lblSpd.Size = new System.Drawing.Size(71, 13);
+            this.lblSpd.Size = new System.Drawing.Size(51, 13);
             this.lblSpd.TabIndex = 47;
-            this.lblSpd.Text = "Move Speed:";
+            this.lblSpd.Text = "Dexterity:";
             // 
             // lblMR
             // 
@@ -1382,9 +1516,9 @@ namespace Intersect.Editor.Forms.Editors
             this.lblMR.Location = new System.Drawing.Point(6, 107);
             this.lblMR.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblMR.Name = "lblMR";
-            this.lblMR.Size = new System.Drawing.Size(71, 13);
+            this.lblMR.Size = new System.Drawing.Size(33, 13);
             this.lblMR.TabIndex = 46;
-            this.lblMR.Text = "Magic Resist:";
+            this.lblMR.Text = "Spirit:";
             // 
             // lblDef
             // 
@@ -1392,9 +1526,9 @@ namespace Intersect.Editor.Forms.Editors
             this.lblDef.Location = new System.Drawing.Point(5, 79);
             this.lblDef.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblDef.Name = "lblDef";
-            this.lblDef.Size = new System.Drawing.Size(37, 13);
+            this.lblDef.Size = new System.Drawing.Size(48, 13);
             this.lblDef.TabIndex = 45;
-            this.lblDef.Text = "Armor:";
+            this.lblDef.Text = "Stamina:";
             // 
             // lblMag
             // 
@@ -1402,9 +1536,9 @@ namespace Intersect.Editor.Forms.Editors
             this.lblMag.Location = new System.Drawing.Point(6, 51);
             this.lblMag.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblMag.Name = "lblMag";
-            this.lblMag.Size = new System.Drawing.Size(39, 13);
+            this.lblMag.Size = new System.Drawing.Size(64, 13);
             this.lblMag.TabIndex = 44;
-            this.lblMag.Text = "Magic:";
+            this.lblMag.Text = "Intelligence:";
             // 
             // lblStr
             // 
@@ -1426,7 +1560,7 @@ namespace Intersect.Editor.Forms.Editors
             this.grpHotDot.Controls.Add(this.chkHOTDOT);
             this.grpHotDot.Controls.Add(this.lblTick);
             this.grpHotDot.ForeColor = System.Drawing.Color.Gainsboro;
-            this.grpHotDot.Location = new System.Drawing.Point(6, 394);
+            this.grpHotDot.Location = new System.Drawing.Point(6, 440);
             this.grpHotDot.Name = "grpHotDot";
             this.grpHotDot.Size = new System.Drawing.Size(211, 111);
             this.grpHotDot.TabIndex = 53;
@@ -1512,7 +1646,7 @@ namespace Intersect.Editor.Forms.Editors
             this.grpEffect.Controls.Add(this.cmbTransform);
             this.grpEffect.Controls.Add(this.lblSprite);
             this.grpEffect.ForeColor = System.Drawing.Color.Gainsboro;
-            this.grpEffect.Location = new System.Drawing.Point(224, 243);
+            this.grpEffect.Location = new System.Drawing.Point(224, 271);
             this.grpEffect.Name = "grpEffect";
             this.grpEffect.Size = new System.Drawing.Size(237, 225);
             this.grpEffect.TabIndex = 52;
@@ -1612,7 +1746,7 @@ namespace Intersect.Editor.Forms.Editors
             this.grpEffectDuration.Controls.Add(this.nudBuffDuration);
             this.grpEffectDuration.Controls.Add(this.lblBuffDuration);
             this.grpEffectDuration.ForeColor = System.Drawing.Color.Gainsboro;
-            this.grpEffectDuration.Location = new System.Drawing.Point(224, 192);
+            this.grpEffectDuration.Location = new System.Drawing.Point(224, 220);
             this.grpEffectDuration.Name = "grpEffectDuration";
             this.grpEffectDuration.Size = new System.Drawing.Size(237, 41);
             this.grpEffectDuration.TabIndex = 51;
@@ -1657,6 +1791,7 @@ namespace Intersect.Editor.Forms.Editors
             this.grpDamage.Controls.Add(this.nudCritChance);
             this.grpDamage.Controls.Add(this.nudScaling);
             this.grpDamage.Controls.Add(this.nudMPDamage);
+            this.grpDamage.Controls.Add(this.nudEnergyDamage);
             this.grpDamage.Controls.Add(this.nudHPDamage);
             this.grpDamage.Controls.Add(this.cmbScalingStat);
             this.grpDamage.Controls.Add(this.lblScalingStat);
@@ -1667,10 +1802,11 @@ namespace Intersect.Editor.Forms.Editors
             this.grpDamage.Controls.Add(this.lblDamageType);
             this.grpDamage.Controls.Add(this.lblHPDamage);
             this.grpDamage.Controls.Add(this.lblManaDamage);
+            this.grpDamage.Controls.Add(this.lblEnergyDamage);
             this.grpDamage.ForeColor = System.Drawing.Color.Gainsboro;
             this.grpDamage.Location = new System.Drawing.Point(6, 17);
             this.grpDamage.Name = "grpDamage";
-            this.grpDamage.Size = new System.Drawing.Size(211, 369);
+            this.grpDamage.Size = new System.Drawing.Size(211, 415);
             this.grpDamage.TabIndex = 49;
             this.grpDamage.TabStop = false;
             this.grpDamage.Text = "Damage";
@@ -1685,7 +1821,7 @@ namespace Intersect.Editor.Forms.Editors
             0,
             0,
             131072});
-            this.nudCritMultiplier.Location = new System.Drawing.Point(9, 340);
+            this.nudCritMultiplier.Location = new System.Drawing.Point(9, 386);
             this.nudCritMultiplier.Maximum = new decimal(new int[] {
             1000,
             0,
@@ -1704,7 +1840,7 @@ namespace Intersect.Editor.Forms.Editors
             // lblCritMultiplier
             // 
             this.lblCritMultiplier.AutoSize = true;
-            this.lblCritMultiplier.Location = new System.Drawing.Point(6, 326);
+            this.lblCritMultiplier.Location = new System.Drawing.Point(6, 372);
             this.lblCritMultiplier.Name = "lblCritMultiplier";
             this.lblCritMultiplier.Size = new System.Drawing.Size(135, 13);
             this.lblCritMultiplier.TabIndex = 62;
@@ -1714,7 +1850,7 @@ namespace Intersect.Editor.Forms.Editors
             // 
             this.nudCritChance.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(69)))), ((int)(((byte)(73)))), ((int)(((byte)(74)))));
             this.nudCritChance.ForeColor = System.Drawing.Color.Gainsboro;
-            this.nudCritChance.Location = new System.Drawing.Point(7, 294);
+            this.nudCritChance.Location = new System.Drawing.Point(7, 340);
             this.nudCritChance.Name = "nudCritChance";
             this.nudCritChance.Size = new System.Drawing.Size(192, 20);
             this.nudCritChance.TabIndex = 61;
@@ -1729,7 +1865,7 @@ namespace Intersect.Editor.Forms.Editors
             // 
             this.nudScaling.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(69)))), ((int)(((byte)(73)))), ((int)(((byte)(74)))));
             this.nudScaling.ForeColor = System.Drawing.Color.Gainsboro;
-            this.nudScaling.Location = new System.Drawing.Point(8, 249);
+            this.nudScaling.Location = new System.Drawing.Point(8, 295);
             this.nudScaling.Maximum = new decimal(new int[] {
             10000,
             0,
@@ -1744,6 +1880,31 @@ namespace Intersect.Editor.Forms.Editors
             0,
             0});
             this.nudScaling.ValueChanged += new System.EventHandler(this.nudScaling_ValueChanged);
+            // 
+            // nudEnergyDamage
+            // 
+            this.nudEnergyDamage.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(69)))), ((int)(((byte)(73)))), ((int)(((byte)(74)))));
+            this.nudEnergyDamage.ForeColor = System.Drawing.Color.Gainsboro;
+            this.nudEnergyDamage.Location = new System.Drawing.Point(8, 153);
+            this.nudEnergyDamage.Maximum = new decimal(new int[] {
+            10000,
+            0,
+            0,
+            0});
+            this.nudEnergyDamage.Minimum = new decimal(new int[] {
+            10000,
+            0,
+            0,
+            -2147483648});
+            this.nudEnergyDamage.Name = "nudEnergyDamage";
+            this.nudEnergyDamage.Size = new System.Drawing.Size(191, 20);
+            this.nudEnergyDamage.TabIndex = 59;
+            this.nudEnergyDamage.Value = new decimal(new int[] {
+            0,
+            0,
+            0,
+            0});
+            this.nudEnergyDamage.ValueChanged += new System.EventHandler(this.nudEnergyDamage_ValueChanged);
             // 
             // nudMPDamage
             // 
@@ -1808,7 +1969,7 @@ namespace Intersect.Editor.Forms.Editors
             this.cmbScalingStat.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.cmbScalingStat.ForeColor = System.Drawing.Color.Gainsboro;
             this.cmbScalingStat.FormattingEnabled = true;
-            this.cmbScalingStat.Location = new System.Drawing.Point(10, 202);
+            this.cmbScalingStat.Location = new System.Drawing.Point(10, 248);
             this.cmbScalingStat.Name = "cmbScalingStat";
             this.cmbScalingStat.Size = new System.Drawing.Size(189, 21);
             this.cmbScalingStat.TabIndex = 57;
@@ -1819,7 +1980,7 @@ namespace Intersect.Editor.Forms.Editors
             // lblScalingStat
             // 
             this.lblScalingStat.AutoSize = true;
-            this.lblScalingStat.Location = new System.Drawing.Point(6, 184);
+            this.lblScalingStat.Location = new System.Drawing.Point(6, 230);
             this.lblScalingStat.Name = "lblScalingStat";
             this.lblScalingStat.Size = new System.Drawing.Size(67, 13);
             this.lblScalingStat.TabIndex = 56;
@@ -1838,7 +1999,7 @@ namespace Intersect.Editor.Forms.Editors
             // lblCritChance
             // 
             this.lblCritChance.AutoSize = true;
-            this.lblCritChance.Location = new System.Drawing.Point(6, 278);
+            this.lblCritChance.Location = new System.Drawing.Point(6, 324);
             this.lblCritChance.Name = "lblCritChance";
             this.lblCritChance.Size = new System.Drawing.Size(82, 13);
             this.lblCritChance.TabIndex = 54;
@@ -1847,7 +2008,7 @@ namespace Intersect.Editor.Forms.Editors
             // lblScaling
             // 
             this.lblScaling.AutoSize = true;
-            this.lblScaling.Location = new System.Drawing.Point(6, 233);
+            this.lblScaling.Location = new System.Drawing.Point(6, 279);
             this.lblScaling.Name = "lblScaling";
             this.lblScaling.Size = new System.Drawing.Size(84, 13);
             this.lblScaling.TabIndex = 52;
@@ -1870,7 +2031,7 @@ namespace Intersect.Editor.Forms.Editors
             "Physical",
             "Magic",
             "True"});
-            this.cmbDamageType.Location = new System.Drawing.Point(9, 152);
+            this.cmbDamageType.Location = new System.Drawing.Point(9, 198);
             this.cmbDamageType.Name = "cmbDamageType";
             this.cmbDamageType.Size = new System.Drawing.Size(190, 21);
             this.cmbDamageType.TabIndex = 50;
@@ -1881,7 +2042,7 @@ namespace Intersect.Editor.Forms.Editors
             // lblDamageType
             // 
             this.lblDamageType.AutoSize = true;
-            this.lblDamageType.Location = new System.Drawing.Point(5, 135);
+            this.lblDamageType.Location = new System.Drawing.Point(5, 181);
             this.lblDamageType.Name = "lblDamageType";
             this.lblDamageType.Size = new System.Drawing.Size(77, 13);
             this.lblDamageType.TabIndex = 49;
@@ -1895,6 +2056,15 @@ namespace Intersect.Editor.Forms.Editors
             this.lblHPDamage.Size = new System.Drawing.Size(68, 13);
             this.lblHPDamage.TabIndex = 46;
             this.lblHPDamage.Text = "HP Damage:";
+            // 
+            // lblEnergyDamage
+            // 
+            this.lblEnergyDamage.AutoSize = true;
+            this.lblEnergyDamage.Location = new System.Drawing.Point(6, 138);
+            this.lblEnergyDamage.Name = "lblEnergyDamage";
+            this.lblEnergyDamage.Size = new System.Drawing.Size(86, 13);
+            this.lblEnergyDamage.TabIndex = 47;
+            this.lblEnergyDamage.Text = "Energy Damage:";
             // 
             // lblManaDamage
             // 
@@ -2406,6 +2576,7 @@ namespace Intersect.Editor.Forms.Editors
             ((System.ComponentModel.ISupportInitialize)(this.nudCooldownDuration)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.nudCastDuration)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.nudMpCost)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.nudEnergyCost)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.nudHPCost)).EndInit();
             this.grpRequirements.ResumeLayout(false);
             this.grpRequirements.PerformLayout();
@@ -2418,11 +2589,13 @@ namespace Intersect.Editor.Forms.Editors
             this.grpStats.ResumeLayout(false);
             this.grpStats.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.nudSpdPercentage)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.nudLuckPercentage)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.nudMRPercentage)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.nudDefPercentage)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.nudMagPercentage)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.nudStrPercentage)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.nudSpd)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.nudLuck)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.nudMR)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.nudDef)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.nudMag)).EndInit();
@@ -2442,6 +2615,7 @@ namespace Intersect.Editor.Forms.Editors
             ((System.ComponentModel.ISupportInitialize)(this.nudCritChance)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.nudScaling)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.nudMPDamage)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.nudEnergyDamage)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.nudHPDamage)).EndInit();
             this.grpEvent.ResumeLayout(false);
             this.grpDash.ResumeLayout(false);
@@ -2484,6 +2658,7 @@ namespace Intersect.Editor.Forms.Editors
         private DarkGroupBox grpWarp;
         private DarkGroupBox grpSpellCost;
         private System.Windows.Forms.Label lblMPCost;
+        private System.Windows.Forms.Label lblEnergyCost;
         private System.Windows.Forms.Label lblHPCost;
         private System.Windows.Forms.Label lblDesc;
         private DarkTextBox txtDesc;
@@ -2526,6 +2701,7 @@ namespace Intersect.Editor.Forms.Editors
         private DarkNumericUpDown nudCooldownDuration;
         private DarkNumericUpDown nudCastDuration;
         private DarkNumericUpDown nudMpCost;
+        private DarkNumericUpDown nudEnergyCost;
         private DarkNumericUpDown nudHPCost;
         private DarkNumericUpDown nudHitRadius;
         private DarkNumericUpDown nudCastRange;
@@ -2550,26 +2726,31 @@ namespace Intersect.Editor.Forms.Editors
         private DarkGroupBox grpCombat;
         private DarkGroupBox grpStats;
         private System.Windows.Forms.Label lblPercentage5;
+        private System.Windows.Forms.Label lblLuckPercentage;
         private System.Windows.Forms.Label lblPercentage4;
         private System.Windows.Forms.Label lblPercentage3;
         private System.Windows.Forms.Label lblPercentage2;
         private System.Windows.Forms.Label lblPercentage1;
         private DarkNumericUpDown nudSpdPercentage;
+        private DarkNumericUpDown nudLuckPercentage;
         private DarkNumericUpDown nudMRPercentage;
         private DarkNumericUpDown nudDefPercentage;
         private DarkNumericUpDown nudMagPercentage;
         private DarkNumericUpDown nudStrPercentage;
         private System.Windows.Forms.Label lblPlus5;
+        private System.Windows.Forms.Label lblLuckPlus;
         private System.Windows.Forms.Label lblPlus4;
         private System.Windows.Forms.Label lblPlus3;
         private System.Windows.Forms.Label lblPlus2;
         private System.Windows.Forms.Label lblPlus1;
         private DarkNumericUpDown nudSpd;
+        private DarkNumericUpDown nudLuck;
         private DarkNumericUpDown nudMR;
         private DarkNumericUpDown nudDef;
         private DarkNumericUpDown nudMag;
         private DarkNumericUpDown nudStr;
         private System.Windows.Forms.Label lblSpd;
+        private System.Windows.Forms.Label lblLuck;
         private System.Windows.Forms.Label lblMR;
         private System.Windows.Forms.Label lblDef;
         private System.Windows.Forms.Label lblMag;
@@ -2593,6 +2774,7 @@ namespace Intersect.Editor.Forms.Editors
         private DarkNumericUpDown nudCritChance;
         private DarkNumericUpDown nudScaling;
         private DarkNumericUpDown nudMPDamage;
+        private DarkNumericUpDown nudEnergyDamage;
         private DarkNumericUpDown nudHPDamage;
         private DarkComboBox cmbScalingStat;
         private System.Windows.Forms.Label lblScalingStat;
@@ -2603,6 +2785,7 @@ namespace Intersect.Editor.Forms.Editors
         private System.Windows.Forms.Label lblDamageType;
         private System.Windows.Forms.Label lblHPDamage;
         private System.Windows.Forms.Label lblManaDamage;
+        private System.Windows.Forms.Label lblEnergyDamage;
         private System.Windows.Forms.Label lblTickAnimation;
         private DarkComboBox cmbTickAnimation;
         private System.Windows.Forms.Label lblSpriteCastAnimation;

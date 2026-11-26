@@ -137,11 +137,13 @@ public partial class FrmSpell : EditorForm
         nudDef.Maximum = Options.Instance.Player.MaxStat;
         nudMR.Maximum = Options.Instance.Player.MaxStat;
         nudSpd.Maximum = Options.Instance.Player.MaxStat;
+        nudLuck.Maximum = Options.Instance.Player.MaxStat;
         nudStr.Minimum = -Options.Instance.Player.MaxStat;
         nudMag.Minimum = -Options.Instance.Player.MaxStat;
         nudDef.Minimum = -Options.Instance.Player.MaxStat;
         nudMR.Minimum = -Options.Instance.Player.MaxStat;
         nudSpd.Minimum = -Options.Instance.Player.MaxStat;
+        nudLuck.Minimum = -Options.Instance.Player.MaxStat;
 
         nudCastDuration.Maximum = Int32.MaxValue;
         nudCooldownDuration.Maximum = Int32.MaxValue;
@@ -184,6 +186,7 @@ public partial class FrmSpell : EditorForm
         grpSpellCost.Text = Strings.SpellEditor.cost;
         lblHPCost.Text = Strings.SpellEditor.hpcost;
         lblMPCost.Text = Strings.SpellEditor.manacost;
+        lblEnergyCost.Text = Strings.SpellEditor.energycost;
         lblCastDuration.Text = Strings.SpellEditor.casttime;
         lblCooldownDuration.Text = Strings.SpellEditor.cooldown;
         lblCooldownGroup.Text = Strings.SpellEditor.CooldownGroup;
@@ -210,6 +213,7 @@ public partial class FrmSpell : EditorForm
         lblDamageType.Text = Strings.SpellEditor.damagetype;
         lblHPDamage.Text = Strings.SpellEditor.hpdamage;
         lblManaDamage.Text = Strings.SpellEditor.mpdamage;
+        lblEnergyDamage.Text = Strings.SpellEditor.energydamage;
         chkFriendly.Text = Strings.SpellEditor.friendly;
         cmbDamageType.Items.Clear();
         for (var i = 0; i < Strings.Combat.damagetypes.Count; i++)
@@ -231,6 +235,7 @@ public partial class FrmSpell : EditorForm
         lblSpd.Text = Strings.SpellEditor.speed;
         lblMag.Text = Strings.SpellEditor.abilitypower;
         lblMR.Text = Strings.SpellEditor.magicresist;
+        lblLuck.Text = Strings.SpellEditor.luck;
 
         grpEffectDuration.Text = Strings.SpellEditor.boostduration;
         lblBuffDuration.Text = Strings.SpellEditor.duration;
@@ -312,6 +317,7 @@ public partial class FrmSpell : EditorForm
 
             nudHPCost.Value = mEditorItem.VitalCost[(int)Vital.Health];
             nudMpCost.Value = mEditorItem.VitalCost[(int)Vital.Mana];
+            nudEnergyCost.Value = mEditorItem.VitalCost[(int)Vital.Energy];
 
             txtCannotCast.Text = mEditorItem.CannotCastMessage;
 
@@ -355,18 +361,21 @@ public partial class FrmSpell : EditorForm
 
             nudHPDamage.Value = mEditorItem.Combat.VitalDiff[(int)Vital.Health];
             nudMPDamage.Value = mEditorItem.Combat.VitalDiff[(int)Vital.Mana];
+            nudEnergyDamage.Value = mEditorItem.Combat.VitalDiff[(int)Vital.Energy];
 
             nudStr.Value = mEditorItem.Combat.StatDiff[(int)Stat.Strength];
             nudDef.Value = mEditorItem.Combat.StatDiff[(int)Stat.Stamina];
             nudSpd.Value = mEditorItem.Combat.StatDiff[(int)Stat.Dexterity];
             nudMag.Value = mEditorItem.Combat.StatDiff[(int)Stat.Intelligence];
             nudMR.Value = mEditorItem.Combat.StatDiff[(int)Stat.Spirit];
+            nudLuck.Value = mEditorItem.Combat.StatDiff[(int)Stat.Luck];
 
             nudStrPercentage.Value = mEditorItem.Combat.PercentageStatDiff[(int)Stat.Strength];
             nudDefPercentage.Value = mEditorItem.Combat.PercentageStatDiff[(int)Stat.Stamina];
             nudMagPercentage.Value = mEditorItem.Combat.PercentageStatDiff[(int)Stat.Intelligence];
             nudMRPercentage.Value = mEditorItem.Combat.PercentageStatDiff[(int)Stat.Spirit];
             nudSpdPercentage.Value = mEditorItem.Combat.PercentageStatDiff[(int)Stat.Dexterity];
+            nudLuckPercentage.Value = mEditorItem.Combat.PercentageStatDiff[(int)Stat.Luck];
 
             chkFriendly.Checked = Convert.ToBoolean(mEditorItem.Combat.Friendly);
             cmbDamageType.SelectedIndex = mEditorItem.Combat.DamageType;
@@ -829,6 +838,26 @@ public partial class FrmSpell : EditorForm
     private void nudMPDamage_ValueChanged(object sender, EventArgs e)
     {
         mEditorItem.Combat.VitalDiff[(int)Vital.Mana] = (int)nudMPDamage.Value;
+    }
+
+    private void nudEnergyCost_ValueChanged(object sender, EventArgs e)
+    {
+        mEditorItem.VitalCost[(int)Vital.Energy] = (int)nudEnergyCost.Value;
+    }
+
+    private void nudEnergyDamage_ValueChanged(object sender, EventArgs e)
+    {
+        mEditorItem.Combat.VitalDiff[(int)Vital.Energy] = (int)nudEnergyDamage.Value;
+    }
+
+    private void nudLuck_ValueChanged(object sender, EventArgs e)
+    {
+        mEditorItem.Combat.StatDiff[(int)Stat.Luck] = (int)nudLuck.Value;
+    }
+
+    private void nudLuckPercentage_ValueChanged(object sender, EventArgs e)
+    {
+        mEditorItem.Combat.PercentageStatDiff[(int)Stat.Luck] = (int)nudLuckPercentage.Value;
     }
 
     private void nudStr_ValueChanged(object sender, EventArgs e)

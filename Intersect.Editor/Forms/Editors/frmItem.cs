@@ -164,12 +164,14 @@ public partial class FrmItem : EditorForm
         nudDef.Maximum = Options.Instance.Player.MaxStat;
         nudMR.Maximum = Options.Instance.Player.MaxStat;
         nudSpd.Maximum = Options.Instance.Player.MaxStat;
+        nudLuck.Maximum = Options.Instance.Player.MaxStat;
 
         nudStr.Minimum = -Options.Instance.Player.MaxStat;
         nudMag.Minimum = -Options.Instance.Player.MaxStat;
         nudDef.Minimum = -Options.Instance.Player.MaxStat;
         nudMR.Minimum = -Options.Instance.Player.MaxStat;
         nudSpd.Minimum = -Options.Instance.Player.MaxStat;
+        nudLuck.Minimum = -Options.Instance.Player.MaxStat;
 
         InitLocalization();
         UpdateEditor();
@@ -236,6 +238,7 @@ public partial class FrmItem : EditorForm
         lblSpd.Text = Strings.ItemEditor.speedbonus;
         lblMag.Text = Strings.ItemEditor.abilitypowerbonus;
         lblMR.Text = Strings.ItemEditor.magicresistbonus;
+        lblLuck.Text = Strings.ItemEditor.luckbonus;
         lblEffectPercent.Text = Strings.ItemEditor.bonusamount;
         lblEquipmentAnimation.Text = Strings.ItemEditor.equipmentanimation;
 
@@ -271,6 +274,7 @@ public partial class FrmItem : EditorForm
         grpVitalBonuses.Text = Strings.ItemEditor.vitalbonuses;
         lblHealthBonus.Text = Strings.ItemEditor.health;
         lblManaBonus.Text = Strings.ItemEditor.mana;
+        lblEnergyBonus.Text = Strings.ItemEditor.energy;
 
         grpRegen.Text = Strings.ItemEditor.regen;
         lblHpRegen.Text = Strings.ItemEditor.hpregen;
@@ -357,22 +361,26 @@ public partial class FrmItem : EditorForm
                 cmbRarity.SelectedIndex = 0;
             }
 
-            nudStr.Value = mEditorItem.StatsGiven[0];
-            nudMag.Value = mEditorItem.StatsGiven[1];
-            nudDef.Value = mEditorItem.StatsGiven[2];
-            nudMR.Value = mEditorItem.StatsGiven[3];
-            nudSpd.Value = mEditorItem.StatsGiven[4];
+            nudStr.Value = mEditorItem.StatsGiven[(int)Stat.Strength];
+            nudMag.Value = mEditorItem.StatsGiven[(int)Stat.Intelligence];
+            nudDef.Value = mEditorItem.StatsGiven[(int)Stat.Stamina];
+            nudMR.Value = mEditorItem.StatsGiven[(int)Stat.Spirit];
+            nudSpd.Value = mEditorItem.StatsGiven[(int)Stat.Dexterity];
+            nudLuck.Value = mEditorItem.StatsGiven[(int)Stat.Luck];
 
-            nudStrPercentage.Value = mEditorItem.PercentageStatsGiven[0];
-            nudMagPercentage.Value = mEditorItem.PercentageStatsGiven[1];
-            nudDefPercentage.Value = mEditorItem.PercentageStatsGiven[2];
-            nudMRPercentage.Value = mEditorItem.PercentageStatsGiven[3];
-            nudSpdPercentage.Value = mEditorItem.PercentageStatsGiven[4];
+            nudStrPercentage.Value = mEditorItem.PercentageStatsGiven[(int)Stat.Strength];
+            nudMagPercentage.Value = mEditorItem.PercentageStatsGiven[(int)Stat.Intelligence];
+            nudDefPercentage.Value = mEditorItem.PercentageStatsGiven[(int)Stat.Stamina];
+            nudMRPercentage.Value = mEditorItem.PercentageStatsGiven[(int)Stat.Spirit];
+            nudSpdPercentage.Value = mEditorItem.PercentageStatsGiven[(int)Stat.Dexterity];
+            nudLuckPercentage.Value = mEditorItem.PercentageStatsGiven[(int)Stat.Luck];
 
             nudHealthBonus.Value = mEditorItem.VitalsGiven[0];
             nudManaBonus.Value = mEditorItem.VitalsGiven[1];
+            nudEnergyBonus.Value = mEditorItem.VitalsGiven[(int)Vital.Energy];
             nudHPPercentage.Value = mEditorItem.PercentageVitalsGiven[0];
             nudMPPercentage.Value = mEditorItem.PercentageVitalsGiven[1];
+            nudEnergyPercentage.Value = mEditorItem.PercentageVitalsGiven[(int)Vital.Energy];
             nudHPRegen.Value = mEditorItem.VitalsRegen[0];
             nudMpRegen.Value = mEditorItem.VitalsRegen[1];
 
@@ -853,52 +861,52 @@ public partial class FrmItem : EditorForm
 
     private void nudStr_ValueChanged(object sender, EventArgs e)
     {
-        mEditorItem.StatsGiven[0] = (int)nudStr.Value;
+        mEditorItem.StatsGiven[(int)Stat.Strength] = (int)nudStr.Value;
     }
 
     private void nudMag_ValueChanged(object sender, EventArgs e)
     {
-        mEditorItem.StatsGiven[1] = (int)nudMag.Value;
+        mEditorItem.StatsGiven[(int)Stat.Intelligence] = (int)nudMag.Value;
     }
 
     private void nudDef_ValueChanged(object sender, EventArgs e)
     {
-        mEditorItem.StatsGiven[2] = (int)nudDef.Value;
+        mEditorItem.StatsGiven[(int)Stat.Stamina] = (int)nudDef.Value;
     }
 
     private void nudMR_ValueChanged(object sender, EventArgs e)
     {
-        mEditorItem.StatsGiven[3] = (int)nudMR.Value;
+        mEditorItem.StatsGiven[(int)Stat.Spirit] = (int)nudMR.Value;
     }
 
     private void nudSpd_ValueChanged(object sender, EventArgs e)
     {
-        mEditorItem.StatsGiven[4] = (int)nudSpd.Value;
+        mEditorItem.StatsGiven[(int)Stat.Dexterity] = (int)nudSpd.Value;
     }
 
     private void nudStrPercentage_ValueChanged(object sender, EventArgs e)
     {
-        mEditorItem.PercentageStatsGiven[0] = (int)nudStrPercentage.Value;
+        mEditorItem.PercentageStatsGiven[(int)Stat.Strength] = (int)nudStrPercentage.Value;
     }
 
     private void nudMagPercentage_ValueChanged(object sender, EventArgs e)
     {
-        mEditorItem.PercentageStatsGiven[1] = (int)nudMagPercentage.Value;
+        mEditorItem.PercentageStatsGiven[(int)Stat.Intelligence] = (int)nudMagPercentage.Value;
     }
 
     private void nudDefPercentage_ValueChanged(object sender, EventArgs e)
     {
-        mEditorItem.PercentageStatsGiven[2] = (int)nudDefPercentage.Value;
+        mEditorItem.PercentageStatsGiven[(int)Stat.Stamina] = (int)nudDefPercentage.Value;
     }
 
     private void nudMRPercentage_ValueChanged(object sender, EventArgs e)
     {
-        mEditorItem.PercentageStatsGiven[3] = (int)nudMRPercentage.Value;
+        mEditorItem.PercentageStatsGiven[(int)Stat.Spirit] = (int)nudMRPercentage.Value;
     }
 
     private void nudSpdPercentage_ValueChanged(object sender, EventArgs e)
     {
-        mEditorItem.PercentageStatsGiven[4] = (int)nudSpdPercentage.Value;
+        mEditorItem.PercentageStatsGiven[(int)Stat.Dexterity] = (int)nudSpdPercentage.Value;
     }
 
     private void nudBag_ValueChanged(object sender, EventArgs e)
@@ -987,6 +995,26 @@ public partial class FrmItem : EditorForm
     private void nudCooldown_ValueChanged(object sender, EventArgs e)
     {
         mEditorItem.Cooldown = (int)nudCooldown.Value;
+    }
+
+    private void nudLuck_ValueChanged(object sender, EventArgs e)
+    {
+        mEditorItem.StatsGiven[(int)Stat.Luck] = (int)nudLuck.Value;
+    }
+
+    private void nudLuckPercentage_ValueChanged(object sender, EventArgs e)
+    {
+        mEditorItem.PercentageStatsGiven[(int)Stat.Luck] = (int)nudLuckPercentage.Value;
+    }
+
+    private void nudEnergyBonus_ValueChanged(object sender, EventArgs e)
+    {
+        mEditorItem.VitalsGiven[(int)Vital.Energy] = (int)nudEnergyBonus.Value;
+    }
+
+    private void nudEnergyPercentage_ValueChanged(object sender, EventArgs e)
+    {
+        mEditorItem.PercentageVitalsGiven[(int)Vital.Energy] = (int)nudEnergyPercentage.Value;
     }
 
     private void nudHealthBonus_ValueChanged(object sender, EventArgs e)

@@ -155,11 +155,13 @@ public partial class FrmClass : EditorForm
             nudDef.Value = mEditorItem.BaseStat[(int) Stat.Stamina];
             nudMR.Value = mEditorItem.BaseStat[(int) Stat.Spirit];
             nudSpd.Value = mEditorItem.BaseStat[(int) Stat.Dexterity];
+            nudLuck.Value = mEditorItem.BaseStat[(int) Stat.Luck];
             nudBaseHP.Value = Math.Max(
                 Math.Min(mEditorItem.BaseVital[(int) Vital.Health], nudBaseHP.Maximum), nudBaseHP.Minimum
             );
 
             nudBaseMana.Value = mEditorItem.BaseVital[(int) Vital.Mana];
+            nudBaseEnergy.Value = Math.Max(Math.Min(mEditorItem.BaseVital[(int) Vital.Energy], nudBaseEnergy.Maximum), nudBaseEnergy.Minimum);
             nudPoints.Value = mEditorItem.BasePoints;
             chkLocked.Checked = Convert.ToBoolean(mEditorItem.Locked);
 
@@ -306,7 +308,7 @@ public partial class FrmClass : EditorForm
             GameContentManager.GetOverridesFor(GameContentManager.TextureType.Entity, "attack").ToArray()
         );
         cmbScalingStat.Items.Clear();
-        for (var x = 0; x < ((int)Stat.Dexterity) + 1; x++)
+        for (var x = 0; x < Enum.GetValues<Stat>().Length; x++)
         {
             cmbScalingStat.Items.Add(Globals.GetStatName(x));
         }
@@ -316,6 +318,7 @@ public partial class FrmClass : EditorForm
         nudDef.Maximum = Options.Instance.Player.MaxStat;
         nudMR.Maximum = Options.Instance.Player.MaxStat;
         nudSpd.Maximum = Options.Instance.Player.MaxStat;
+        nudLuck.Maximum = Options.Instance.Player.MaxStat;
 
         InitLocalization();
         UpdateEditor();
@@ -373,6 +376,8 @@ public partial class FrmClass : EditorForm
         lblSpd.Text = Strings.ClassEditor.basespeed;
         lblMag.Text = Strings.ClassEditor.baseabilitypower;
         lblMR.Text = Strings.ClassEditor.basemagicresist;
+        lblLuck.Text = Strings.ClassEditor.baseluck;
+        lblBaseEnergy.Text = Strings.ClassEditor.baseenergy;
         lblPoints.Text = Strings.ClassEditor.basepoints;
 
         grpSpells.Text = Strings.ClassEditor.learntspells;
@@ -442,6 +447,10 @@ public partial class FrmClass : EditorForm
         );
 
         lblMagicResistIncrease.Text = Strings.ClassEditor.magicresistboost.ToString(
+            rdoStaticIncrease.Checked ? "" : Strings.ClassEditor.boostpercent.ToString()
+        );
+
+        lblLuckIncrease.Text = Strings.ClassEditor.luckboost.ToString(
             rdoStaticIncrease.Checked ? "" : Strings.ClassEditor.boostpercent.ToString()
         );
 
@@ -766,6 +775,7 @@ public partial class FrmClass : EditorForm
             nudMagicIncrease.Maximum = Options.Instance.Player.MaxStat;
             nudMagicResistIncrease.Maximum = Options.Instance.Player.MaxStat;
             nudSpeedIncrease.Maximum = Options.Instance.Player.MaxStat;
+            nudLuckIncrease.Maximum = Options.Instance.Player.MaxStat;
         }
         else
         {
@@ -776,6 +786,7 @@ public partial class FrmClass : EditorForm
             nudMagicIncrease.Maximum = 100;
             nudMagicResistIncrease.Maximum = 100;
             nudSpeedIncrease.Maximum = 100;
+            nudLuckIncrease.Maximum = 100;
         }
 
         nudHpIncrease.Value = Math.Min(nudHpIncrease.Maximum, mEditorItem.VitalIncrease[(int) Vital.Health]);
@@ -795,6 +806,8 @@ public partial class FrmClass : EditorForm
         );
 
         nudSpeedIncrease.Value = Math.Min(nudSpeedIncrease.Maximum, mEditorItem.StatIncrease[(int) Stat.Dexterity]);
+
+        nudLuckIncrease.Value = Math.Min(nudLuckIncrease.Maximum, mEditorItem.StatIncrease[(int) Stat.Luck]);
 
         lblHpIncrease.Text = Strings.ClassEditor.hpboost.ToString(
             rdoStaticIncrease.Checked ? "" : Strings.ClassEditor.boostpercent.ToString()
@@ -821,6 +834,10 @@ public partial class FrmClass : EditorForm
         );
 
         lblMagicResistIncrease.Text = Strings.ClassEditor.magicresistboost.ToString(
+            rdoStaticIncrease.Checked ? "" : Strings.ClassEditor.boostpercent.ToString()
+        );
+
+        lblLuckIncrease.Text = Strings.ClassEditor.luckboost.ToString(
             rdoStaticIncrease.Checked ? "" : Strings.ClassEditor.boostpercent.ToString()
         );
 
@@ -1073,6 +1090,12 @@ public partial class FrmClass : EditorForm
         UpdateIncreases();
     }
 
+    private void nudLuckIncrease_ValueChanged(object sender, EventArgs e)
+    {
+        mEditorItem.StatIncrease[(int) Stat.Luck] = (int) nudLuckIncrease.Value;
+        UpdateIncreases();
+    }
+
     private void nudPointsIncrease_ValueChanged(object sender, EventArgs e)
     {
         mEditorItem.PointIncrease = (int) nudPointsIncrease.Value;
@@ -1092,6 +1115,16 @@ public partial class FrmClass : EditorForm
     private void nudBaseMana_ValueChanged(object sender, EventArgs e)
     {
         mEditorItem.BaseVital[(int) Vital.Mana] = (int) nudBaseMana.Value;
+    }
+
+    private void nudLuck_ValueChanged(object sender, EventArgs e)
+    {
+        mEditorItem.BaseStat[(int) Stat.Luck] = (int) nudLuck.Value;
+    }
+
+    private void nudBaseEnergy_ValueChanged(object sender, EventArgs e)
+    {
+        mEditorItem.BaseVital[(int) Vital.Energy] = (int) nudBaseEnergy.Value;
     }
 
     private void UpdateSpawnItemValues(bool keepIndex = false)

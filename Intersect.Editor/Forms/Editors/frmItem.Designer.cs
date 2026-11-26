@@ -146,37 +146,47 @@ namespace Intersect.Editor.Forms.Editors
             lblRegenHint = new Label();
             grpVitalBonuses = new DarkGroupBox();
             lblPercentage2 = new Label();
+            lblEnergyPercentage = new Label();
             lblPercentage1 = new Label();
             nudMPPercentage = new DarkNumericUpDown();
+            nudEnergyPercentage = new DarkNumericUpDown();
             nudHPPercentage = new DarkNumericUpDown();
             lblPlus2 = new Label();
+            lblEnergyPlus = new Label();
             lblPlus1 = new Label();
             nudManaBonus = new DarkNumericUpDown();
+            nudEnergyBonus = new DarkNumericUpDown();
             nudHealthBonus = new DarkNumericUpDown();
             lblManaBonus = new Label();
+            lblEnergyBonus = new Label();
             lblHealthBonus = new Label();
             grpStatBonuses = new DarkGroupBox();
             lblPercentage5 = new Label();
+            lblLuckPercentage = new Label();
             lblPercentage4 = new Label();
             lblPercentage8 = new Label();
             lblPercentage7 = new Label();
             lblPercentage6 = new Label();
             nudSpdPercentage = new DarkNumericUpDown();
+            nudLuckPercentage = new DarkNumericUpDown();
             nudMRPercentage = new DarkNumericUpDown();
             nudDefPercentage = new DarkNumericUpDown();
             nudMagPercentage = new DarkNumericUpDown();
             nudStrPercentage = new DarkNumericUpDown();
             lblPlus5 = new Label();
+            lblLuckPlus = new Label();
             lblPlus4 = new Label();
             lblPlus8 = new Label();
             lblPlus7 = new Label();
             lblPlus6 = new Label();
             nudSpd = new DarkNumericUpDown();
+            nudLuck = new DarkNumericUpDown();
             nudMR = new DarkNumericUpDown();
             nudDef = new DarkNumericUpDown();
             nudMag = new DarkNumericUpDown();
             nudStr = new DarkNumericUpDown();
             lblSpd = new Label();
+            lblLuck = new Label();
             lblMR = new Label();
             lblDef = new Label();
             lblMag = new Label();
@@ -268,16 +278,20 @@ namespace Intersect.Editor.Forms.Editors
             ((ISupportInitialize)nudHPRegen).BeginInit();
             grpVitalBonuses.SuspendLayout();
             ((ISupportInitialize)nudMPPercentage).BeginInit();
+            ((ISupportInitialize)nudEnergyPercentage).BeginInit();
             ((ISupportInitialize)nudHPPercentage).BeginInit();
             ((ISupportInitialize)nudManaBonus).BeginInit();
+            ((ISupportInitialize)nudEnergyBonus).BeginInit();
             ((ISupportInitialize)nudHealthBonus).BeginInit();
             grpStatBonuses.SuspendLayout();
             ((ISupportInitialize)nudSpdPercentage).BeginInit();
+            ((ISupportInitialize)nudLuckPercentage).BeginInit();
             ((ISupportInitialize)nudMRPercentage).BeginInit();
             ((ISupportInitialize)nudDefPercentage).BeginInit();
             ((ISupportInitialize)nudMagPercentage).BeginInit();
             ((ISupportInitialize)nudStrPercentage).BeginInit();
             ((ISupportInitialize)nudSpd).BeginInit();
+            ((ISupportInitialize)nudLuck).BeginInit();
             ((ISupportInitialize)nudMR).BeginInit();
             ((ISupportInitialize)nudDef).BeginInit();
             ((ISupportInitialize)nudMag).BeginInit();
@@ -1524,7 +1538,7 @@ namespace Intersect.Editor.Forms.Editors
             grpEquipment.Margin = new Padding(4, 3, 4, 3);
             grpEquipment.Name = "grpEquipment";
             grpEquipment.Padding = new Padding(4, 3, 4, 3);
-            grpEquipment.Size = new Size(943, 834);
+            grpEquipment.Size = new Size(943, 940);
             grpEquipment.TabIndex = 12;
             grpEquipment.TabStop = false;
             grpEquipment.Text = "Equipment";
@@ -1727,7 +1741,7 @@ namespace Intersect.Editor.Forms.Editors
             grpEffects.Controls.Add(lblEffectPercent);
             grpEffects.Controls.Add(nudEffectPercent);
             grpEffects.ForeColor = System.Drawing.Color.Gainsboro;
-            grpEffects.Location = new System.Drawing.Point(16, 335);
+            grpEffects.Location = new System.Drawing.Point(16, 385);
             grpEffects.Margin = new Padding(4, 3, 4, 3);
             grpEffects.Name = "grpEffects";
             grpEffects.Padding = new Padding(4, 3, 4, 3);
@@ -1782,7 +1796,7 @@ namespace Intersect.Editor.Forms.Editors
             grpRegen.Controls.Add(lblManaRegen);
             grpRegen.Controls.Add(lblRegenHint);
             grpRegen.ForeColor = System.Drawing.Color.Gainsboro;
-            grpRegen.Location = new System.Drawing.Point(16, 196);
+            grpRegen.Location = new System.Drawing.Point(16, 246);
             grpRegen.Margin = new Padding(2);
             grpRegen.Name = "grpRegen";
             grpRegen.Padding = new Padding(2);
@@ -1849,24 +1863,39 @@ namespace Intersect.Editor.Forms.Editors
             grpVitalBonuses.BackColor = System.Drawing.Color.FromArgb(45, 45, 48);
             grpVitalBonuses.BorderColor = System.Drawing.Color.FromArgb(90, 90, 90);
             grpVitalBonuses.Controls.Add(lblPercentage2);
+            grpVitalBonuses.Controls.Add(lblEnergyPercentage);
             grpVitalBonuses.Controls.Add(lblPercentage1);
             grpVitalBonuses.Controls.Add(nudMPPercentage);
+            grpVitalBonuses.Controls.Add(nudEnergyPercentage);
             grpVitalBonuses.Controls.Add(nudHPPercentage);
             grpVitalBonuses.Controls.Add(lblPlus2);
+            grpVitalBonuses.Controls.Add(lblEnergyPlus);
             grpVitalBonuses.Controls.Add(lblPlus1);
             grpVitalBonuses.Controls.Add(nudManaBonus);
+            grpVitalBonuses.Controls.Add(nudEnergyBonus);
             grpVitalBonuses.Controls.Add(nudHealthBonus);
             grpVitalBonuses.Controls.Add(lblManaBonus);
+            grpVitalBonuses.Controls.Add(lblEnergyBonus);
             grpVitalBonuses.Controls.Add(lblHealthBonus);
             grpVitalBonuses.ForeColor = System.Drawing.Color.Gainsboro;
             grpVitalBonuses.Location = new System.Drawing.Point(16, 62);
             grpVitalBonuses.Margin = new Padding(4, 3, 4, 3);
             grpVitalBonuses.Name = "grpVitalBonuses";
             grpVitalBonuses.Padding = new Padding(4, 3, 4, 3);
-            grpVitalBonuses.Size = new Size(307, 127);
+            grpVitalBonuses.Size = new Size(307, 177);
             grpVitalBonuses.TabIndex = 58;
             grpVitalBonuses.TabStop = false;
             grpVitalBonuses.Text = "Vital Bonuses";
+            // 
+            // lblEnergyPercentage
+            // 
+            lblEnergyPercentage.AutoSize = true;
+            lblEnergyPercentage.Location = new System.Drawing.Point(251, 145);
+            lblEnergyPercentage.Margin = new Padding(2, 0, 2, 0);
+            lblEnergyPercentage.Name = "lblEnergyPercentage";
+            lblEnergyPercentage.Size = new Size(17, 15);
+            lblEnergyPercentage.TabIndex = 70;
+            lblEnergyPercentage.Text = "%";
             // 
             // lblPercentage2
             // 
@@ -1887,6 +1916,20 @@ namespace Intersect.Editor.Forms.Editors
             lblPercentage1.Size = new Size(17, 15);
             lblPercentage1.TabIndex = 69;
             lblPercentage1.Text = "%";
+            // 
+            // nudEnergyPercentage
+            // 
+            nudEnergyPercentage.BackColor = System.Drawing.Color.FromArgb(69, 73, 74);
+            nudEnergyPercentage.ForeColor = System.Drawing.Color.Gainsboro;
+            nudEnergyPercentage.Location = new System.Drawing.Point(155, 142);
+            nudEnergyPercentage.Margin = new Padding(4, 3, 4, 3);
+            nudEnergyPercentage.Maximum = new decimal(new int[] { 1000, 0, 0, 0 });
+            nudEnergyPercentage.Minimum = new decimal(new int[] { -100, 0, 0, int.MinValue });
+            nudEnergyPercentage.Name = "nudEnergyPercentage";
+            nudEnergyPercentage.Size = new Size(90, 23);
+            nudEnergyPercentage.TabIndex = 68;
+            nudEnergyPercentage.Value = new decimal(new int[] { 0, 0, 0, 0 });
+            nudEnergyPercentage.ValueChanged += nudEnergyPercentage_ValueChanged;
             // 
             // nudMPPercentage
             // 
@@ -1916,6 +1959,16 @@ namespace Intersect.Editor.Forms.Editors
             nudHPPercentage.Value = new decimal(new int[] { 0, 0, 0, 0 });
             nudHPPercentage.ValueChanged += nudHPPercentage_ValueChanged;
             // 
+            // lblEnergyPlus
+            // 
+            lblEnergyPlus.AutoSize = true;
+            lblEnergyPlus.Location = new System.Drawing.Point(133, 145);
+            lblEnergyPlus.Margin = new Padding(2, 0, 2, 0);
+            lblEnergyPlus.Name = "lblEnergyPlus";
+            lblEnergyPlus.Size = new Size(15, 15);
+            lblEnergyPlus.TabIndex = 66;
+            lblEnergyPlus.Text = "+";
+            // 
             // lblPlus2
             // 
             lblPlus2.AutoSize = true;
@@ -1935,6 +1988,20 @@ namespace Intersect.Editor.Forms.Editors
             lblPlus1.Size = new Size(15, 15);
             lblPlus1.TabIndex = 65;
             lblPlus1.Text = "+";
+            // 
+            // nudEnergyBonus
+            // 
+            nudEnergyBonus.BackColor = System.Drawing.Color.FromArgb(69, 73, 74);
+            nudEnergyBonus.ForeColor = System.Drawing.Color.Gainsboro;
+            nudEnergyBonus.Location = new System.Drawing.Point(14, 142);
+            nudEnergyBonus.Margin = new Padding(4, 3, 4, 3);
+            nudEnergyBonus.Maximum = new decimal(new int[] { 999999999, 0, 0, 0 });
+            nudEnergyBonus.Minimum = new decimal(new int[] { 999999999, 0, 0, int.MinValue });
+            nudEnergyBonus.Name = "nudEnergyBonus";
+            nudEnergyBonus.Size = new Size(111, 23);
+            nudEnergyBonus.TabIndex = 49;
+            nudEnergyBonus.Value = new decimal(new int[] { 0, 0, 0, 0 });
+            nudEnergyBonus.ValueChanged += nudEnergyBonus_ValueChanged;
             // 
             // nudManaBonus
             // 
@@ -1964,6 +2031,16 @@ namespace Intersect.Editor.Forms.Editors
             nudHealthBonus.Value = new decimal(new int[] { 0, 0, 0, 0 });
             nudHealthBonus.ValueChanged += nudHealthBonus_ValueChanged;
             // 
+            // lblEnergyBonus
+            // 
+            lblEnergyBonus.AutoSize = true;
+            lblEnergyBonus.Location = new System.Drawing.Point(10, 124);
+            lblEnergyBonus.Margin = new Padding(2, 0, 2, 0);
+            lblEnergyBonus.Name = "lblEnergyBonus";
+            lblEnergyBonus.Size = new Size(46, 15);
+            lblEnergyBonus.TabIndex = 44;
+            lblEnergyBonus.Text = "Energy:";
+            // 
             // lblManaBonus
             // 
             lblManaBonus.AutoSize = true;
@@ -1989,39 +2066,54 @@ namespace Intersect.Editor.Forms.Editors
             grpStatBonuses.BackColor = System.Drawing.Color.FromArgb(45, 45, 48);
             grpStatBonuses.BorderColor = System.Drawing.Color.FromArgb(90, 90, 90);
             grpStatBonuses.Controls.Add(lblPercentage5);
+            grpStatBonuses.Controls.Add(lblLuckPercentage);
             grpStatBonuses.Controls.Add(lblPercentage4);
             grpStatBonuses.Controls.Add(lblPercentage8);
             grpStatBonuses.Controls.Add(lblPercentage7);
             grpStatBonuses.Controls.Add(lblPercentage6);
             grpStatBonuses.Controls.Add(nudSpdPercentage);
+            grpStatBonuses.Controls.Add(nudLuckPercentage);
             grpStatBonuses.Controls.Add(nudMRPercentage);
             grpStatBonuses.Controls.Add(nudDefPercentage);
             grpStatBonuses.Controls.Add(nudMagPercentage);
             grpStatBonuses.Controls.Add(nudStrPercentage);
             grpStatBonuses.Controls.Add(lblPlus5);
+            grpStatBonuses.Controls.Add(lblLuckPlus);
             grpStatBonuses.Controls.Add(lblPlus4);
             grpStatBonuses.Controls.Add(lblPlus8);
             grpStatBonuses.Controls.Add(lblPlus7);
             grpStatBonuses.Controls.Add(lblPlus6);
             grpStatBonuses.Controls.Add(nudSpd);
+            grpStatBonuses.Controls.Add(nudLuck);
             grpStatBonuses.Controls.Add(nudMR);
             grpStatBonuses.Controls.Add(nudDef);
             grpStatBonuses.Controls.Add(nudMag);
             grpStatBonuses.Controls.Add(nudStr);
             grpStatBonuses.Controls.Add(lblSpd);
+            grpStatBonuses.Controls.Add(lblLuck);
             grpStatBonuses.Controls.Add(lblMR);
             grpStatBonuses.Controls.Add(lblDef);
             grpStatBonuses.Controls.Add(lblMag);
             grpStatBonuses.Controls.Add(lblStr);
             grpStatBonuses.ForeColor = System.Drawing.Color.Gainsboro;
-            grpStatBonuses.Location = new System.Drawing.Point(16, 576);
+            grpStatBonuses.Location = new System.Drawing.Point(16, 626);
             grpStatBonuses.Margin = new Padding(4, 3, 4, 3);
             grpStatBonuses.Name = "grpStatBonuses";
             grpStatBonuses.Padding = new Padding(4, 3, 4, 3);
-            grpStatBonuses.Size = new Size(307, 250);
+            grpStatBonuses.Size = new Size(307, 296);
             grpStatBonuses.TabIndex = 40;
             grpStatBonuses.TabStop = false;
             grpStatBonuses.Text = "Stat Bonuses";
+            // 
+            // lblLuckPercentage
+            // 
+            lblLuckPercentage.AutoSize = true;
+            lblLuckPercentage.Location = new System.Drawing.Point(280, 266);
+            lblLuckPercentage.Margin = new Padding(2, 0, 2, 0);
+            lblLuckPercentage.Name = "lblLuckPercentage";
+            lblLuckPercentage.Size = new Size(17, 15);
+            lblLuckPercentage.TabIndex = 82;
+            lblLuckPercentage.Text = "%";
             // 
             // lblPercentage5
             // 
@@ -2072,6 +2164,20 @@ namespace Intersect.Editor.Forms.Editors
             lblPercentage6.Size = new Size(17, 15);
             lblPercentage6.TabIndex = 78;
             lblPercentage6.Text = "%";
+            // 
+            // nudLuckPercentage
+            // 
+            nudLuckPercentage.BackColor = System.Drawing.Color.FromArgb(69, 73, 74);
+            nudLuckPercentage.ForeColor = System.Drawing.Color.Gainsboro;
+            nudLuckPercentage.Location = new System.Drawing.Point(192, 264);
+            nudLuckPercentage.Margin = new Padding(4, 3, 4, 3);
+            nudLuckPercentage.Maximum = new decimal(new int[] { 1000, 0, 0, 0 });
+            nudLuckPercentage.Minimum = new decimal(new int[] { -100, 0, 0, int.MinValue });
+            nudLuckPercentage.Name = "nudLuckPercentage";
+            nudLuckPercentage.Size = new Size(76, 23);
+            nudLuckPercentage.TabIndex = 77;
+            nudLuckPercentage.Value = new decimal(new int[] { 0, 0, 0, 0 });
+            nudLuckPercentage.ValueChanged += nudLuckPercentage_ValueChanged;
             // 
             // nudSpdPercentage
             // 
@@ -2143,6 +2249,16 @@ namespace Intersect.Editor.Forms.Editors
             nudStrPercentage.Value = new decimal(new int[] { 0, 0, 0, 0 });
             nudStrPercentage.ValueChanged += nudStrPercentage_ValueChanged;
             // 
+            // lblLuckPlus
+            // 
+            lblLuckPlus.AutoSize = true;
+            lblLuckPlus.Location = new System.Drawing.Point(164, 266);
+            lblLuckPlus.Margin = new Padding(2, 0, 2, 0);
+            lblLuckPlus.Name = "lblLuckPlus";
+            lblLuckPlus.Size = new Size(15, 15);
+            lblLuckPlus.TabIndex = 72;
+            lblLuckPlus.Text = "+";
+            // 
             // lblPlus5
             // 
             lblPlus5.AutoSize = true;
@@ -2192,6 +2308,19 @@ namespace Intersect.Editor.Forms.Editors
             lblPlus6.Size = new Size(15, 15);
             lblPlus6.TabIndex = 68;
             lblPlus6.Text = "+";
+            // 
+            // nudLuck
+            // 
+            nudLuck.BackColor = System.Drawing.Color.FromArgb(69, 73, 74);
+            nudLuck.ForeColor = System.Drawing.Color.Gainsboro;
+            nudLuck.Location = new System.Drawing.Point(18, 264);
+            nudLuck.Margin = new Padding(4, 3, 4, 3);
+            nudLuck.Maximum = new decimal(new int[] { 255, 0, 0, 0 });
+            nudLuck.Name = "nudLuck";
+            nudLuck.Size = new Size(140, 23);
+            nudLuck.TabIndex = 52;
+            nudLuck.Value = new decimal(new int[] { 0, 0, 0, 0 });
+            nudLuck.ValueChanged += nudLuck_ValueChanged;
             // 
             // nudSpd
             // 
@@ -2258,15 +2387,25 @@ namespace Intersect.Editor.Forms.Editors
             nudStr.Value = new decimal(new int[] { 0, 0, 0, 0 });
             nudStr.ValueChanged += nudStr_ValueChanged;
             // 
+            // lblLuck
+            // 
+            lblLuck.AutoSize = true;
+            lblLuck.Location = new System.Drawing.Point(13, 246);
+            lblLuck.Margin = new Padding(2, 0, 2, 0);
+            lblLuck.Name = "lblLuck";
+            lblLuck.Size = new Size(35, 15);
+            lblLuck.TabIndex = 47;
+            lblLuck.Text = "Luck:";
+            // 
             // lblSpd
             // 
             lblSpd.AutoSize = true;
             lblSpd.Location = new System.Drawing.Point(13, 200);
             lblSpd.Margin = new Padding(2, 0, 2, 0);
             lblSpd.Name = "lblSpd";
-            lblSpd.Size = new Size(42, 15);
+            lblSpd.Size = new Size(57, 15);
             lblSpd.TabIndex = 47;
-            lblSpd.Text = "Speed:";
+            lblSpd.Text = "Dexterity:";
             // 
             // lblMR
             // 
@@ -2274,9 +2413,9 @@ namespace Intersect.Editor.Forms.Editors
             lblMR.Location = new System.Drawing.Point(12, 152);
             lblMR.Margin = new Padding(2, 0, 2, 0);
             lblMR.Name = "lblMR";
-            lblMR.Size = new Size(76, 15);
+            lblMR.Size = new Size(37, 15);
             lblMR.TabIndex = 46;
-            lblMR.Text = "Magic Resist:";
+            lblMR.Text = "Spirit:";
             // 
             // lblDef
             // 
@@ -2284,9 +2423,9 @@ namespace Intersect.Editor.Forms.Editors
             lblDef.Location = new System.Drawing.Point(12, 104);
             lblDef.Margin = new Padding(2, 0, 2, 0);
             lblDef.Name = "lblDef";
-            lblDef.Size = new Size(44, 15);
+            lblDef.Size = new Size(53, 15);
             lblDef.TabIndex = 45;
-            lblDef.Text = "Armor:";
+            lblDef.Text = "Stamina:";
             // 
             // lblMag
             // 
@@ -2294,9 +2433,9 @@ namespace Intersect.Editor.Forms.Editors
             lblMag.Location = new System.Drawing.Point(12, 62);
             lblMag.Margin = new Padding(2, 0, 2, 0);
             lblMag.Name = "lblMag";
-            lblMag.Size = new Size(43, 15);
+            lblMag.Size = new Size(71, 15);
             lblMag.TabIndex = 44;
-            lblMag.Text = "Magic:";
+            lblMag.Text = "Intelligence:";
             // 
             // lblStr
             // 
@@ -3035,17 +3174,21 @@ namespace Intersect.Editor.Forms.Editors
             grpVitalBonuses.ResumeLayout(false);
             grpVitalBonuses.PerformLayout();
             ((ISupportInitialize)nudMPPercentage).EndInit();
+            ((ISupportInitialize)nudEnergyPercentage).EndInit();
             ((ISupportInitialize)nudHPPercentage).EndInit();
             ((ISupportInitialize)nudManaBonus).EndInit();
+            ((ISupportInitialize)nudEnergyBonus).EndInit();
             ((ISupportInitialize)nudHealthBonus).EndInit();
             grpStatBonuses.ResumeLayout(false);
             grpStatBonuses.PerformLayout();
             ((ISupportInitialize)nudSpdPercentage).EndInit();
+            ((ISupportInitialize)nudLuckPercentage).EndInit();
             ((ISupportInitialize)nudMRPercentage).EndInit();
             ((ISupportInitialize)nudDefPercentage).EndInit();
             ((ISupportInitialize)nudMagPercentage).EndInit();
             ((ISupportInitialize)nudStrPercentage).EndInit();
             ((ISupportInitialize)nudSpd).EndInit();
+            ((ISupportInitialize)nudLuck).EndInit();
             ((ISupportInitialize)nudMR).EndInit();
             ((ISupportInitialize)nudDef).EndInit();
             ((ISupportInitialize)nudMag).EndInit();
@@ -3141,11 +3284,13 @@ namespace Intersect.Editor.Forms.Editors
         private DarkNumericUpDown nudEffectPercent;
         private DarkNumericUpDown nudStatRangeHigh;
         private DarkNumericUpDown nudSpd;
+        private DarkNumericUpDown nudLuck;
         private DarkNumericUpDown nudMR;
         private DarkNumericUpDown nudDef;
         private DarkNumericUpDown nudMag;
         private DarkNumericUpDown nudStr;
         private Label lblSpd;
+        private Label lblLuck;
         private Label lblMR;
         private Label lblDef;
         private Label lblMag;
@@ -3157,8 +3302,10 @@ namespace Intersect.Editor.Forms.Editors
         private DarkCheckBox chkCanDrop;
         private DarkGroupBox grpVitalBonuses;
         private DarkNumericUpDown nudManaBonus;
+        private DarkNumericUpDown nudEnergyBonus;
         private DarkNumericUpDown nudHealthBonus;
         private Label lblManaBonus;
+        private Label lblEnergyBonus;
         private Label lblHealthBonus;
         private DarkComboBox cmbEquipmentAnimation;
         private Label lblEquipmentAnimation;
@@ -3184,25 +3331,31 @@ namespace Intersect.Editor.Forms.Editors
         private Label lblFolder;
         private DarkComboBox cmbFolder;
         private Label lblPercentage2;
+        private Label lblEnergyPercentage;
         private Label lblPercentage1;
         private DarkNumericUpDown nudMPPercentage;
+        private DarkNumericUpDown nudEnergyPercentage;
         private DarkNumericUpDown nudHPPercentage;
         private Label lblPlus2;
+        private Label lblEnergyPlus;
         private Label lblPlus1;
         private Label lblPercentage3;
         private DarkNumericUpDown nudIntervalPercentage;
         private Label lblPlus3;
         private Label lblPercentage5;
+        private Label lblLuckPercentage;
         private Label lblPercentage4;
         private Label lblPercentage8;
         private Label lblPercentage7;
         private Label lblPercentage6;
         private DarkNumericUpDown nudSpdPercentage;
+        private DarkNumericUpDown nudLuckPercentage;
         private DarkNumericUpDown nudMRPercentage;
         private DarkNumericUpDown nudDefPercentage;
         private DarkNumericUpDown nudMagPercentage;
         private DarkNumericUpDown nudStrPercentage;
         private Label lblPlus5;
+        private Label lblLuckPlus;
         private Label lblPlus4;
         private Label lblPlus8;
         private Label lblPlus7;

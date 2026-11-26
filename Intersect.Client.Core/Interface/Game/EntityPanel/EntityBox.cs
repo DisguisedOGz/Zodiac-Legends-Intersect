@@ -1,4 +1,4 @@
-using Intersect.Client.Core;
+﻿using Intersect.Client.Core;
 using Intersect.Client.Entities;
 using Intersect.Client.Entities.Events;
 using Intersect.Client.Framework.Entities;
@@ -38,6 +38,8 @@ public partial class EntityBox
     public float CurHpSize = -1;
 
     public float CurMpSize = -1;
+
+    public float CurEnSize = -1;
 
     public float CurShieldSize = -1;
 
@@ -86,6 +88,14 @@ public partial class EntityBox
     public Label MpLbl;
 
     public Label MpTitle;
+
+    public ImagePanel EnBackground;
+
+    public ImagePanel EnBar;
+
+    public Label EnLbl;
+
+    public Label EnTitle;
 
     public IEntity? MyEntity;
 
@@ -161,6 +171,20 @@ public partial class EntityBox
         MpTitle = new Label(EntityInfoPanel, "MPTitle");
         MpTitle.SetText(Strings.EntityBox.Vital1);
         MpLbl = new Label(EntityInfoPanel, "MPLabel");
+
+        // Energy (EN) vital - only laid out in PlayerBox.json
+        EnBackground = new ImagePanel(EntityInfoPanel, "ENBackground");
+        EnBar = new ImagePanel(EntityInfoPanel, "ENBar");
+        EnTitle = new Label(EntityInfoPanel, "ENTitle");
+        EnTitle.SetText(Strings.EntityBox.Vital2);
+        EnLbl = new Label(EntityInfoPanel, "ENLabel");
+        if (!_isPlayerBox)
+        {
+            EnBackground.Hide();
+            EnBar.Hide();
+            EnTitle.Hide();
+            EnLbl.Hide();
+        }
 
         ExpBackground = new ImagePanel(EntityInfoPanel, "EXPBackground");
         ExpBar = new ImagePanel(EntityInfoPanel, "EXPBar");
@@ -257,6 +281,14 @@ public partial class EntityBox
         MpBar.Show();
         MpTitle.Show();
         MpLbl.Show();
+
+        if (_isPlayerBox)
+        {
+            EnBackground.Show();
+            EnBar.Show();
+            EnTitle.Show();
+            EnLbl.Show();
+        }
         HpBackground.Show();
         HpBar.Show();
         HpLbl.Show();
@@ -271,10 +303,15 @@ public partial class EntityBox
         CurHpSize = -1;
         CurShieldSize = -1;
         CurMpSize = -1;
+        CurEnSize = -1;
         CurExpSize = -1;
         ShieldBar.Hide();
         UpdateHpBar(0, true);
         UpdateMpBar(0, true);
+        if (_isPlayerBox)
+        {
+            UpdateEnBar(0, true);
+        }
         if (MyEntity is Player)
         {
             UpdateXpBar(0, true);
@@ -330,6 +367,10 @@ public partial class EntityBox
                 MpBar.Hide();
                 MpTitle.Hide();
                 MpLbl.Hide();
+                EnBackground.Hide();
+                EnBar.Hide();
+                EnTitle.Hide();
+                EnLbl.Hide();
                 HpBackground.Hide();
                 HpBar.Hide();
                 HpLbl.Hide();
@@ -387,6 +428,10 @@ public partial class EntityBox
             UpdateMap();
             UpdateHpBar(elapsedTime);
             UpdateMpBar(elapsedTime);
+            if (_isPlayerBox)
+            {
+                UpdateEnBar(elapsedTime);
+            }
         }
         else
         {
@@ -694,6 +739,50 @@ public partial class EntityBox
             else
             {
                 UpdateGauge(MpBackground, MpBar, CurMpSize, barDirectionSetting);
+            }
+        }
+    }
+
+    private void UpdateEnBar(float elapsedTime, bool instant = false)
+    {
+        float targetEnSize;
+        var barDirectionSetting = ClientConfiguration.Instance.EntityBarDirections[(int)Vital.Energy];
+        var barPercentageSetting = Globals.Database.ShowManaAsPercentage;
+        var entityVital = MyEntity.Vitals[Vital.Energy];
+        var entityMaxVital = MyEntity.MaxVitals[Vital.Energy];
+
+        if (entityVital > 0)
+        {
+
+            var entityVitalRatio = (float)entityVital / entityMaxVital;
+            var vitalSize = (int)barDirectionSetting < (int)DisplayDirection.TopToBottom
+                ? EnBackground.Width
+                : EnBackground.Height;
+            float enPercentage = entityVitalRatio * 100;
+            var enPercentageText = $"{enPercentage:0.##}%";
+            var enValueText = Strings.EntityBox.Vital2Value.ToString(entityVital, entityMaxVital);
+            EnLbl.Text = barPercentageSetting ? enPercentageText : enValueText;
+            EnBackground.SetToolTipText(barPercentageSetting ? enValueText : enPercentageText);
+            targetEnSize = SetTargetBarSize(entityVitalRatio, vitalSize);
+        }
+        else
+        {
+            EnLbl.Text = barPercentageSetting ? "0%" : Strings.EntityBox.Vital2Value.ToString(0, entityMaxVital);
+            EnBackground.SetToolTipText(barPercentageSetting ? Strings.EntityBox.Vital2Value.ToString(0, entityMaxVital) : "0%");
+            targetEnSize = 0;
+        }
+
+        if ((int)targetEnSize != (int)CurEnSize)
+        {
+            CurEnSize = SetCurrentBarSize(elapsedTime, instant, targetEnSize, CurEnSize);
+
+            if (CurEnSize == 0)
+            {
+                EnBar.IsHidden = true;
+            }
+            else
+            {
+                UpdateGauge(EnBackground, EnBar, CurEnSize, barDirectionSetting);
             }
         }
     }
