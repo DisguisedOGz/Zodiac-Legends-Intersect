@@ -10,9 +10,9 @@ namespace Intersect.Server.General;
 
 public partial class Formulas
 {
-    private const string DefaultFormulaMagicDamage = "Random(((BaseDamage + (ScalingStat * ScaleFactor))) * CritMultiplier * .975, ((BaseDamage + (ScalingStat * ScaleFactor))) * CritMultiplier * 1.025) * (100 / (100 + V_MagicResist))";
-    private const string DefaultFormulaPhysicalDamage = "Random(((BaseDamage + (ScalingStat * ScaleFactor))) * CritMultiplier * .975, ((BaseDamage + (ScalingStat * ScaleFactor))) * CritMultiplier * 1.025) * (100 / (100 + V_Defense))";
-    private const string DefaultFormulaTrueDamage = "Random(((BaseDamage + (ScalingStat * ScaleFactor))) * CritMultiplier * .975, ((BaseDamage + (ScalingStat * ScaleFactor))) * CritMultiplier * 1.025)";
+    private const string DefaultFormulaMagicDamage = "Random((BaseDamage + (ScalingStat * ScaleFactor)) * CritMultiplier * .975, (BaseDamage + (ScalingStat * ScaleFactor)) * CritMultiplier * 1.025) * (100 / (100 + V_Intelligence))";
+    private const string DefaultFormulaPhysicalDamage = "Random((BaseDamage + (ScalingStat * ScaleFactor)) * CritMultiplier * .975, (BaseDamage + (ScalingStat * ScaleFactor)) * CritMultiplier * 1.025) * (100 / (100 + V_Strength))";
+    private const string DefaultFormulaTrueDamage = "Random((BaseDamage + (ScalingStat * ScaleFactor)) * CritMultiplier * .975, (BaseDamage + (ScalingStat * ScaleFactor)) * CritMultiplier * 1.025)";
 
     private static readonly string FormulasFile = Path.Combine(ServerContext.ResourceDirectory, "formulas.json");
     private static Formulas? _formulas;
@@ -104,20 +104,24 @@ public partial class Formulas
             expression.Parameters["ScalingStat"] = attacker.Stat[(int)scalingStat].Value();
             expression.Parameters["ScaleFactor"] = scaling / 100f;
             expression.Parameters["CritMultiplier"] = critMultiplier;
-            expression.Parameters["A_Attack"] = attacker.Stat[(int)Stat.Attack].Value();
-            expression.Parameters["A_Defense"] = attacker.Stat[(int)Stat.Defense].Value();
-            expression.Parameters["A_Speed"] = attacker.Stat[(int)Stat.Speed].Value();
-            expression.Parameters["A_AbilityPwr"] = attacker.Stat[(int)Stat.AbilityPower].Value();
-            expression.Parameters["A_MagicResist"] = attacker.Stat[(int)Stat.MagicResist].Value();
+
+            expression.Parameters["A_Strength"] = attacker.Stat[(int)Stat.Strength].Value();
+            expression.Parameters["A_Dexterity"] = attacker.Stat[(int)Stat.Dexterity].Value();
+            expression.Parameters["A_Intelligence"] = attacker.Stat[(int)Stat.Intelligence].Value();
+            expression.Parameters["A_Stamina"] = attacker.Stat[(int)Stat.Stamina].Value();
+            expression.Parameters["A_Spirit"] = attacker.Stat[(int)Stat.Spirit].Value();
+            expression.Parameters["A_Luck"] = attacker.Stat[(int)Stat.Luck].Value();
             expression.Parameters["A_Level"] = attacker.Level;
-            expression.Parameters["V_Attack"] = victim.Stat[(int)Stat.Attack].Value();
-            expression.Parameters["V_Defense"] = victim.Stat[(int)Stat.Defense].Value();
-            expression.Parameters["V_Speed"] = victim.Stat[(int)Stat.Speed].Value();
-            expression.Parameters["V_AbilityPwr"] = victim.Stat[(int)Stat.AbilityPower].Value();
-            expression.Parameters["V_MagicResist"] = victim.Stat[(int)Stat.MagicResist].Value();
+
+            expression.Parameters["V_Strength"] = victim.Stat[(int)Stat.Strength].Value();
+            expression.Parameters["V_Dexterity"] = victim.Stat[(int)Stat.Dexterity].Value();
+            expression.Parameters["V_Intelligence"] = victim.Stat[(int)Stat.Intelligence].Value();
+            expression.Parameters["V_Stamina"] = victim.Stat[(int)Stat.Stamina].Value();
+            expression.Parameters["V_Spirit"] = victim.Stat[(int)Stat.Spirit].Value();
+            expression.Parameters["V_Luck"] = victim.Stat[(int)Stat.Luck].Value();
             expression.Parameters["V_Level"] = victim.Level;
 
-            expression.EvaluateFunction += delegate(string name, FunctionArgs args)
+            expression.EvaluateFunction += delegate (string name, FunctionArgs args)
             {
                 ArgumentNullException.ThrowIfNull(args);
 

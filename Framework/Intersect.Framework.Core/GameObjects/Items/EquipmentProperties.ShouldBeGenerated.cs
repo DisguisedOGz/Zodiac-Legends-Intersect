@@ -9,39 +9,45 @@ namespace Intersect.Framework.Core.GameObjects.Items;
 public partial class EquipmentProperties
 {
     [JsonIgnore]
-    public ItemRange StatRange_Attack
+    public ItemRange StatRange_Strength
     {
-        get => StatRanges.TryGetValue(Stat.Attack, out var range) ? range : StatRange_Attack = new ItemRange();
-        set => StatRanges[Stat.Attack] = value;
+        get => StatRanges.TryGetValue(Stat.Strength, out var range) ? range : StatRange_Strength = new ItemRange();
+        set => StatRanges[Stat.Strength] = value;
     }
 
     [JsonIgnore]
-    public ItemRange StatRange_AbilityPower
+    public ItemRange StatRange_Dexterity
+    {
+        get => StatRanges.TryGetValue(Stat.Dexterity, out var range) ? range : StatRange_Dexterity = new ItemRange();
+        set => StatRanges[Stat.Dexterity] = value;
+    }
+
+    [JsonIgnore]
+    public ItemRange StatRange_Intelligence
     {
         get =>
-            StatRanges.TryGetValue(Stat.AbilityPower, out var range) ? range : StatRange_AbilityPower = new ItemRange();
-        set => StatRanges[Stat.AbilityPower] = value;
+            StatRanges.TryGetValue(Stat.Intelligence, out var range) ? range : StatRange_Intelligence = new ItemRange();
+        set => StatRanges[Stat.Intelligence] = value;
     }
 
     [JsonIgnore]
-    public ItemRange StatRange_Defense
+    public ItemRange StatRange_Stamina
     {
-        get => StatRanges.TryGetValue(Stat.Defense, out var range) ? range : StatRange_Defense = new ItemRange();
-        set => StatRanges[Stat.Defense] = value;
+        get => StatRanges.TryGetValue(Stat.Stamina, out var range) ? range : StatRange_Stamina = new ItemRange();
+        set => StatRanges[Stat.Stamina] = value;
     }
 
     [JsonIgnore]
-    public ItemRange StatRange_MagicResist
+    public ItemRange StatRange_Spirit
     {
-        get =>
-            StatRanges.TryGetValue(Stat.MagicResist, out var range) ? range : StatRange_MagicResist = new ItemRange();
-        set => StatRanges[Stat.MagicResist] = value;
+        get => StatRanges.TryGetValue(Stat.Spirit, out var range) ? range : StatRange_Spirit = new ItemRange();
+        set => StatRanges[Stat.Spirit] = value;
     }
 
     [JsonIgnore]
-    public ItemRange StatRange_Speed
+    public ItemRange StatRange_Luck
     {
-        get => StatRanges.TryGetValue(Stat.Speed, out var range) ? range : StatRange_Speed = new ItemRange();
-        set => StatRanges[Stat.Speed] = value;
+        get => StatRanges.TryGetValue(Stat.Luck, out var range) ? range : StatRange_Luck = new ItemRange();
+        set => StatRanges[Stat.Luck] = value;
     }
 }

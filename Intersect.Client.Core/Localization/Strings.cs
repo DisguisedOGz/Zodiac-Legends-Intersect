@@ -10,6 +10,7 @@ using Intersect.Framework.Core.Security;
 using Intersect.Framework.Reflection;
 using Intersect.Localization;
 using Microsoft.Extensions.Logging;
+using NCalc;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 
@@ -325,25 +326,25 @@ public static partial class Strings
                 break;
 
             case JObject serializedDictionary:
-            {
-                var keys = dictionary.Keys.ToList();
-                foreach (var key in keys)
                 {
-                    var stringKey = key?.ToString() ??
-                                    throw new InvalidOperationException(
-                                        $"{key}.{nameof(key.ToString)}() returned null"
-                                    );
-                    if (!serializedDictionary.TryGetValue(stringKey, out var token) || token?.Type != JTokenType.String)
+                    var keys = dictionary.Keys.ToList();
+                    foreach (var key in keys)
                     {
-                        missingStrings.Add($"{groupType.Name}.{fieldInfo.Name}[{key}]");
-                        serializedDictionary[stringKey] = (string)dictionary[key];
-                        continue;
-                    }
+                        var stringKey = key?.ToString() ??
+                                        throw new InvalidOperationException(
+                                            $"{key}.{nameof(key.ToString)}() returned null"
+                                        );
+                        if (!serializedDictionary.TryGetValue(stringKey, out var token) || token?.Type != JTokenType.String)
+                        {
+                            missingStrings.Add($"{groupType.Name}.{fieldInfo.Name}[{key}]");
+                            serializedDictionary[stringKey] = (string)dictionary[key];
+                            continue;
+                        }
 
-                    dictionary[key] = token.Value<string>();
+                        dictionary[key] = token.Value<string>();
+                    }
+                    break;
                 }
-                break;
-            }
         }
     }
 
@@ -380,7 +381,7 @@ public static partial class Strings
                     break;
 
                 default:
-                    if (fieldValue?.GetType() is {} fieldType && typeof(Dictionary<,>).ExtendedBy(fieldType))
+                    if (fieldValue?.GetType() is { } fieldType && typeof(Dictionary<,>).ExtendedBy(fieldType))
                     {
                         var typeArguments = fieldType.GenericTypeArguments;
                         var keyType = typeArguments.First();
@@ -810,11 +811,12 @@ public static partial class Strings
 
         [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
         public static Dictionary<Stat, LocalizedString> Stats = new() {
-            { Stat.Attack, @"Attack" },
-            { Stat.AbilityPower, @"Ability Power" },
-            { Stat.Defense, @"Defense" },
-            { Stat.MagicResist, @"Magic Resist" },
-            { Stat.Speed, @"Speed" },
+            { Stat.Strength, @"Strength" },
+            { Stat.Dexterity, @"Dexterity" },
+            { Stat.Intelligence, @"Intelligence" },
+            { Stat.Stamina, @"Stamina" },
+            { Stat.Spirit, @"Spirit" },
+            { Stat.Luck, @"Luck" },
         };
 
         [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
@@ -1111,6 +1113,12 @@ public static partial class Strings
 
         [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
         public static LocalizedString Vital1Value = @"{00} / {01}";
+
+        [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+        public static LocalizedString Vital2 = @"EN:";
+
+        [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+        public static LocalizedString Vital2Value = @"{00} / {01}";
     }
 
     public partial struct Alerts
@@ -1764,21 +1772,23 @@ If you are sure you want to hand over your guild enter '\c{{#ff8080}}{02}\c{{}}'
         [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
         public static Dictionary<int, LocalizedString> StatCounts = new Dictionary<int, LocalizedString>
         {
-            {0, @"Attack:"},
-            {1, @"Ability Power:"},
-            {2, @"Defense:"},
-            {3, @"Magic Resist:"},
-            {4, @"Speed:"},
+            {0, @"Strength:"},
+            {1, @"Dexterity:"},
+            {2, @"Intelligence:"},
+            {3, @"Stamina:"},
+            {4, @"Spirit:"},
+            {5, @"Luck:"},
         };
 
         [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
         public static Dictionary<int, LocalizedString> Stats = new Dictionary<int, LocalizedString>
         {
-            {0, @"Attack"},
-            {1, @"Ability Power"},
-            {2, @"Defense"},
-            {3, @"Magic Resist"},
-            {4, @"Speed"},
+            {0, @"Strength"},
+            {1, @"Dexterity"},
+            {2, @"Intelligence"},
+            {3, @"Stamina"},
+            {4, @"Spirit"},
+            {5, @"Luck"},
         };
 
         [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
@@ -1786,6 +1796,7 @@ If you are sure you want to hand over your guild enter '\c{{#ff8080}}{02}\c{{}}'
         {
             {0, @"HP:"},
             {1, @"MP:"},
+            {2, @"EN:"},
         };
 
         [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
@@ -1793,6 +1804,7 @@ If you are sure you want to hand over your guild enter '\c{{#ff8080}}{02}\c{{}}'
         {
             {0, @"HP Regen:"},
             {1, @"MP Regen:"},
+            {2, @"EN Regen:"},
         };
 
         // String Dictionaries (A - Z):
@@ -2313,6 +2325,12 @@ If you are sure you want to hand over your guild enter '\c{{#ff8080}}{02}\c{{}}'
 
         [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
         public static LocalizedString Vital1Value = @"{00} / {01}";
+
+        [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+        public static LocalizedString Vital2 = @"EN:";
+
+        [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+        public static LocalizedString Vital2Value = @"{00} / {01}";
     }
 
     public partial struct QuestLog
@@ -2667,21 +2685,23 @@ If you are sure you want to hand over your guild enter '\c{{#ff8080}}{02}\c{{}}'
         [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
         public static Dictionary<int, LocalizedString> Stats = new Dictionary<int, LocalizedString>
         {
-            {0, @"Attack"},
-            {1, @"Ability Power"},
-            {2, @"Defense"},
-            {3, @"Magic Resist"},
-            {4, @"Speed"},
+            {0, @"Strength"},
+            {1, @"Dexterity"},
+            {2, @"Intelligence"},
+            {3, @"Stamina"},
+            {4, @"Spirit"},
+            {5, @"Luck"},
         };
 
         [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
         public static Dictionary<int, LocalizedString> StatCounts = new Dictionary<int, LocalizedString>
         {
-            {0, @"Attack:"},
-            {1, @"Ability Power:"},
-            {2, @"Defense:"},
-            {3, @"Magic Resist:"},
-            {4, @"Speed:"},
+            {0, @"Strength:"},
+            {1, @"Dexterity:"},
+            {2, @"Intelligence:"},
+            {3, @"Stamina:"},
+            {4, @"Spirit:"},
+            {5, @"Luck:"},
         };
 
         [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
@@ -2700,6 +2720,7 @@ If you are sure you want to hand over your guild enter '\c{{#ff8080}}{02}\c{{}}'
         {
             {0, @"HP Cost:"},
             {1, @"MP Cost:"},
+            {2, @"EN Cost:"},
         };
 
         [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
@@ -2707,6 +2728,7 @@ If you are sure you want to hand over your guild enter '\c{{#ff8080}}{02}\c{{}}'
         {
             {0, @"HP Damage:"},
             {1, @"MP Damage:"},
+            {2, @"EN Damage:"},
         };
 
         [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
@@ -2714,6 +2736,7 @@ If you are sure you want to hand over your guild enter '\c{{#ff8080}}{02}\c{{}}'
         {
             {0, @"HP Recovery:"},
             {1, @"MP Recovery:"},
+            {2, @"EN Recovery:"},
         };
     }
 

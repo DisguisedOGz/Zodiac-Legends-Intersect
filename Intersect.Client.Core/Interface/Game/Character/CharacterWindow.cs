@@ -19,20 +19,24 @@ public partial class CharacterWindow
     //Equipment List
     public List<EquipmentItem> Items = new List<EquipmentItem>();
 
-    Label mAbilityPwrLabel;
-
-    Button mAddAbilityPwrBtn;
-
-    Button mAddAttackBtn;
-
-    Button mAddDefenseBtn;
-
-    Button mAddMagicResistBtn;
-
-    Button mAddSpeedBtn;
-
     //Stats
-    Label mAttackLabel;
+    Label mStrengthLabel;
+    Button mAddStrengthBtn;
+
+    Label mDexterityLabel;
+    Button mAddDexterityBtn;
+
+    Label mIntelligenceLabel;
+    Button mAddIntelligenceBtn;
+
+    Label mStaminaLabel;
+    Button mAddStaminaBtn;
+
+    Label mSpiritLabel;
+    Button mAddSpiritBtn;
+
+    Label mLuckLabel;
+    Button mAddLuckBtn;
 
     private ImagePanel mCharacterContainer;
 
@@ -49,15 +53,9 @@ public partial class CharacterWindow
 
     private string mCurrentSprite = string.Empty;
 
-    Label mDefenseLabel;
-
     private ItemProperties mItemProperties = null;
 
-    Label mMagicRstLabel;
-
     Label mPointsLabel;
-
-    Label mSpeedLabel;
 
     public ImagePanel[] PaperdollPanels;
 
@@ -70,7 +68,7 @@ public partial class CharacterWindow
 
     //Extra Buffs
     Button _detailsButton;
-    
+
     ClassDescriptor mPlayer;
 
     long HpRegenAmount;
@@ -120,26 +118,29 @@ public partial class CharacterWindow
         var statsLabel = new Label(mCharacterWindow, "StatsLabel");
         statsLabel.SetText(Strings.Character.Stats);
 
-        mAttackLabel = new Label(mCharacterWindow, "AttackLabel");
+        mStrengthLabel = new Label(mCharacterWindow, "StrengthLabel");
+        mAddStrengthBtn = new Button(mCharacterWindow, "IncreaseStrengthButton");
+        mAddStrengthBtn.Clicked += _addStrengthBtn_Clicked;
 
-        mAddAttackBtn = new Button(mCharacterWindow, "IncreaseAttackButton");
-        mAddAttackBtn.Clicked += _addAttackBtn_Clicked;
+        mDexterityLabel = new Label(mCharacterWindow, "DexterityLabel");
+        mAddDexterityBtn = new Button(mCharacterWindow, "IncreaseDexterityButton");
+        mAddDexterityBtn.Clicked += _addDexterityBtn_Clicked;
 
-        mDefenseLabel = new Label(mCharacterWindow, "DefenseLabel");
-        mAddDefenseBtn = new Button(mCharacterWindow, "IncreaseDefenseButton");
-        mAddDefenseBtn.Clicked += _addDefenseBtn_Clicked;
+        mIntelligenceLabel = new Label(mCharacterWindow, "IntelligenceLabel");
+        mAddIntelligenceBtn = new Button(mCharacterWindow, "IncreaseIntelligenceButton");
+        mAddIntelligenceBtn.Clicked += _addIntelligenceBtn_Clicked;
 
-        mSpeedLabel = new Label(mCharacterWindow, "SpeedLabel");
-        mAddSpeedBtn = new Button(mCharacterWindow, "IncreaseSpeedButton");
-        mAddSpeedBtn.Clicked += _addSpeedBtn_Clicked;
+        mStaminaLabel = new Label(mCharacterWindow, "StaminaLabel");
+        mAddStaminaBtn = new Button(mCharacterWindow, "IncreaseStaminaButton");
+        mAddStaminaBtn.Clicked += _addStaminaBtn_Clicked;
 
-        mAbilityPwrLabel = new Label(mCharacterWindow, "AbilityPowerLabel");
-        mAddAbilityPwrBtn = new Button(mCharacterWindow, "IncreaseAbilityPowerButton");
-        mAddAbilityPwrBtn.Clicked += _addAbilityPwrBtn_Clicked;
+        mSpiritLabel = new Label(mCharacterWindow, "SpiritLabel");
+        mAddSpiritBtn = new Button(mCharacterWindow, "IncreaseSpiritButton");
+        mAddSpiritBtn.Clicked += _addSpiritBtn_Clicked;
 
-        mMagicRstLabel = new Label(mCharacterWindow, "MagicResistLabel");
-        mAddMagicResistBtn = new Button(mCharacterWindow, "IncreaseMagicResistButton");
-        mAddMagicResistBtn.Clicked += _addMagicResistBtn_Clicked;
+        mLuckLabel = new Label(mCharacterWindow, "LuckLabel");
+        mAddLuckBtn = new Button(mCharacterWindow, "IncreaseLuckButton");
+        mAddLuckBtn.Clicked += _addLuckBtn_Clicked;
 
         mPointsLabel = new Label(mCharacterWindow, "PointsLabel");
 
@@ -161,29 +162,34 @@ public partial class CharacterWindow
     }
 
     //Update Button Event Handlers
-    void _addMagicResistBtn_Clicked(Base sender, MouseButtonState arguments)
+    void _addStrengthBtn_Clicked(Base sender, MouseButtonState arguments)
     {
-        PacketSender.SendUpgradeStat((int) Stat.MagicResist);
+        PacketSender.SendUpgradeStat((int)Stat.Strength);
     }
 
-    void _addAbilityPwrBtn_Clicked(Base sender, MouseButtonState arguments)
+    void _addDexterityBtn_Clicked(Base sender, MouseButtonState arguments)
     {
-        PacketSender.SendUpgradeStat((int) Stat.AbilityPower);
+        PacketSender.SendUpgradeStat((int)Stat.Dexterity);
     }
 
-    void _addSpeedBtn_Clicked(Base sender, MouseButtonState arguments)
+    void _addIntelligenceBtn_Clicked(Base sender, MouseButtonState arguments)
     {
-        PacketSender.SendUpgradeStat((int) Stat.Speed);
+        PacketSender.SendUpgradeStat((int)Stat.Intelligence);
     }
 
-    void _addDefenseBtn_Clicked(Base sender, MouseButtonState arguments)
+    void _addStaminaBtn_Clicked(Base sender, MouseButtonState arguments)
     {
-        PacketSender.SendUpgradeStat((int) Stat.Defense);
+        PacketSender.SendUpgradeStat((int)Stat.Stamina);
     }
 
-    void _addAttackBtn_Clicked(Base sender, MouseButtonState arguments)
+    void _addSpiritBtn_Clicked(Base sender, MouseButtonState arguments)
     {
-        PacketSender.SendUpgradeStat((int) Stat.Attack);
+        PacketSender.SendUpgradeStat((int)Stat.Spirit);
+    }
+
+    void _addLuckBtn_Clicked(Base sender, MouseButtonState arguments)
+    {
+        PacketSender.SendUpgradeStat((int)Stat.Luck);
     }
 
     //Methods
@@ -200,24 +206,10 @@ public partial class CharacterWindow
         );
 
         //Load Portrait
-        //UNCOMMENT THIS LINE IF YOU'D RATHER HAVE A FACE HERE IGameTexture faceTex = Globals.ContentManager.GetTexture(Framework.Content.TextureType.Face, Globals.Me.Face);
         var entityTex = Globals.ContentManager.GetTexture(
             Framework.Content.TextureType.Entity, Globals.Me.Sprite
         );
 
-        /* UNCOMMENT THIS BLOCK IF YOU"D RATHER HAVE A FACE HERE if (Globals.Me.Face != "" && Globals.Me.Face != _currentSprite && faceTex != null)
-         {
-             _characterPortrait.Texture = faceTex;
-             _characterPortrait.SetTextureRect(0, 0, faceTex.GetWidth(), faceTex.GetHeight());
-             _characterPortrait.SizeToContents();
-             Align.Center(_characterPortrait);
-             _characterPortrait.IsHidden = false;
-             for (int i = 0; i < Options.Instance.Equipment.Slots.Count; i++)
-             {
-                 _paperdollPanels[i].Hide();
-             }
-         }
-         else */
         if (!string.IsNullOrWhiteSpace(Globals.Me.Sprite) && Globals.Me.Sprite != mCurrentSprite && entityTex != null)
         {
             for (var z = 0; z < Options.Instance.Equipment.Paperdoll.Directions[1].Count; z++)
@@ -300,56 +292,67 @@ public partial class CharacterWindow
             }
         }
 
-        mAttackLabel.SetText(
+        mStrengthLabel.SetText(
             Strings.Character.StatLabelValue.ToString(
-                Strings.Combat.Stats[Stat.Attack],
-                Globals.Me.Stat[(int)Stat.Attack]
+                Strings.Combat.Stats[Stat.Strength],
+                Globals.Me.Stat[(int)Stat.Strength]
             )
         );
 
-        mAbilityPwrLabel.SetText(
+        mDexterityLabel.SetText(
             Strings.Character.StatLabelValue.ToString(
-                Strings.Combat.Stats[Stat.AbilityPower],
-                Globals.Me.Stat[(int)Stat.AbilityPower]
+                Strings.Combat.Stats[Stat.Dexterity],
+                Globals.Me.Stat[(int)Stat.Dexterity]
             )
         );
 
-        mDefenseLabel.SetText(
+        mIntelligenceLabel.SetText(
             Strings.Character.StatLabelValue.ToString(
-                Strings.Combat.Stats[Stat.Defense],
-                Globals.Me.Stat[(int)Stat.Defense]
+                Strings.Combat.Stats[Stat.Intelligence],
+                Globals.Me.Stat[(int)Stat.Intelligence]
             )
         );
 
-        mMagicRstLabel.SetText(
+        mStaminaLabel.SetText(
             Strings.Character.StatLabelValue.ToString(
-                Strings.Combat.Stats[Stat.MagicResist],
-                Globals.Me.Stat[(int)Stat.MagicResist]
+                Strings.Combat.Stats[Stat.Stamina],
+                Globals.Me.Stat[(int)Stat.Stamina]
             )
         );
 
-        mSpeedLabel.SetText(
+        mSpiritLabel.SetText(
             Strings.Character.StatLabelValue.ToString(
-                Strings.Combat.Stats[Stat.Speed],
-                Globals.Me.Stat[(int)Stat.Speed]
+                Strings.Combat.Stats[Stat.Spirit],
+                Globals.Me.Stat[(int)Stat.Spirit]
+            )
+        );
+
+        mLuckLabel.SetText(
+            Strings.Character.StatLabelValue.ToString(
+                Strings.Combat.Stats[Stat.Luck],
+                Globals.Me.Stat[(int)Stat.Luck]
             )
         );
 
         mPointsLabel.SetText(Strings.Character.Points.ToString(Globals.Me.StatPoints));
-        mAddAbilityPwrBtn.IsHidden = Globals.Me.StatPoints == 0 ||
-                                     Globals.Me.Stat[(int) Stat.AbilityPower] == Options.Instance.Player.MaxStat;
 
-        mAddAttackBtn.IsHidden =
-            Globals.Me.StatPoints == 0 || Globals.Me.Stat[(int) Stat.Attack] == Options.Instance.Player.MaxStat;
+        mAddStrengthBtn.IsHidden =
+            Globals.Me.StatPoints == 0 || Globals.Me.Stat[(int)Stat.Strength] == Options.Instance.Player.MaxStat;
 
-        mAddDefenseBtn.IsHidden = Globals.Me.StatPoints == 0 ||
-                                  Globals.Me.Stat[(int) Stat.Defense] == Options.Instance.Player.MaxStat;
+        mAddDexterityBtn.IsHidden =
+            Globals.Me.StatPoints == 0 || Globals.Me.Stat[(int)Stat.Dexterity] == Options.Instance.Player.MaxStat;
 
-        mAddMagicResistBtn.IsHidden = Globals.Me.StatPoints == 0 ||
-                                      Globals.Me.Stat[(int) Stat.MagicResist] == Options.Instance.Player.MaxStat;
+        mAddIntelligenceBtn.IsHidden =
+            Globals.Me.StatPoints == 0 || Globals.Me.Stat[(int)Stat.Intelligence] == Options.Instance.Player.MaxStat;
 
-        mAddSpeedBtn.IsHidden =
-            Globals.Me.StatPoints == 0 || Globals.Me.Stat[(int) Stat.Speed] == Options.Instance.Player.MaxStat;
+        mAddStaminaBtn.IsHidden =
+            Globals.Me.StatPoints == 0 || Globals.Me.Stat[(int)Stat.Stamina] == Options.Instance.Player.MaxStat;
+
+        mAddSpiritBtn.IsHidden =
+            Globals.Me.StatPoints == 0 || Globals.Me.Stat[(int)Stat.Spirit] == Options.Instance.Player.MaxStat;
+
+        mAddLuckBtn.IsHidden =
+            Globals.Me.StatPoints == 0 || Globals.Me.Stat[(int)Stat.Luck] == Options.Instance.Player.MaxStat;
 
         UpdateEquippedItems();
     }

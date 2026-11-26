@@ -44,6 +44,14 @@ namespace Intersect.Server.Entities;
 
 public partial class Player : Entity
 {
+    // Legends of Zodiac Player stat-to-vital & regen constants
+    public const long HealthPerStamina = 10;           // +10 Max HP per Stamina
+    public const long ManaPerIntelligence = 10;        // +10 Max Mana per Intelligence
+    public const long BasePlayerEnergy = 100;          // Base Energy pool for skills & weapon attacks
+    public const double HealthRegenPerSpiritPerSec = 0.5;   // +0.5 HP/sec per Spirit
+    public const double ManaRegenPerIntPerSec = 0.5;        // +0.5 Mana/sec per Intelligence
+    public const double EnergyRegenPerStaminaPerSec = 0.5;  // +0.5 Energy/sec per Stamina
+
     [NotMapped, JsonIgnore]
     public Guid PreviousMapInstanceId = Guid.Empty;
 
@@ -94,11 +102,11 @@ public partial class Player : Entity
 
     [NotMapped]
     public virtual ImmutableArray<Bag> Bags =>
-        [..Items.Where(item => item.BagId.HasValue && item.BagId.Value != default).Select(item => item.Bag)];
+        [.. Items.Where(item => item.BagId.HasValue && item.BagId.Value != default).Select(item => item.Bag)];
 
     [NotMapped]
     public virtual ImmutableArray<Guid> BagIds =>
-        [..Items.Where(item => item.BagId.HasValue && item.BagId.Value != default).Select(item => item.BagId ?? default)];
+        [.. Items.Where(item => item.BagId.HasValue && item.BagId.Value != default).Select(item => item.BagId ?? default)];
 
     /// <summary>
     /// Returns a list of all equipped <see cref="Item"/>s
@@ -909,11 +917,6 @@ public partial class Player : Entity
 
                                     EventLookup.AddOrUpdate(tmpEvent.Id, tmpEvent, (key, oldValue) => tmpEvent);
                                     EventBaseIdLookup.AddOrUpdate(mapEvent.Id, tmpEvent, (key, oldvalue) => tmpEvent);
-                                    //var newTileLookup = new Dictionary<MapTileLoc, Event>(EventTileLookup);
-                                    ////If we get a collision here we need to rethink the MapTileLoc struct..
-                                    ////We want a fast lookup through this dictionary and this is hopefully a solution over using a slow Tuple.
-                                    //newTileLookup.Add(loc, tmpEvent);
-                                    //EventTileLookup = newTileLookup;
 
                                     EventTileLookup.AddOrUpdate(loc, tmpEvent, (key, oldvalue) => tmpEvent);
                                 }
@@ -1029,9 +1032,6 @@ public partial class Player : Entity
         }
         if (outInstance != null && outInstance.MapId != Guid.Empty)
         {
-            //var newTileLookup = new Dictionary<MapTileLoc, Event>(EventTileLookup);
-            //newTileLookup.Remove(new MapTileLoc(outInstance.MapId, outInstance.SpawnX, outInstance.SpawnY));
-            //EventTileLookup = newTileLookup;
             EventTileLookup.TryRemove(new MapTileLoc(outInstance.MapId, outInstance.SpawnX, outInstance.SpawnY), out Event val);
         }
         if (outInstance?.PageInstance?.GlobalClone != null)
@@ -1167,10 +1167,7 @@ public partial class Player : Entity
         Debug.Assert(ClassDescriptor.Lookup != null, "ClassBase.Lookup != null");
 
         var playerClass = ClassDescriptor.Get(ClassId);
-        if (playerClass?.VitalRegen == null)
-        {
-            return;
-        }
+        var regenIntervalSeconds = Math.Max(0.1, Options.Instance.Combat.RegenTime / 1000.0);
 
         foreach (Vital vital in Enum.GetValues(typeof(Vital)))
         {
@@ -1187,19 +1184,37 @@ public partial class Player : Entity
                 continue;
             }
 
-            var vitalRegenRate = (playerClass.VitalRegen[vitalId] + GetEquipmentVitalRegen(vital)) / 100f;
-            var regenValue = (long)Math.Max(1, maxVitalValue * vitalRegenRate) *
-                             Math.Abs(Math.Sign(vitalRegenRate));
+            long classAndEquipRegen = 0;
+            if (playerClass?.VitalRegen != null && vitalId < playerClass.VitalRegen.Length)
+            {
+                var vitalRegenRate = (playerClass.VitalRegen[vitalId] + GetEquipmentVitalRegen(vital)) / 100f;
+                classAndEquipRegen = (long)Math.Max(1, maxVitalValue * vitalRegenRate) *
+                                     Math.Abs(Math.Sign(vitalRegenRate));
+            }
 
-            AddVital(vital, regenValue);
+            // Legends of Zodiac stat-driven per-second regeneration:
+            // Spirit -> HP/sec, Intelligence -> Mana/sec, Stamina -> Energy/sec
+            long statRegen = vital switch
+            {
+                Vital.Health => (long)Math.Round(Math.Max(0, Stat[(int)Enums.Stat.Spirit].Value()) * HealthRegenPerSpiritPerSec * regenIntervalSeconds),
+                Vital.Mana => (long)Math.Round(Math.Max(0, Stat[(int)Enums.Stat.Intelligence].Value()) * ManaRegenPerIntPerSec * regenIntervalSeconds),
+                Vital.Energy => (long)Math.Round(Math.Max(0, Stat[(int)Enums.Stat.Stamina].Value()) * EnergyRegenPerStaminaPerSec * regenIntervalSeconds),
+                _ => 0
+            };
+
+            var totalRegen = classAndEquipRegen + statRegen;
+            if (totalRegen > 0)
+            {
+                AddVital(vital, totalRegen);
+            }
         }
     }
 
     public override long GetMaxVital(int vital)
     {
         var classDescriptor = ClassDescriptor.Get(this.ClassId);
-        long classVital = 20;
-        if (classDescriptor != null)
+        long classVital = vital == (int)Vital.Energy ? BasePlayerEnergy : 20;
+        if (classDescriptor != null && vital < classDescriptor.BaseVital.Length)
         {
             if (classDescriptor.IncreasePercentage)
             {
@@ -1212,23 +1227,37 @@ public partial class Player : Entity
             }
         }
 
+        // Legends of Zodiac stat-to-vital scaling:
+        // Stamina increases Max HP, Intelligence increases Max Mana
+        if (Stat != null)
+        {
+            if (vital == (int)Vital.Health)
+            {
+                classVital += Math.Max(0, Stat[(int)Enums.Stat.Stamina]?.Value() ?? 0) * HealthPerStamina;
+            }
+            else if (vital == (int)Vital.Mana)
+            {
+                classVital += Math.Max(0, Stat[(int)Enums.Stat.Intelligence]?.Value() ?? 0) * ManaPerIntelligence;
+            }
+        }
+
         var baseVital = classVital;
 
         // Loop through equipment and see if any items grant vital buffs
         foreach (var item in EquippedItems.ToArray())
         {
-            if (ItemDescriptor.TryGet(item.ItemId, out var descriptor))
+            if (ItemDescriptor.TryGet(item.ItemId, out var descriptor) && vital < descriptor.VitalsGiven.Length)
             {
                 classVital += descriptor.VitalsGiven[vital] + descriptor.PercentageVitalsGiven[vital] * baseVital / 100;
             }
         }
 
-        //Must have at least 1 hp and no less than 0 mp
+        //Must have at least 1 hp and no less than 0 mp or energy
         if (vital == (int)Vital.Health)
         {
             classVital = Math.Max(classVital, 1);
         }
-        else if (vital == (int)Vital.Mana)
+        else if (vital == (int)Vital.Mana || vital == (int)Vital.Energy)
         {
             classVital = Math.Max(classVital, 0);
         }
@@ -1246,6 +1275,7 @@ public partial class Player : Entity
         //If add/remove equipment then our vitals might exceed the new max.. this should fix those cases.
         SetVital(Vital.Health, GetVital(Vital.Health));
         SetVital(Vital.Mana, GetVital(Vital.Mana));
+        SetVital(Vital.Energy, GetVital(Vital.Energy));
     }
 
     #region Leveling
@@ -1328,7 +1358,7 @@ public partial class Player : Entity
         {
             while (targetLevel < Level)
             {
-                SetLevel(Level - 1, sendPackets:false);
+                SetLevel(Level - 1, sendPackets: false);
                 messageList.Add((Strings.Player.LevelLost.ToString(Level), CustomColors.Combat.LevelLost));
 
                 if ((classDescriptor?.Id == ClassId || ClassDescriptor.TryGet(ClassId, out classDescriptor)) && classDescriptor?.Spells != default)
@@ -1789,7 +1819,7 @@ public partial class Player : Entity
             }
             else
             {
-                base.TryAttack(target, 1, DamageType.Physical, Enums.Stat.Attack, 100, 10, 1.5);
+                base.TryAttack(target, 1, DamageType.Physical, Enums.Stat.Strength, 100, 10, 1.5);
             }
         }
     }
@@ -3310,7 +3340,7 @@ public partial class Player : Entity
             return false;
         }
 
-        mapInstance.SpawnItem(AsItemSource(),X, Y, itemInSlot, itemDescriptor.IsStackable ? amount : 1, Id);
+        mapInstance.SpawnItem(AsItemSource(), X, Y, itemInSlot, itemDescriptor.IsStackable ? amount : 1, Id);
 
         itemInSlot.Quantity = Math.Max(0, itemInSlot.Quantity - amount);
 
@@ -3931,7 +3961,10 @@ public partial class Player : Entity
 
         foreach (var item in EquippedItems)
         {
-            regen += item.Descriptor.VitalsRegen[(int)vital];
+            if ((int)vital < item.Descriptor.VitalsRegen.Length)
+            {
+                regen += item.Descriptor.VitalsRegen[(int)vital];
+            }
         }
 
         return regen;
@@ -5757,7 +5790,11 @@ public partial class Player : Entity
 
         if (CastTime == 0)
         {
-            CastTime = Timing.Global.Milliseconds + spellDescriptor.CastDuration;
+            var dex = Stat?[(int)Enums.Stat.Dexterity]?.Value() ?? 0;
+            var hasteReduction = Math.Min(MaxHasteReduction, Math.Max(0, dex) * DexterityHastePerPoint);
+            var scaledCastDuration = (long)Math.Round(spellDescriptor.CastDuration * (1.0 - hasteReduction));
+
+            CastTime = Timing.Global.Milliseconds + Math.Max(0, scaledCastDuration);
 
             //Remove stealth status.
             foreach (var status in CachedStatuses)
@@ -7514,6 +7551,11 @@ public partial class Player : Entity
             return;
         }
 
+        var dex = Stat?[(int)Enums.Stat.Dexterity]?.Value() ?? 0;
+        var hasteReduction = spell.IgnoreCooldownReduction
+            ? 0.0
+            : Math.Min(MaxHasteReduction, Math.Max(0, dex) * DexterityHastePerPoint);
+
         // Are we dealing with a cooldown group?
         if (spell.CooldownGroup.Trim().Length > 0)
         {
@@ -7523,8 +7565,9 @@ public partial class Player : Entity
         else
         {
             // No, handle singular cooldown as normal.
-            var cooldownReduction = 1 - (spell.IgnoreCooldownReduction ? 0 : GetEquipmentBonusEffect(ItemEffect.CooldownReduction) / 100f);
-            AssignSpellCooldown(spell.Id, Timing.Global.MillisecondsUtc + (long)(spell.CooldownDuration * cooldownReduction));
+            var equipCdr = spell.IgnoreCooldownReduction ? 0f : GetEquipmentBonusEffect(ItemEffect.CooldownReduction) / 100f;
+            var totalMultiplier = Math.Max(0.0, (1.0 - equipCdr) * (1.0 - hasteReduction));
+            AssignSpellCooldown(spell.Id, Timing.Global.MillisecondsUtc + (long)(spell.CooldownDuration * totalMultiplier));
             PacketSender.SendSpellCooldown(this, spell.Id);
         }
     }

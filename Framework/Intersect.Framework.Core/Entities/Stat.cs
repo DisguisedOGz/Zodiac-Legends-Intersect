@@ -2,13 +2,15 @@ namespace Intersect.Enums;
 
 public enum Stat
 {
-    Attack = 0,
+    Strength = 0,
 
-    AbilityPower,
+    Dexterity,
 
-    Defense,
+    Intelligence,
 
-    MagicResist,
+    Stamina,
 
-    Speed,
+    Spirit,
+
+    Luck,
 }
