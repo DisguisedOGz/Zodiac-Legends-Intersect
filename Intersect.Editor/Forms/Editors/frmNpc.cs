@@ -1,4 +1,4 @@
-using System.ComponentModel;
+﻿using System.ComponentModel;
 using System.Drawing.Imaging;
 using DarkUI.Forms;
 using Intersect.Editor.Content;
@@ -303,11 +303,11 @@ public partial class FrmNpc : EditorForm
             cmbOnDeathEventKiller.SelectedIndex = EventDescriptor.ListIndex(mEditorItem.OnDeathEventId) + 1;
             cmbOnDeathEventParty.SelectedIndex = EventDescriptor.ListIndex(mEditorItem.OnDeathPartyEventId) + 1;
 
-            nudStr.Value = mEditorItem.Stats[(int)Stat.Attack];
-            nudMag.Value = mEditorItem.Stats[(int)Stat.AbilityPower];
-            nudDef.Value = mEditorItem.Stats[(int)Stat.Defense];
-            nudMR.Value = mEditorItem.Stats[(int)Stat.MagicResist];
-            nudSpd.Value = mEditorItem.Stats[(int)Stat.Speed];
+            nudStr.Value = mEditorItem.Stats[(int)Stat.Strength];
+            nudMag.Value = mEditorItem.Stats[(int)Stat.Intelligence];
+            nudDef.Value = mEditorItem.Stats[(int)Stat.Stamina];
+            nudMR.Value = mEditorItem.Stats[(int)Stat.Spirit];
+            nudSpd.Value = mEditorItem.Stats[(int)Stat.Dexterity];
             nudHp.Value = mEditorItem.MaxVitals[(int)Vital.Health];
             nudMana.Value = mEditorItem.MaxVitals[(int)Vital.Mana];
             nudExp.Value = mEditorItem.Experience;
@@ -668,27 +668,27 @@ public partial class FrmNpc : EditorForm
 
     private void nudStr_ValueChanged(object sender, EventArgs e)
     {
-        mEditorItem.Stats[(int)Stat.Attack] = (int)nudStr.Value;
+        mEditorItem.Stats[(int)Stat.Strength] = (int)nudStr.Value;
     }
 
     private void nudMag_ValueChanged(object sender, EventArgs e)
     {
-        mEditorItem.Stats[(int)Stat.AbilityPower] = (int)nudMag.Value;
+        mEditorItem.Stats[(int)Stat.Intelligence] = (int)nudMag.Value;
     }
 
     private void nudDef_ValueChanged(object sender, EventArgs e)
     {
-        mEditorItem.Stats[(int)Stat.Defense] = (int)nudDef.Value;
+        mEditorItem.Stats[(int)Stat.Stamina] = (int)nudDef.Value;
     }
 
     private void nudMR_ValueChanged(object sender, EventArgs e)
     {
-        mEditorItem.Stats[(int)Stat.MagicResist] = (int)nudMR.Value;
+        mEditorItem.Stats[(int)Stat.Spirit] = (int)nudMR.Value;
     }
 
     private void nudSpd_ValueChanged(object sender, EventArgs e)
     {
-        mEditorItem.Stats[(int)Stat.Speed] = (int)nudSpd.Value;
+        mEditorItem.Stats[(int)Stat.Dexterity] = (int)nudSpd.Value;
     }
 
     private void nudDamage_ValueChanged(object sender, EventArgs e)

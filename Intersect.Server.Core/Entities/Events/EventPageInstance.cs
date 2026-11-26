@@ -1,4 +1,4 @@
-using Intersect.Enums;
+﻿using Intersect.Enums;
 using Intersect.Framework.Core;
 using Intersect.Framework.Core.GameObjects.Animations;
 using Intersect.Framework.Core.GameObjects.Events;
@@ -318,7 +318,7 @@ public partial class EventPageInstance : Entity
     public override int[] GetStatValues()
     {
         var stats = new int[Enum.GetValues<Stat>().Length];
-        stats[(int)Enums.Stat.Speed] = Speed;
+        stats[(int)Enums.Stat.Dexterity] = Speed;
         return stats;
     }
 

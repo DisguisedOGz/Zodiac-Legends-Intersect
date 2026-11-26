@@ -1,4 +1,4 @@
-using System.Diagnostics.CodeAnalysis;
+﻿using System.Diagnostics.CodeAnalysis;
 using System.Numerics;
 using Intersect.Client.Core;
 using Intersect.Client.Entities.Events;
@@ -608,7 +608,7 @@ public partial class Entity : IEntity
     //Returns the amount of time required to traverse 1 tile
     public virtual float GetMovementTime()
     {
-        var time = 1000f / (float)(1 + Math.Log(Stat[(int)Enums.Stat.Speed]));
+        var time = 250f * (1 + Math.Min(0.20f, Math.Max(0, Stat[(int)Enums.Stat.Stamina]) * 0.0015f));
         if (DirectionFacing > Direction.Right)
         {
             time *= MathHelper.UnitDiagonalLength;
@@ -1004,10 +1004,7 @@ public partial class Entity : IEntity
         }
 
         //Otherwise return the legacy attack speed calculation
-        return (int)(Options.Instance.Combat.MaxAttackRate +
-                     (Options.Instance.Combat.MinAttackRate - Options.Instance.Combat.MaxAttackRate) *
-                     (((float)Options.Instance.Player.MaxStat - Stat[(int)Enums.Stat.Speed]) /
-                      Options.Instance.Player.MaxStat));
+        return (int)(Options.Instance.Combat.MinAttackRate * (1 - Math.Min(0.50, Math.Max(0, Stat[(int)Enums.Stat.Dexterity]) * 0.004)));
     }
 
     /// <summary>

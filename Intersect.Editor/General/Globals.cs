@@ -196,16 +196,18 @@ public static partial class Globals
     {
         switch (statnum)
         {
-            case (int) Stat.Attack:
-                return "Attack";
-            case (int) Stat.AbilityPower:
-                return "Ability Power";
-            case (int) Stat.Defense:
-                return "Defense";
-            case (int) Stat.MagicResist:
-                return "Magic Resist";
-            case (int) Stat.Speed:
-                return "Speed";
+            case (int) Stat.Strength:
+                return "Strength";
+            case (int) Stat.Dexterity:
+                return "Dexterity";
+            case (int) Stat.Intelligence:
+                return "Intelligence";
+            case (int) Stat.Stamina:
+                return "Stamina";
+            case (int) Stat.Spirit:
+                return "Spirit";
+            case (int) Stat.Luck:
+                return "Luck";
             default:
                 return "Invalid Stat";
         }

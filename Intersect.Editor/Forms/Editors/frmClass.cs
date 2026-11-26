@@ -1,4 +1,4 @@
-using DarkUI.Forms;
+﻿using DarkUI.Forms;
 using Intersect.Editor.Content;
 using Intersect.Editor.Core;
 using Intersect.Editor.General;
@@ -149,11 +149,12 @@ public partial class FrmClass : EditorForm
         {
             pnlContainer.Show();
             txtName.Text = mEditorItem.Name;
-            nudAttack.Value = mEditorItem.BaseStat[(int) Stat.Attack];
-            nudMag.Value = mEditorItem.BaseStat[(int) Stat.AbilityPower];
-            nudDef.Value = mEditorItem.BaseStat[(int) Stat.Defense];
-            nudMR.Value = mEditorItem.BaseStat[(int) Stat.MagicResist];
-            nudSpd.Value = mEditorItem.BaseStat[(int) Stat.Speed];
+            // Updated to new Zodiac stats
+            nudAttack.Value = mEditorItem.BaseStat[(int) Stat.Strength];
+            nudMag.Value = mEditorItem.BaseStat[(int) Stat.Intelligence];
+            nudDef.Value = mEditorItem.BaseStat[(int) Stat.Stamina];
+            nudMR.Value = mEditorItem.BaseStat[(int) Stat.Spirit];
+            nudSpd.Value = mEditorItem.BaseStat[(int) Stat.Dexterity];
             nudBaseHP.Value = Math.Max(
                 Math.Min(mEditorItem.BaseVital[(int) Vital.Health], nudBaseHP.Maximum), nudBaseHP.Minimum
             );
@@ -305,7 +306,7 @@ public partial class FrmClass : EditorForm
             GameContentManager.GetOverridesFor(GameContentManager.TextureType.Entity, "attack").ToArray()
         );
         cmbScalingStat.Items.Clear();
-        for (var x = 0; x < ((int)Stat.Speed) + 1; x++)
+        for (var x = 0; x < ((int)Stat.Dexterity) + 1; x++)
         {
             cmbScalingStat.Items.Add(Globals.GetStatName(x));
         }
@@ -781,19 +782,19 @@ public partial class FrmClass : EditorForm
         nudMpIncrease.Value = Math.Min(nudMpIncrease.Maximum, mEditorItem.VitalIncrease[(int) Vital.Mana]);
 
         nudStrengthIncrease.Value = Math.Min(
-            nudStrengthIncrease.Maximum, mEditorItem.StatIncrease[(int) Stat.Attack]
+            nudStrengthIncrease.Maximum, mEditorItem.StatIncrease[(int) Stat.Strength]
         );
 
-        nudArmorIncrease.Value = Math.Min(nudArmorIncrease.Maximum, mEditorItem.StatIncrease[(int) Stat.Defense]);
+        nudArmorIncrease.Value = Math.Min(nudArmorIncrease.Maximum, mEditorItem.StatIncrease[(int) Stat.Stamina]);
         nudMagicIncrease.Value = Math.Min(
-            nudMagicIncrease.Maximum, mEditorItem.StatIncrease[(int) Stat.AbilityPower]
+            nudMagicIncrease.Maximum, mEditorItem.StatIncrease[(int) Stat.Intelligence]
         );
 
         nudMagicResistIncrease.Value = Math.Min(
-            nudMagicResistIncrease.Maximum, mEditorItem.StatIncrease[(int) Stat.MagicResist]
+            nudMagicResistIncrease.Maximum, mEditorItem.StatIncrease[(int) Stat.Spirit]
         );
 
-        nudSpeedIncrease.Value = Math.Min(nudSpeedIncrease.Maximum, mEditorItem.StatIncrease[(int) Stat.Speed]);
+        nudSpeedIncrease.Value = Math.Min(nudSpeedIncrease.Maximum, mEditorItem.StatIncrease[(int) Stat.Dexterity]);
 
         lblHpIncrease.Text = Strings.ClassEditor.hpboost.ToString(
             rdoStaticIncrease.Checked ? "" : Strings.ClassEditor.boostpercent.ToString()
@@ -967,22 +968,22 @@ public partial class FrmClass : EditorForm
 
     private void nudStr_ValueChanged(object sender, EventArgs e)
     {
-        mEditorItem.BaseStat[(int) Stat.Attack] = (int) nudAttack.Value;
+        mEditorItem.BaseStat[(int) Stat.Strength] = (int) nudAttack.Value;
     }
 
     private void nudMag_ValueChanged(object sender, EventArgs e)
     {
-        mEditorItem.BaseStat[(int) Stat.AbilityPower] = (int) nudMag.Value;
+        mEditorItem.BaseStat[(int) Stat.Intelligence] = (int) nudMag.Value;
     }
 
     private void nudDef_ValueChanged(object sender, EventArgs e)
     {
-        mEditorItem.BaseStat[(int) Stat.Defense] = (int) nudDef.Value;
+        mEditorItem.BaseStat[(int) Stat.Stamina] = (int) nudDef.Value;
     }
 
     private void nudMR_ValueChanged(object sender, EventArgs e)
     {
-        mEditorItem.BaseStat[(int) Stat.MagicResist] = (int) nudMR.Value;
+        mEditorItem.BaseStat[(int) Stat.Spirit] = (int) nudMR.Value;
     }
 
     private void nudPoints_ValueChanged(object sender, EventArgs e)
@@ -992,7 +993,7 @@ public partial class FrmClass : EditorForm
 
     private void nudSpd_ValueChanged(object sender, EventArgs e)
     {
-        mEditorItem.BaseStat[(int) Stat.Speed] = (int) nudSpd.Value;
+        mEditorItem.BaseStat[(int) Stat.Dexterity] = (int) nudSpd.Value;
     }
 
     private void nudLevel_ValueChanged(object sender, EventArgs e)
@@ -1044,31 +1045,31 @@ public partial class FrmClass : EditorForm
 
     private void nudArmorIncrease_ValueChanged(object sender, EventArgs e)
     {
-        mEditorItem.StatIncrease[(int) Stat.Defense] = (int) nudArmorIncrease.Value;
+        mEditorItem.StatIncrease[(int) Stat.Stamina] = (int) nudArmorIncrease.Value;
         UpdateIncreases();
     }
 
     private void nudMagicResistIncrease_ValueChanged(object sender, EventArgs e)
     {
-        mEditorItem.StatIncrease[(int) Stat.MagicResist] = (int) nudMagicResistIncrease.Value;
+        mEditorItem.StatIncrease[(int) Stat.Spirit] = (int) nudMagicResistIncrease.Value;
         UpdateIncreases();
     }
 
     private void nudStrengthIncrease_ValueChanged(object sender, EventArgs e)
     {
-        mEditorItem.StatIncrease[(int) Stat.Attack] = (int) nudStrengthIncrease.Value;
+        mEditorItem.StatIncrease[(int) Stat.Strength] = (int) nudStrengthIncrease.Value;
         UpdateIncreases();
     }
 
     private void nudMagicIncrease_ValueChanged(object sender, EventArgs e)
     {
-        mEditorItem.StatIncrease[(int) Stat.AbilityPower] = (int) nudMagicIncrease.Value;
+        mEditorItem.StatIncrease[(int) Stat.Intelligence] = (int) nudMagicIncrease.Value;
         UpdateIncreases();
     }
 
     private void nudSpeedIncrease_ValueChanged(object sender, EventArgs e)
     {
-        mEditorItem.StatIncrease[(int) Stat.Speed] = (int) nudSpeedIncrease.Value;
+        mEditorItem.StatIncrease[(int) Stat.Dexterity] = (int) nudSpeedIncrease.Value;
         UpdateIncreases();
     }
 

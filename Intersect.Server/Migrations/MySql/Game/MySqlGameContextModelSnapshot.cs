@@ -1421,7 +1421,7 @@ namespace Intersect.Server.Migrations.MySql.Game
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.OwnsOne("Intersect.GameObjects.Ranges.ItemRange", "StatRange_AbilityPower", b1 =>
+                    b.OwnsOne("Intersect.GameObjects.Ranges.ItemRange", "StatRange_Dexterity", b1 =>
                         {
                             b1.Property<Guid>("EquipmentPropertiesDescriptorId")
                                 .HasColumnType("char(36)")
@@ -1441,7 +1441,7 @@ namespace Intersect.Server.Migrations.MySql.Game
                                 .HasForeignKey("EquipmentPropertiesDescriptorId");
                         });
 
-                    b.OwnsOne("Intersect.GameObjects.Ranges.ItemRange", "StatRange_Attack", b1 =>
+                    b.OwnsOne("Intersect.GameObjects.Ranges.ItemRange", "StatRange_Intelligence", b1 =>
                         {
                             b1.Property<Guid>("EquipmentPropertiesDescriptorId")
                                 .HasColumnType("char(36)")
@@ -1461,7 +1461,7 @@ namespace Intersect.Server.Migrations.MySql.Game
                                 .HasForeignKey("EquipmentPropertiesDescriptorId");
                         });
 
-                    b.OwnsOne("Intersect.GameObjects.Ranges.ItemRange", "StatRange_Defense", b1 =>
+                    b.OwnsOne("Intersect.GameObjects.Ranges.ItemRange", "StatRange_Luck", b1 =>
                         {
                             b1.Property<Guid>("EquipmentPropertiesDescriptorId")
                                 .HasColumnType("char(36)")
@@ -1481,7 +1481,7 @@ namespace Intersect.Server.Migrations.MySql.Game
                                 .HasForeignKey("EquipmentPropertiesDescriptorId");
                         });
 
-                    b.OwnsOne("Intersect.GameObjects.Ranges.ItemRange", "StatRange_MagicResist", b1 =>
+                    b.OwnsOne("Intersect.GameObjects.Ranges.ItemRange", "StatRange_Spirit", b1 =>
                         {
                             b1.Property<Guid>("EquipmentPropertiesDescriptorId")
                                 .HasColumnType("char(36)")
@@ -1501,7 +1501,27 @@ namespace Intersect.Server.Migrations.MySql.Game
                                 .HasForeignKey("EquipmentPropertiesDescriptorId");
                         });
 
-                    b.OwnsOne("Intersect.GameObjects.Ranges.ItemRange", "StatRange_Speed", b1 =>
+                    b.OwnsOne("Intersect.GameObjects.Ranges.ItemRange", "StatRange_Stamina", b1 =>
+                        {
+                            b1.Property<Guid>("EquipmentPropertiesDescriptorId")
+                                .HasColumnType("char(36)")
+                                .UseCollation("ascii_general_ci");
+
+                            b1.Property<int>("HighRange")
+                                .HasColumnType("int");
+
+                            b1.Property<int>("LowRange")
+                                .HasColumnType("int");
+
+                            b1.HasKey("EquipmentPropertiesDescriptorId");
+
+                            b1.ToTable("Items_EquipmentProperties");
+
+                            b1.WithOwner()
+                                .HasForeignKey("EquipmentPropertiesDescriptorId");
+                        });
+
+                    b.OwnsOne("Intersect.GameObjects.Ranges.ItemRange", "StatRange_Strength", b1 =>
                         {
                             b1.Property<Guid>("EquipmentPropertiesDescriptorId")
                                 .HasColumnType("char(36)")
@@ -1523,15 +1543,17 @@ namespace Intersect.Server.Migrations.MySql.Game
 
                     b.Navigation("Descriptor");
 
-                    b.Navigation("StatRange_AbilityPower");
+                    b.Navigation("StatRange_Dexterity");
 
-                    b.Navigation("StatRange_Attack");
+                    b.Navigation("StatRange_Intelligence");
 
-                    b.Navigation("StatRange_Defense");
+                    b.Navigation("StatRange_Luck");
 
-                    b.Navigation("StatRange_MagicResist");
+                    b.Navigation("StatRange_Spirit");
 
-                    b.Navigation("StatRange_Speed");
+                    b.Navigation("StatRange_Stamina");
+
+                    b.Navigation("StatRange_Strength");
                 });
 
             modelBuilder.Entity("Intersect.Framework.Core.GameObjects.Items.ItemDescriptor", b =>

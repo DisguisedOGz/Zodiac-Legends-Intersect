@@ -1,4 +1,4 @@
-using System.Collections.Concurrent;
+﻿using System.Collections.Concurrent;
 using System.ComponentModel.DataAnnotations.Schema;
 using System.Diagnostics.CodeAnalysis;
 using System.Numerics;
@@ -31,6 +31,20 @@ namespace Intersect.Server.Entities;
 
 public abstract partial class Entity : IEntity
 {
+    // Zodiac stat constants
+    protected const float BaseMoveTimeMs = 250f;
+    protected const float StaminaMoveSlowPerPoint = 0.0015f;
+    protected const float MaxStaminaMoveSlow = 0.20f;
+    protected const double BaseHitChance = 95.0;
+    protected const double StrengthAccuracyPerPoint = 0.50;
+    protected const double DexterityDodgePerPoint = 0.50;
+    protected const double DexterityCritPerPoint = 0.35;
+    protected const double DexterityHastePerPoint = 0.004;
+    protected const double MaxHasteReduction = 0.50;
+    protected const double LuckCritDamagePerPoint = 0.015;
+    protected const float LuckDropRatePerPoint = 0.005f;
+    protected const int EnergyGainOnHit = 5;
+
     //Instance Values
     private Guid _id = Guid.NewGuid();
 
@@ -1039,7 +1053,8 @@ public abstract partial class Entity : IEntity
     //Returns the amount of time required to traverse 1 tile
     public virtual float GetMovementTime()
     {
-        var time = 1000f / (float)(1 + Math.Log(Stat[(int)Enums.Stat.Speed].Value()));
+        var staminaSlow = Math.Min(MaxStaminaMoveSlow, Math.Max(0, Stat[(int)Enums.Stat.Stamina].Value()) * StaminaMoveSlowPerPoint);
+        var time = BaseMoveTimeMs * (1 + staminaSlow);
         if (Dir > Direction.Right)
         {
             time *= MathHelper.UnitDiagonalLength;
@@ -1393,10 +1408,9 @@ public abstract partial class Entity : IEntity
     //Combat
     public virtual int CalculateAttackTime()
     {
-        return (int)(Options.Instance.Combat.MaxAttackRate +
-                      (Options.Instance.Combat.MinAttackRate - Options.Instance.Combat.MaxAttackRate) *
-                      (((float)Options.Instance.Player.MaxStat - Stat[(int)Enums.Stat.Speed].Value()) /
-                       Options.Instance.Player.MaxStat));
+        // Base swing time reduced by Dexterity haste, capped at MaxHasteReduction
+        var haste = Math.Min(MaxHasteReduction, Math.Max(0, Stat[(int)Enums.Stat.Dexterity].Value()) * DexterityHastePerPoint);
+        return (int)(Options.Instance.Combat.MinAttackRate * (1 - haste));
     }
 
     public void TryBlock(bool blocking)
@@ -2081,15 +2095,38 @@ public abstract partial class Entity : IEntity
         var enemyVitals = enemy.GetVitals();
         var invulnerable = enemy.CachedStatuses.Any(status => status.Type == SpellEffect.Invulnerable);
 
+        var attackerStrength = Math.Max(0, Stat[(int)Enums.Stat.Strength].Value());
+        var attackerDexterity = Math.Max(0, Stat[(int)Enums.Stat.Dexterity].Value());
+        var attackerLuck = Math.Max(0, Stat[(int)Enums.Stat.Luck].Value());
+
+        // Zodiac hit chance: base + Strength accuracy - target Dexterity dodge
+        if (damagingAttack && enemy is not Resource && !invulnerable)
+        {
+            var targetDexterity = Math.Max(0, enemy.Stat[(int)Enums.Stat.Dexterity].Value());
+            var hitChance = Math.Clamp(
+                BaseHitChance + attackerStrength * StrengthAccuracyPerPoint - targetDexterity * DexterityDodgePerPoint,
+                0.0,
+                100.0
+            );
+            if (Randomization.Next(0, 10000) >= hitChance * 100)
+            {
+                PacketSender.SendActionMsg(enemy, Strings.Combat.Miss, CustomColors.Combat.Missed);
+                return;
+            }
+        }
+
         bool isCrit = false;
-        //Is this a critical hit?
-        if (Randomization.Next(1, 101) > critChance)
+        //Is this a critical hit? (Dexterity adds crit chance)
+        var totalCritChance = critChance + attackerDexterity * DexterityCritPerPoint;
+        if (Randomization.Next(0, 10000) >= totalCritChance * 100)
         {
             critMultiplier = 1;
         }
         else
         {
             isCrit = true;
+            // Luck scales crit damage
+            critMultiplier *= 1 + attackerLuck * LuckCritDamagePerPoint;
         }
 
         //If the enemy is a resource, the original base damage value will be used on "Calculate Damages", if not, we need change...
@@ -2212,6 +2249,7 @@ public abstract partial class Entity : IEntity
             else if (baseDamage < 0 && !enemy.IsFullVital(Vital.Health))
             {
                 enemy.AddVital(Vital.Health, -baseDamage);
+                AddVital(Vital.Energy, EnergyGainOnHit);
                 PacketSender.SendActionMsg(
                     enemy, Strings.Combat.AddSymbol + Math.Abs(baseDamage), CustomColors.Combat.Heal
                 );
@@ -3158,7 +3196,9 @@ public abstract partial class Entity : IEntity
             }
 
             var playerKiller = killer as Player;
-            var dropRateModifier = 1 + (playerKiller?.GetEquipmentBonusEffect(ItemEffect.Luck) / 100f ?? 0);
+            var killerLuck = Math.Max(0, killer?.Stat?[(int)Enums.Stat.Luck]?.Value() ?? 0);
+            var dropRateModifier = (1 + (playerKiller?.GetEquipmentBonusEffect(ItemEffect.Luck) / 100f ?? 0)) *
+                                   (1 + killerLuck * LuckDropRatePerPoint);
             if (!ShouldDropItem(killer, itemDescriptor, drop, dropRateModifier, out Guid lootOwner))
             {
                 continue;

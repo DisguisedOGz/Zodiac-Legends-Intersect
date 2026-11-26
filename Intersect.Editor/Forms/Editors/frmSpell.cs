@@ -1,4 +1,4 @@
-using DarkUI.Controls;
+﻿using DarkUI.Controls;
 using DarkUI.Forms;
 using Intersect.Editor.Content;
 using Intersect.Editor.Core;
@@ -356,17 +356,17 @@ public partial class FrmSpell : EditorForm
             nudHPDamage.Value = mEditorItem.Combat.VitalDiff[(int)Vital.Health];
             nudMPDamage.Value = mEditorItem.Combat.VitalDiff[(int)Vital.Mana];
 
-            nudStr.Value = mEditorItem.Combat.StatDiff[(int)Stat.Attack];
-            nudDef.Value = mEditorItem.Combat.StatDiff[(int)Stat.Defense];
-            nudSpd.Value = mEditorItem.Combat.StatDiff[(int)Stat.Speed];
-            nudMag.Value = mEditorItem.Combat.StatDiff[(int)Stat.AbilityPower];
-            nudMR.Value = mEditorItem.Combat.StatDiff[(int)Stat.MagicResist];
+            nudStr.Value = mEditorItem.Combat.StatDiff[(int)Stat.Strength];
+            nudDef.Value = mEditorItem.Combat.StatDiff[(int)Stat.Stamina];
+            nudSpd.Value = mEditorItem.Combat.StatDiff[(int)Stat.Dexterity];
+            nudMag.Value = mEditorItem.Combat.StatDiff[(int)Stat.Intelligence];
+            nudMR.Value = mEditorItem.Combat.StatDiff[(int)Stat.Spirit];
 
-            nudStrPercentage.Value = mEditorItem.Combat.PercentageStatDiff[(int)Stat.Attack];
-            nudDefPercentage.Value = mEditorItem.Combat.PercentageStatDiff[(int)Stat.Defense];
-            nudMagPercentage.Value = mEditorItem.Combat.PercentageStatDiff[(int)Stat.AbilityPower];
-            nudMRPercentage.Value = mEditorItem.Combat.PercentageStatDiff[(int)Stat.MagicResist];
-            nudSpdPercentage.Value = mEditorItem.Combat.PercentageStatDiff[(int)Stat.Speed];
+            nudStrPercentage.Value = mEditorItem.Combat.PercentageStatDiff[(int)Stat.Strength];
+            nudDefPercentage.Value = mEditorItem.Combat.PercentageStatDiff[(int)Stat.Stamina];
+            nudMagPercentage.Value = mEditorItem.Combat.PercentageStatDiff[(int)Stat.Intelligence];
+            nudMRPercentage.Value = mEditorItem.Combat.PercentageStatDiff[(int)Stat.Spirit];
+            nudSpdPercentage.Value = mEditorItem.Combat.PercentageStatDiff[(int)Stat.Dexterity];
 
             chkFriendly.Checked = Convert.ToBoolean(mEditorItem.Combat.Friendly);
             cmbDamageType.SelectedIndex = mEditorItem.Combat.DamageType;
@@ -833,52 +833,52 @@ public partial class FrmSpell : EditorForm
 
     private void nudStr_ValueChanged(object sender, EventArgs e)
     {
-        mEditorItem.Combat.StatDiff[(int)Stat.Attack] = (int)nudStr.Value;
+        mEditorItem.Combat.StatDiff[(int)Stat.Strength] = (int)nudStr.Value;
     }
 
     private void nudMag_ValueChanged(object sender, EventArgs e)
     {
-        mEditorItem.Combat.StatDiff[(int)Stat.AbilityPower] = (int)nudMag.Value;
+        mEditorItem.Combat.StatDiff[(int)Stat.Intelligence] = (int)nudMag.Value;
     }
 
     private void nudDef_ValueChanged(object sender, EventArgs e)
     {
-        mEditorItem.Combat.StatDiff[(int)Stat.Defense] = (int)nudDef.Value;
+        mEditorItem.Combat.StatDiff[(int)Stat.Stamina] = (int)nudDef.Value;
     }
 
     private void nudMR_ValueChanged(object sender, EventArgs e)
     {
-        mEditorItem.Combat.StatDiff[(int)Stat.MagicResist] = (int)nudMR.Value;
+        mEditorItem.Combat.StatDiff[(int)Stat.Spirit] = (int)nudMR.Value;
     }
 
     private void nudSpd_ValueChanged(object sender, EventArgs e)
     {
-        mEditorItem.Combat.StatDiff[(int)Stat.Speed] = (int)nudSpd.Value;
+        mEditorItem.Combat.StatDiff[(int)Stat.Dexterity] = (int)nudSpd.Value;
     }
 
     private void nudStrPercentage_ValueChanged(object sender, EventArgs e)
     {
-        mEditorItem.Combat.PercentageStatDiff[(int)Stat.Attack] = (int)nudStrPercentage.Value;
+        mEditorItem.Combat.PercentageStatDiff[(int)Stat.Strength] = (int)nudStrPercentage.Value;
     }
 
     private void nudMagPercentage_ValueChanged(object sender, EventArgs e)
     {
-        mEditorItem.Combat.PercentageStatDiff[(int)Stat.AbilityPower] = (int)nudMagPercentage.Value;
+        mEditorItem.Combat.PercentageStatDiff[(int)Stat.Intelligence] = (int)nudMagPercentage.Value;
     }
 
     private void nudDefPercentage_ValueChanged(object sender, EventArgs e)
     {
-        mEditorItem.Combat.PercentageStatDiff[(int)Stat.Defense] = (int)nudDefPercentage.Value;
+        mEditorItem.Combat.PercentageStatDiff[(int)Stat.Stamina] = (int)nudDefPercentage.Value;
     }
 
     private void nudMRPercentage_ValueChanged(object sender, EventArgs e)
     {
-        mEditorItem.Combat.PercentageStatDiff[(int)Stat.MagicResist] = (int)nudMRPercentage.Value;
+        mEditorItem.Combat.PercentageStatDiff[(int)Stat.Spirit] = (int)nudMRPercentage.Value;
     }
 
     private void nudSpdPercentage_ValueChanged(object sender, EventArgs e)
     {
-        mEditorItem.Combat.PercentageStatDiff[(int)Stat.Speed] = (int)nudSpdPercentage.Value;
+        mEditorItem.Combat.PercentageStatDiff[(int)Stat.Dexterity] = (int)nudSpdPercentage.Value;
     }
 
     private void nudBuffDuration_ValueChanged(object sender, EventArgs e)
