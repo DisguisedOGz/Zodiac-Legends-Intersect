@@ -1,4 +1,4 @@
-﻿using Intersect.Client.Core;
+using Intersect.Client.Core;
 using Intersect.Client.Entities;
 using Intersect.Client.Entities.Events;
 using Intersect.Client.Framework.Entities;
@@ -12,6 +12,7 @@ using Intersect.Core;
 using Intersect.Enums;
 using Intersect.Framework.Core;
 using Intersect.Framework.Core.GameObjects.Items;
+using Intersect.Framework.Core.GameObjects.Maps;
 using Intersect.GameObjects;
 using Intersect.Utilities;
 using Microsoft.Extensions.Logging;
@@ -96,6 +97,16 @@ public partial class EntityBox
     public Label EnLbl;
 
     public Label EnTitle;
+
+    public ImagePanel? GoldIcon;
+
+    public Label? GoldLabel;
+
+    public Label? PkZoneLabel;
+
+    public ImagePanel? ExpOrbIcon;
+
+    public ImagePanel? LevelBadge;
 
     public IEntity? MyEntity;
 
@@ -191,6 +202,15 @@ public partial class EntityBox
         ExpTitle = new Label(EntityInfoPanel, "EXPTitle");
         ExpTitle.SetText(Strings.EntityBox.Exp);
         ExpLbl = new Label(EntityInfoPanel, "EXPLabel");
+
+        if (_isPlayerBox)
+        {
+            GoldIcon = new ImagePanel(EntityInfoPanel, "GoldIcon");
+            GoldLabel = new Label(EntityInfoPanel, "GoldLabel");
+            PkZoneLabel = new Label(EntityInfoPanel, "PkZoneLabel");
+            ExpOrbIcon = new ImagePanel(EntityInfoPanel, "ExpOrbIcon");
+            LevelBadge = new ImagePanel(EntityInfoPanel, "LevelBadge");
+        }
 
         // Target context menu with basic options.
         if (!_isPlayerBox)
@@ -441,10 +461,12 @@ public partial class EntityBox
             }
         }
 
-        //If player draw exp bar
+        //If player draw exp bar, gold, and PK zone indicator
         if (_isPlayerBox && MyEntity == Globals.Me)
         {
             UpdateXpBar(elapsedTime);
+            UpdateGold();
+            UpdatePkZone();
         }
 
         if (MyEntity.Type == EntityType.Player && MyEntity != Globals.Me)
@@ -499,6 +521,53 @@ public partial class EntityBox
         else
         {
             EntityMap.SetText(Strings.EntityBox.Map.ToString(""));
+        }
+    }
+
+    private void UpdateGold()
+    {
+        if (GoldLabel == null || MyEntity is not Player player)
+        {
+            return;
+        }
+
+        long gold = 0;
+        foreach (var slot in player.Inventory)
+        {
+            if (slot.ItemId != Guid.Empty &&
+                ItemDescriptor.TryGet(slot.ItemId, out var desc) &&
+                desc.ItemType == ItemType.Currency)
+            {
+                gold += slot.Quantity;
+            }
+        }
+
+        GoldLabel.SetText(gold.ToString("N0"));
+    }
+
+    private void UpdatePkZone()
+    {
+        if (PkZoneLabel == null)
+        {
+            return;
+        }
+
+        var zone = Globals.Me.MapInstance?.ZoneType ?? MapZone.Safe;
+        switch (zone)
+        {
+            case MapZone.Safe:
+                PkZoneLabel.SetText("NO PK");
+                PkZoneLabel.TextColor = new Color(255, 110, 224, 128);
+                break;
+            case MapZone.Arena:
+                PkZoneLabel.SetText("ARENA");
+                PkZoneLabel.TextColor = new Color(255, 255, 76, 76);
+                break;
+            case MapZone.Normal:
+            default:
+                PkZoneLabel.SetText("PK");
+                PkZoneLabel.TextColor = new Color(255, 255, 168, 64);
+                break;
         }
     }
 
