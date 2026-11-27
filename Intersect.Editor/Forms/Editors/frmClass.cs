@@ -1242,7 +1242,7 @@ public partial class FrmClass : EditorForm
 
         expGrid.Rows.Clear();
 
-        for (var i = 1; i <= Options.Instance.Player.MaxLevel; i++)
+        for (var i = 0; i <= Options.Instance.Player.MaxLevel; i++)
         {
             var index = expGrid.Rows.Add(i.ToString(), "", "");
             var row = expGrid.Rows[index];
@@ -1250,7 +1250,7 @@ public partial class FrmClass : EditorForm
             row.Cells[2].Style.SelectionBackColor = row.Cells[2].Style.BackColor;
         }
 
-        UpdateExpGridValues(1);
+        UpdateExpGridValues(0);
     }
 
     private void UpdateExpGridValues(int start, int end = -1)
@@ -1265,9 +1265,9 @@ public partial class FrmClass : EditorForm
             return;
         }
 
-        if (start < 1)
+        if (start < 0)
         {
-            start = 1;
+            start = 0;
         }
 
         for (var i = start; i <= end; i++)
@@ -1276,39 +1276,39 @@ public partial class FrmClass : EditorForm
             {
                 if (mEditorItem.ExperienceOverrides.ContainsKey(i))
                 {
-                    expGrid.Rows[i - 1].Cells[1].Value = Convert.ChangeType(
-                        mEditorItem.ExperienceOverrides[i], expGrid.Rows[i - 1].Cells[1].ValueType
+                    expGrid.Rows[i].Cells[1].Value = Convert.ChangeType(
+                        mEditorItem.ExperienceOverrides[i], expGrid.Rows[i].Cells[1].ValueType
                     );
 
-                    var style = expGrid.Rows[i - 1].Cells[1].InheritedStyle;
+                    var style = expGrid.Rows[i].Cells[1].InheritedStyle;
                     style.Font = new Font(style.Font, FontStyle.Bold);
-                    expGrid.Rows[i - 1].Cells[1].Style.ApplyStyle(style);
+                    expGrid.Rows[i].Cells[1].Style.ApplyStyle(style);
                 }
                 else
                 {
-                    expGrid.Rows[i - 1].Cells[1].Value = Convert.ChangeType(
-                        mEditorItem.ExperienceCurve.Calculate(i), expGrid.Rows[i - 1].Cells[1].ValueType
+                    expGrid.Rows[i].Cells[1].Value = Convert.ChangeType(
+                        mEditorItem.ExperienceCurve.Calculate(i), expGrid.Rows[i].Cells[1].ValueType
                     );
 
-                    expGrid.Rows[i - 1].Cells[1].Style.ApplyStyle(expGrid.Rows[i - 1].Cells[0].InheritedStyle);
+                    expGrid.Rows[i].Cells[1].Style.ApplyStyle(expGrid.Rows[i].Cells[0].InheritedStyle);
                 }
             }
             else
             {
-                expGrid.Rows[i - 1].Cells[1].Value = Convert.ChangeType(0, expGrid.Rows[i - 1].Cells[1].ValueType);
-                expGrid.Rows[i - 1].Cells[1].ReadOnly = true;
+                expGrid.Rows[i].Cells[1].Value = Convert.ChangeType(0, expGrid.Rows[i].Cells[1].ValueType);
+                expGrid.Rows[i].Cells[1].ReadOnly = true;
             }
 
-            if (i == 1)
+            if (i == 0)
             {
-                expGrid.Rows[i - 1].Cells[2].Value = Convert.ChangeType(0, expGrid.Rows[i - 1].Cells[1].ValueType);
+                expGrid.Rows[i].Cells[2].Value = Convert.ChangeType(0, expGrid.Rows[i].Cells[1].ValueType);
             }
             else
             {
-                expGrid.Rows[i - 1].Cells[2].Value = Convert.ChangeType(
-                    long.Parse(expGrid.Rows[i - 2].Cells[2].Value.ToString()) +
-                    long.Parse(expGrid.Rows[i - 2].Cells[1].Value.ToString()),
-                    expGrid.Rows[i - 1].Cells[2].ValueType
+                expGrid.Rows[i].Cells[2].Value = Convert.ChangeType(
+                    long.Parse(expGrid.Rows[i - 1].Cells[2].Value.ToString()) +
+                    long.Parse(expGrid.Rows[i - 1].Cells[1].Value.ToString()),
+                    expGrid.Rows[i].Cells[2].ValueType
                 );
             }
         }
@@ -1447,37 +1447,37 @@ public partial class FrmClass : EditorForm
         long val = 0;
         if (long.TryParse(cell.Value.ToString(), out val))
         {
-            if (val == 0 || val == mEditorItem.ExperienceCurve.Calculate(e.RowIndex + 1))
+            if (val == 0 || val == mEditorItem.ExperienceCurve.Calculate(e.RowIndex))
             {
-                if (mEditorItem.ExperienceOverrides.ContainsKey(e.RowIndex + 1))
+                if (mEditorItem.ExperienceOverrides.ContainsKey(e.RowIndex))
                 {
-                    mEditorItem.ExperienceOverrides.Remove(e.RowIndex + 1);
+                    mEditorItem.ExperienceOverrides.Remove(e.RowIndex);
                 }
             }
             else
             {
-                if (!mEditorItem.ExperienceOverrides.ContainsKey(e.RowIndex + 1))
+                if (!mEditorItem.ExperienceOverrides.ContainsKey(e.RowIndex))
                 {
-                    mEditorItem.ExperienceOverrides.Add(e.RowIndex + 1, val);
+                    mEditorItem.ExperienceOverrides.Add(e.RowIndex, val);
                 }
                 else
                 {
-                    mEditorItem.ExperienceOverrides[e.RowIndex + 1] = val;
+                    mEditorItem.ExperienceOverrides[e.RowIndex] = val;
                 }
             }
 
-            UpdateExpGridValues(e.RowIndex + 1);
+            UpdateExpGridValues(e.RowIndex);
         }
         else
         {
-            UpdateExpGridValues(e.RowIndex + 1, e.RowIndex + 2);
+            UpdateExpGridValues(e.RowIndex, e.RowIndex + 1);
         }
     }
 
     private void btnResetExpGrid_Click(object sender, EventArgs e)
     {
         mEditorItem.ExperienceOverrides.Clear();
-        UpdateExpGridValues(1);
+        UpdateExpGridValues(0);
     }
 
     private void expGrid_KeyDown(object sender, KeyEventArgs e)
@@ -1488,7 +1488,7 @@ public partial class FrmClass : EditorForm
             {
                 if (!expGrid.CurrentCell.IsInEditMode && expGrid.CurrentCell.ReadOnly == false)
                 {
-                    var level = expGrid.CurrentCell.RowIndex + 1;
+                    var level = expGrid.CurrentCell.RowIndex;
                     if (mEditorItem.ExperienceOverrides.ContainsKey(level))
                     {
                         mEditorItem.ExperienceOverrides.Remove(level);

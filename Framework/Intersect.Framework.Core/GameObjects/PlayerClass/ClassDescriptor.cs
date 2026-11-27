@@ -11,7 +11,7 @@ namespace Intersect.Framework.Core.GameObjects.PlayerClass;
 
 public partial class ClassDescriptor : DatabaseObject<ClassDescriptor>, IFolderable
 {
-    public const long DEFAULT_BASE_EXPERIENCE = 100;
+    public const long DEFAULT_BASE_EXPERIENCE = 50;
 
     public const long DEFAULT_EXPERIENCE_INCREASE = 50;
 

@@ -12,21 +12,21 @@ public partial class PlayerTests
             Options.EnsureCreated();
 
             yield return [1, 0, -1, true, true, 1, 1]; // Gives experience
-            yield return [1, 0, 1, true, true, 1, 0];
+            yield return [1, 0, 1, true, true, 0, 49];
             yield return [1, 1, 1, true, true, 1, 0];
 
-            yield return [1, 99, -1, true, true, 2, 0]; // Gives experience
-            yield return [1, 99, -1, true, false, 2, 0]; // Gives experience
-            yield return [1, 99, -1, false, true, 2, 0]; // Gives experience
-            yield return [1, 99, -1, false, false, 2, 0]; // Gives experience
+            yield return [1, 49, -1, true, true, 2, 0]; // Gives experience
+            yield return [1, 49, -1, true, false, 2, 0]; // Gives experience
+            yield return [1, 49, -1, false, true, 2, 0]; // Gives experience
+            yield return [1, 49, -1, false, false, 2, 0]; // Gives experience
 
-            yield return [1, 99, -2, true, true, 2, 1]; // Gives experience
-            yield return [1, 99, -2, true, false, 2, 1]; // Gives experience
-            yield return [1, 99, -2, false, true, 2, 1]; // Gives experience
-            yield return [1, 99, -2, false, false, 2, 1]; // Gives experience
+            yield return [1, 49, -2, true, true, 2, 1]; // Gives experience
+            yield return [1, 49, -2, true, false, 2, 1]; // Gives experience
+            yield return [1, 49, -2, false, true, 2, 1]; // Gives experience
+            yield return [1, 49, -2, false, false, 2, 1]; // Gives experience
 
-            yield return [2, 0, 1, true, true, 1, 99];
-            yield return [2, 0, 1, true, false, 1, 99];
+            yield return [2, 0, 1, true, true, 1, 49];
+            yield return [2, 0, 1, true, false, 1, 49];
             yield return [2, 0, 1, false, true, 2, 0];
             yield return [2, 0, 1, false, false, 2, 0];
 
@@ -35,13 +35,13 @@ public partial class PlayerTests
             yield return [2, 1, 1, false, true, 2, 0];
             yield return [2, 1, 1, false, false, 2, 0];
 
-            yield return [2, 1, 2, true, true, 1, 99];
-            yield return [2, 1, 2, true, false, 1, 99];
+            yield return [2, 1, 2, true, true, 1, 49];
+            yield return [2, 1, 2, true, false, 1, 49];
             yield return [2, 1, 2, false, true, 2, 0];
             yield return [2, 1, 2, false, false, 2, 0];
 
-            yield return [Options.Instance.Player.MaxLevel, 0, 1, true, true, Options.Instance.Player.MaxLevel - 1, 99];
-            yield return [Options.Instance.Player.MaxLevel, 1, 1000, true, true, Options.Instance.Player.MaxLevel - 10, 1];
+            yield return [Options.Instance.Player.MaxLevel, 0, 1, true, true, Options.Instance.Player.MaxLevel - 1, 49];
+            yield return [Options.Instance.Player.MaxLevel, 1, 500, true, true, Options.Instance.Player.MaxLevel - 10, 1];
         }
     }
 

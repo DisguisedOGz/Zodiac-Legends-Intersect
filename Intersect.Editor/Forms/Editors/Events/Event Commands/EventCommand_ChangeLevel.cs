@@ -16,9 +16,9 @@ public partial class EventCommandChangeLevel : UserControl
         InitializeComponent();
         mMyCommand = refCommand;
         mEventEditor = editor;
-        if (mMyCommand.Level <= 0 || mMyCommand.Level > Options.Instance.Player.MaxLevel)
+        if (mMyCommand.Level < 0 || mMyCommand.Level > Options.Instance.Player.MaxLevel)
         {
-            mMyCommand.Level = 1;
+            mMyCommand.Level = 0;
         }
 
         nudLevel.Maximum = Options.Instance.Player.MaxLevel;

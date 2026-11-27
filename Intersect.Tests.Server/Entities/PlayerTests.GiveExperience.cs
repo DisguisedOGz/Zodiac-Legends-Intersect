@@ -11,15 +11,16 @@ public partial class PlayerTests
         {
             Options.EnsureCreated();
 
+            yield return [0, 0, 50, 1, 0];
             yield return [1, 0, -1, 1, 0];
             yield return [1, 0, 1, 1, 1];
             yield return [1, 1, 1, 1, 2];
-            yield return [1, 99, 1, 2, 0];
-            yield return [1, 99, 2, 2, 1];
+            yield return [1, 49, 1, 2, 0];
+            yield return [1, 49, 2, 2, 1];
             yield return [2, 0, -1, 2, 0]; // Because GiveExperience() has no "enable losing levels" boolean
             yield return [2, 1, -1, 2, 0];
             yield return [2, 1, -2, 2, 0];  // Because GiveExperience() has no "enable losing levels" boolean
-            yield return [Options.Instance.Player.MaxLevel - 1, 1, 1000, Options.Instance.Player.MaxLevel, 901];
+            yield return [Options.Instance.Player.MaxLevel - 1, 1, 1000, Options.Instance.Player.MaxLevel, 951];
             yield return [Options.Instance.Player.MaxLevel, 1, 1000, Options.Instance.Player.MaxLevel, 1001];
         }
     }

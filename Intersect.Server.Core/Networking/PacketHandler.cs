@@ -1613,7 +1613,7 @@ internal sealed partial class PacketHandler
 
         newChar.Name = packet.Name;
         newChar.ClassId = packet.ClassId;
-        newChar.Level = 1;
+        newChar.Level = 0;
 
         if (classBase.Sprites.Count > 0)
         {
@@ -1627,6 +1627,7 @@ internal sealed partial class PacketHandler
 
         newChar.SetVital(Vital.Health, classBase.BaseVital[(int)Vital.Health]);
         newChar.SetVital(Vital.Mana, classBase.BaseVital[(int)Vital.Mana]);
+        newChar.SetVital(Vital.Energy, classBase.BaseVital[(int)Vital.Energy] > 0 ? classBase.BaseVital[(int)Vital.Energy] : Player.BasePlayerEnergy);
 
         for (var i = 0; i < Enum.GetValues<Stat>().Length; i++)
         {
@@ -1637,7 +1638,7 @@ internal sealed partial class PacketHandler
 
         for (var i = 0; i < classBase.Spells.Count; i++)
         {
-            if (classBase.Spells[i].Level <= 1)
+            if (classBase.Spells[i].Level <= newChar.Level)
             {
                 var tempSpell = new Spell(classBase.Spells[i].Id);
                 newChar.TryTeachSpell(tempSpell, false);

@@ -1213,17 +1213,18 @@ public partial class Player : Entity
     public override long GetMaxVital(int vital)
     {
         var classDescriptor = ClassDescriptor.Get(this.ClassId);
+        var effectiveLevel = Math.Max(1, Level);
         long classVital = vital == (int)Vital.Energy ? BasePlayerEnergy : 20;
         if (classDescriptor != null && vital < classDescriptor.BaseVital.Length)
         {
             if (classDescriptor.IncreasePercentage)
             {
                 classVital = (long)(classDescriptor.BaseVital[vital] *
-                                    Math.Pow(1 + (double)classDescriptor.VitalIncrease[vital] / 100, Level - 1));
+                                    Math.Pow(1 + (double)classDescriptor.VitalIncrease[vital] / 100, effectiveLevel - 1));
             }
             else
             {
-                classVital = classDescriptor.BaseVital[vital] + classDescriptor.VitalIncrease[vital] * (Level - 1);
+                classVital = classDescriptor.BaseVital[vital] + classDescriptor.VitalIncrease[vital] * (effectiveLevel - 1);
             }
         }
 
@@ -1283,12 +1284,12 @@ public partial class Player : Entity
     /// <summary>
     /// Sets the player's level to a sepecific value. Then sends all relevent data through <see cref="PacketSender"/>
     /// </summary>
-    /// <param name="newLevel">Does nothing if less than 1. Clamped to <see cref="Options"/> MaxLevel</param>
-    /// <param name="resetExperience">Unless <paramref name="newLevel"/> is zero, will reset Exp to 0 if true.</param>
+    /// <param name="newLevel">Does nothing if less than 0. Clamped to <see cref="Options"/> MaxLevel</param>
+    /// <param name="resetExperience">Will reset Exp to 0 if true.</param>
     /// <param name="sendPackets">If set to false, will not send packets or <see cref="RecalculateStatsAndPoints"/> or <see cref="UnequipInvalidItems"/>/></param>
     public void SetLevel(int newLevel, bool resetExperience = false, bool sendPackets = true)
     {
-        if (newLevel < 1)
+        if (newLevel < 0)
         {
             return;
         }
@@ -1325,7 +1326,7 @@ public partial class Player : Entity
         ClassDescriptor? classDescriptor = null;
         List<(string, Color)> messageList = [];
 
-        var targetLevel = Math.Clamp(Level + amount, 1, Options.Instance.Player.MaxLevel);
+        var targetLevel = Math.Clamp(Level + amount, 0, Options.Instance.Player.MaxLevel);
         if (amount > 0)
         {
             while (Level < targetLevel)
@@ -1450,7 +1451,7 @@ public partial class Player : Entity
         var levelsToRemove = 0;
         while (Exp < 0)
         {
-            if (enableLosingLevels && Level - levelsToRemove > 1)
+            if (enableLosingLevels && Level - levelsToRemove > 0)
             {
                 ++levelsToRemove;
                 Exp += GetExperienceToNextLevel(Level - levelsToRemove);
@@ -1977,6 +1978,7 @@ public partial class Player : Entity
     public void RecalculateStatsAndPoints()
     {
         var playerClass = ClassDescriptor.Get(ClassId);
+        var effectiveLevel = Math.Max(1, Level);
 
         if (playerClass != null)
         {
@@ -1987,11 +1989,11 @@ public partial class Player : Entity
                 //Add class stat scaling
                 if (playerClass.IncreasePercentage) //% increase per level
                 {
-                    s = (int)(s * Math.Pow(1 + (double)playerClass.StatIncrease[i] / 100, Level - 1));
+                    s = (int)(s * Math.Pow(1 + (double)playerClass.StatIncrease[i] / 100, effectiveLevel - 1));
                 }
                 else //Static value increase per level
                 {
-                    s += playerClass.StatIncrease[i] * (Level - 1);
+                    s += playerClass.StatIncrease[i] * (effectiveLevel - 1);
                 }
 
                 BaseStats[i] = s;
@@ -1999,7 +2001,7 @@ public partial class Player : Entity
 
             //Handle Changes in Points
             var currentPoints = StatPoints + StatPointAllocations.Sum();
-            var expectedPoints = playerClass.BasePoints + playerClass.PointIncrease * (Level - 1);
+            var expectedPoints = playerClass.BasePoints + playerClass.PointIncrease * (effectiveLevel - 1);
             if (expectedPoints > currentPoints)
             {
                 StatPoints += expectedPoints - currentPoints;

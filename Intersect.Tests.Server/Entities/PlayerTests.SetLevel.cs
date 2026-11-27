@@ -11,8 +11,12 @@ public partial class PlayerTests
         {
             Options.EnsureCreated();
 
-            yield return [1, 1, 0, false, 1, 1];
-            yield return [1, 1, 0, true, 1, 1];
+            yield return [1, 1, -1, false, 1, 1];
+            yield return [1, 1, -1, true, 1, 1];
+            yield return [1, 1, 0, false, 0, 1];
+            yield return [1, 1, 0, true, 0, 0];
+            yield return [0, 1, 1, false, 1, 1];
+            yield return [0, 1, 1, true, 1, 0];
             yield return [1, 1, 2, false, 2, 1];
             yield return [1, 1, 2, true, 2, 0];
             yield return [2, 1, 1, false, 1, 1];

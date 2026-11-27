@@ -90,7 +90,7 @@ namespace Intersect.Editor.Forms.Editors.Events.Event_Commands
             this.nudLevel.ForeColor = System.Drawing.Color.Gainsboro;
             this.nudLevel.Location = new System.Drawing.Point(89, 20);
             this.nudLevel.Minimum = new decimal(new int[] {
-            1,
+            0,
             0,
             0,
             0});
@@ -98,7 +98,7 @@ namespace Intersect.Editor.Forms.Editors.Events.Event_Commands
             this.nudLevel.Size = new System.Drawing.Size(164, 20);
             this.nudLevel.TabIndex = 22;
             this.nudLevel.Value = new decimal(new int[] {
-            1,
+            0,
             0,
             0,
             0});

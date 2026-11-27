@@ -71,7 +71,7 @@ public partial class ExperienceCurve
         //Formula.RegisterParameter(PARAM_GAIN, gain, true);
         //Formula.RegisterParameter(PARAM_LEVEL, level, true);
         //return Formula.Evaluate<long>();
-        return (long) Math.Floor(baseExperience * Math.Pow(gain, level - 1));
+        return (long) Math.Floor(baseExperience * Math.Pow(gain, Math.Max(0, level - 1)));
     }
 
 }
