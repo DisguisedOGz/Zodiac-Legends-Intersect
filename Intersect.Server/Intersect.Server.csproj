@@ -76,7 +76,7 @@
       <DependentUpon>OpenAPIResources.resx</DependentUpon>
     </Compile>
     <EmbeddedResource Update="Web\OpenAPIResources.resx">
-      <Generator>ResXFileCodeGenerator</Generator>
+			<Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>OpenAPIResources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
     <EmbeddedResource Update="Web\OpenAPIResources.*.resx" DependentUpon="OpenAPIResources.resx" />
