@@ -1152,7 +1152,11 @@ public static partial class Strings
 
         public static LocalizedString hpboost = @"Max HP (+{00}):";
 
-        public static LocalizedString hpregen = @"HP (%);";
+        public static LocalizedString hpregen = @"HP (%):";
+
+        public static LocalizedString energyboost = @"Max EN (+{00}):";
+
+        public static LocalizedString energyregen = @"EN (%):";
 
         public static LocalizedString learntspells = @"Spells";
 
@@ -1186,7 +1190,7 @@ public static partial class Strings
 
         public static LocalizedString regen = @"Regen";
 
-        public static LocalizedString regenhint = @"% of HP/Mana to restore per tick.
+        public static LocalizedString regenhint = @"% of HP/MP/EN to restore per tick.
 
 Tick timer saved in server config.json.";
 
@@ -3875,12 +3879,14 @@ Tick timer saved in server config.json.";
 
         public static LocalizedString regen = @"Regen";
 
-        public static LocalizedString regenhint = @"% of HP/Mana to restore per tick.
+        public static LocalizedString regenhint = @"% of HP/MP/EN to restore per tick.
 Tick timer saved in server config.json.";
 
-        public static LocalizedString hpregen = @"HP (%);";
+        public static LocalizedString hpregen = @"HP (%):";
 
         public static LocalizedString mpregen = @"MP (%):";
+
+        public static LocalizedString energyregen = @"EN (%):";
 
         public static LocalizedString name = @"Name:";
 
@@ -4600,6 +4606,8 @@ Tick timer saved in server config.json.";
 
         public static LocalizedString mpregen = @"MP (%):";
 
+        public static LocalizedString energyregen = @"EN (%):";
+
         public static LocalizedString name = @"Name:";
 
         public static LocalizedString New = @"New Npc";
@@ -4622,7 +4630,7 @@ Tick timer saved in server config.json.";
 
         public static LocalizedString regen = @"Regen";
 
-        public static LocalizedString regenhint = @"% of HP/Mana to restore per tick.
+        public static LocalizedString regenhint = @"% of HP/MP/EN to restore per tick.
 
 Tick timer saved in server config.json.";
 

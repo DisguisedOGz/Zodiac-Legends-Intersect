@@ -1,4 +1,4 @@
-﻿using DarkUI.Forms;
+using DarkUI.Forms;
 using Intersect.Editor.Content;
 using Intersect.Editor.Core;
 using Intersect.Editor.General;
@@ -184,6 +184,7 @@ public partial class FrmClass : EditorForm
             //Regen
             nudHPRegen.Value = mEditorItem.VitalRegen[(int) Vital.Health];
             nudMpRegen.Value = mEditorItem.VitalRegen[(int) Vital.Mana];
+            nudEnergyRegen.Value = mEditorItem.VitalRegen[(int) Vital.Energy];
 
             //Exp
             nudBaseExp.Value = mEditorItem.BaseExp;
@@ -389,6 +390,7 @@ public partial class FrmClass : EditorForm
         grpRegen.Text = Strings.ClassEditor.regen;
         lblHpRegen.Text = Strings.ClassEditor.hpregen;
         lblManaRegen.Text = Strings.ClassEditor.mpregen;
+        lblEnergyRegen.Text = Strings.ClassEditor.energyregen;
         lblRegenHint.Text = Strings.ClassEditor.regenhint;
 
         grpCombat.Text = Strings.ClassEditor.combat;
@@ -427,6 +429,10 @@ public partial class FrmClass : EditorForm
         );
 
         lblMpIncrease.Text = Strings.ClassEditor.mpboost.ToString(
+            rdoStaticIncrease.Checked ? "" : Strings.ClassEditor.boostpercent.ToString()
+        );
+
+        lblEnergyIncrease.Text = Strings.ClassEditor.energyboost.ToString(
             rdoStaticIncrease.Checked ? "" : Strings.ClassEditor.boostpercent.ToString()
         );
 
@@ -770,6 +776,7 @@ public partial class FrmClass : EditorForm
         {
             nudHpIncrease.Maximum = 10000;
             nudMpIncrease.Maximum = 10000;
+            nudEnergyIncrease.Maximum = 10000;
             nudStrengthIncrease.Maximum = Options.Instance.Player.MaxStat;
             nudArmorIncrease.Maximum = Options.Instance.Player.MaxStat;
             nudMagicIncrease.Maximum = Options.Instance.Player.MaxStat;
@@ -781,6 +788,7 @@ public partial class FrmClass : EditorForm
         {
             nudHpIncrease.Maximum = 100;
             nudMpIncrease.Maximum = 100;
+            nudEnergyIncrease.Maximum = 100;
             nudStrengthIncrease.Maximum = 100;
             nudArmorIncrease.Maximum = 100;
             nudMagicIncrease.Maximum = 100;
@@ -791,29 +799,38 @@ public partial class FrmClass : EditorForm
 
         nudHpIncrease.Value = Math.Min(nudHpIncrease.Maximum, mEditorItem.VitalIncrease[(int) Vital.Health]);
         nudMpIncrease.Value = Math.Min(nudMpIncrease.Maximum, mEditorItem.VitalIncrease[(int) Vital.Mana]);
+        nudEnergyIncrease.Value = Math.Min(nudEnergyIncrease.Maximum, mEditorItem.VitalIncrease[(int) Vital.Energy]);
 
         nudStrengthIncrease.Value = Math.Min(
-            nudStrengthIncrease.Maximum, mEditorItem.StatIncrease[(int) Stat.Strength]
+            nudStrengthIncrease.Maximum, (decimal) mEditorItem.StatIncrease[(int) Stat.Strength]
         );
 
-        nudArmorIncrease.Value = Math.Min(nudArmorIncrease.Maximum, mEditorItem.StatIncrease[(int) Stat.Stamina]);
+        nudArmorIncrease.Value = Math.Min(nudArmorIncrease.Maximum, (decimal) mEditorItem.StatIncrease[(int) Stat.Stamina]);
         nudMagicIncrease.Value = Math.Min(
-            nudMagicIncrease.Maximum, mEditorItem.StatIncrease[(int) Stat.Intelligence]
+            nudMagicIncrease.Maximum, (decimal) mEditorItem.StatIncrease[(int) Stat.Intelligence]
         );
 
         nudMagicResistIncrease.Value = Math.Min(
-            nudMagicResistIncrease.Maximum, mEditorItem.StatIncrease[(int) Stat.Spirit]
+            nudMagicResistIncrease.Maximum, (decimal) mEditorItem.StatIncrease[(int) Stat.Spirit]
         );
 
-        nudSpeedIncrease.Value = Math.Min(nudSpeedIncrease.Maximum, mEditorItem.StatIncrease[(int) Stat.Dexterity]);
+        nudSpeedIncrease.Value = Math.Min(nudSpeedIncrease.Maximum, (decimal) mEditorItem.StatIncrease[(int) Stat.Dexterity]);
 
-        nudLuckIncrease.Value = Math.Min(nudLuckIncrease.Maximum, mEditorItem.StatIncrease[(int) Stat.Luck]);
+        nudLuckIncrease.Value = Math.Min(nudLuckIncrease.Maximum, (decimal) mEditorItem.StatIncrease[(int) Stat.Luck]);
 
         lblHpIncrease.Text = Strings.ClassEditor.hpboost.ToString(
             rdoStaticIncrease.Checked ? "" : Strings.ClassEditor.boostpercent.ToString()
         );
 
         lblMpIncrease.Text = Strings.ClassEditor.mpboost.ToString(
+            rdoStaticIncrease.Checked ? "" : Strings.ClassEditor.boostpercent.ToString()
+        );
+
+        lblEnergyIncrease.Text = Strings.ClassEditor.energyboost.ToString(
+            rdoStaticIncrease.Checked ? "" : Strings.ClassEditor.boostpercent.ToString()
+        );
+
+        lblEnergyIncrease.Text = Strings.ClassEditor.energyboost.ToString(
             rdoStaticIncrease.Checked ? "" : Strings.ClassEditor.boostpercent.ToString()
         );
 
@@ -1035,6 +1052,12 @@ public partial class FrmClass : EditorForm
         UpdateIncreases();
     }
 
+    private void nudEnergyRegen_ValueChanged(object sender, EventArgs e)
+    {
+        mEditorItem.VitalRegen[(int) Vital.Energy] = (int) nudEnergyRegen.Value;
+        UpdateIncreases();
+    }
+
     private void nudDamage_ValueChanged(object sender, EventArgs e)
     {
         mEditorItem.Damage = (int) nudDamage.Value;
@@ -1060,39 +1083,44 @@ public partial class FrmClass : EditorForm
         mEditorItem.VitalIncrease[(int) Vital.Mana] = (int) nudMpIncrease.Value;
     }
 
+    private void nudEnergyIncrease_ValueChanged(object sender, EventArgs e)
+    {
+        mEditorItem.VitalIncrease[(int) Vital.Energy] = (int) nudEnergyIncrease.Value;
+    }
+
     private void nudArmorIncrease_ValueChanged(object sender, EventArgs e)
     {
-        mEditorItem.StatIncrease[(int) Stat.Stamina] = (int) nudArmorIncrease.Value;
+        mEditorItem.StatIncrease[(int) Stat.Stamina] = (double) nudArmorIncrease.Value;
         UpdateIncreases();
     }
 
     private void nudMagicResistIncrease_ValueChanged(object sender, EventArgs e)
     {
-        mEditorItem.StatIncrease[(int) Stat.Spirit] = (int) nudMagicResistIncrease.Value;
+        mEditorItem.StatIncrease[(int) Stat.Spirit] = (double) nudMagicResistIncrease.Value;
         UpdateIncreases();
     }
 
     private void nudStrengthIncrease_ValueChanged(object sender, EventArgs e)
     {
-        mEditorItem.StatIncrease[(int) Stat.Strength] = (int) nudStrengthIncrease.Value;
+        mEditorItem.StatIncrease[(int) Stat.Strength] = (double) nudStrengthIncrease.Value;
         UpdateIncreases();
     }
 
     private void nudMagicIncrease_ValueChanged(object sender, EventArgs e)
     {
-        mEditorItem.StatIncrease[(int) Stat.Intelligence] = (int) nudMagicIncrease.Value;
+        mEditorItem.StatIncrease[(int) Stat.Intelligence] = (double) nudMagicIncrease.Value;
         UpdateIncreases();
     }
 
     private void nudSpeedIncrease_ValueChanged(object sender, EventArgs e)
     {
-        mEditorItem.StatIncrease[(int) Stat.Dexterity] = (int) nudSpeedIncrease.Value;
+        mEditorItem.StatIncrease[(int) Stat.Dexterity] = (double) nudSpeedIncrease.Value;
         UpdateIncreases();
     }
 
     private void nudLuckIncrease_ValueChanged(object sender, EventArgs e)
     {
-        mEditorItem.StatIncrease[(int) Stat.Luck] = (int) nudLuckIncrease.Value;
+        mEditorItem.StatIncrease[(int) Stat.Luck] = (double) nudLuckIncrease.Value;
         UpdateIncreases();
     }
 

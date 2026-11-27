@@ -1,4 +1,4 @@
-﻿using System.ComponentModel;
+using System.ComponentModel;
 using System.Drawing.Imaging;
 using DarkUI.Forms;
 using Intersect.Editor.Content;
@@ -194,6 +194,7 @@ public partial class FrmNpc : EditorForm
         grpRegen.Text = Strings.NpcEditor.regen;
         lblHpRegen.Text = Strings.NpcEditor.hpregen;
         lblManaRegen.Text = Strings.NpcEditor.mpregen;
+        lblEnergyRegen.Text = Strings.NpcEditor.energyregen;
         lblRegenHint.Text = Strings.NpcEditor.regenhint;
 
         grpSpells.Text = Strings.NpcEditor.spells;
@@ -333,6 +334,7 @@ public partial class FrmNpc : EditorForm
             //Regen
             nudHpRegen.Value = mEditorItem.VitalRegen[(int)Vital.Health];
             nudMpRegen.Value = mEditorItem.VitalRegen[(int)Vital.Mana];
+            nudEnergyRegen.Value = mEditorItem.VitalRegen[(int)Vital.Energy];
 
             // Add the spells to the list
             lstSpells.Items.Clear();
@@ -843,6 +845,11 @@ public partial class FrmNpc : EditorForm
     private void nudMpRegen_ValueChanged(object sender, EventArgs e)
     {
         mEditorItem.VitalRegen[(int)Vital.Mana] = (int)nudMpRegen.Value;
+    }
+
+    private void nudEnergyRegen_ValueChanged(object sender, EventArgs e)
+    {
+        mEditorItem.VitalRegen[(int)Vital.Energy] = (int)nudEnergyRegen.Value;
     }
 
     private void chkAggressive_CheckedChanged(object sender, EventArgs e)

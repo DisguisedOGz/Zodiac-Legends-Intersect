@@ -140,9 +140,11 @@ namespace Intersect.Editor.Forms.Editors
             nudEffectPercent = new DarkNumericUpDown();
             grpRegen = new DarkGroupBox();
             nudMpRegen = new DarkNumericUpDown();
+            nudEnergyRegen = new DarkNumericUpDown();
             nudHPRegen = new DarkNumericUpDown();
             lblHpRegen = new Label();
             lblManaRegen = new Label();
+            lblEnergyRegen = new Label();
             lblRegenHint = new Label();
             grpVitalBonuses = new DarkGroupBox();
             lblPercentage2 = new Label();
@@ -275,6 +277,7 @@ namespace Intersect.Editor.Forms.Editors
             ((ISupportInitialize)nudEffectPercent).BeginInit();
             grpRegen.SuspendLayout();
             ((ISupportInitialize)nudMpRegen).BeginInit();
+            ((ISupportInitialize)nudEnergyRegen).BeginInit();
             ((ISupportInitialize)nudHPRegen).BeginInit();
             grpVitalBonuses.SuspendLayout();
             ((ISupportInitialize)nudMPPercentage).BeginInit();
@@ -1790,10 +1793,12 @@ namespace Intersect.Editor.Forms.Editors
             // 
             grpRegen.BackColor = System.Drawing.Color.FromArgb(45, 45, 48);
             grpRegen.BorderColor = System.Drawing.Color.FromArgb(90, 90, 90);
+            grpRegen.Controls.Add(nudEnergyRegen);
             grpRegen.Controls.Add(nudMpRegen);
             grpRegen.Controls.Add(nudHPRegen);
             grpRegen.Controls.Add(lblHpRegen);
             grpRegen.Controls.Add(lblManaRegen);
+            grpRegen.Controls.Add(lblEnergyRegen);
             grpRegen.Controls.Add(lblRegenHint);
             grpRegen.ForeColor = System.Drawing.Color.Gainsboro;
             grpRegen.Location = new System.Drawing.Point(16, 246);
@@ -1805,14 +1810,26 @@ namespace Intersect.Editor.Forms.Editors
             grpRegen.TabStop = false;
             grpRegen.Text = "Regen";
             // 
+            // nudEnergyRegen
+            // 
+            nudEnergyRegen.BackColor = System.Drawing.Color.FromArgb(69, 73, 74);
+            nudEnergyRegen.ForeColor = System.Drawing.Color.Gainsboro;
+            nudEnergyRegen.Location = new System.Drawing.Point(208, 42);
+            nudEnergyRegen.Margin = new Padding(4, 3, 4, 3);
+            nudEnergyRegen.Name = "nudEnergyRegen";
+            nudEnergyRegen.Size = new Size(88, 23);
+            nudEnergyRegen.TabIndex = 32;
+            nudEnergyRegen.Value = new decimal(new int[] { 0, 0, 0, 0 });
+            nudEnergyRegen.ValueChanged += nudEnergyRegen_ValueChanged;
+            // 
             // nudMpRegen
             // 
             nudMpRegen.BackColor = System.Drawing.Color.FromArgb(69, 73, 74);
             nudMpRegen.ForeColor = System.Drawing.Color.Gainsboro;
-            nudMpRegen.Location = new System.Drawing.Point(155, 40);
+            nudMpRegen.Location = new System.Drawing.Point(109, 42);
             nudMpRegen.Margin = new Padding(4, 3, 4, 3);
             nudMpRegen.Name = "nudMpRegen";
-            nudMpRegen.Size = new Size(112, 23);
+            nudMpRegen.Size = new Size(88, 23);
             nudMpRegen.TabIndex = 31;
             nudMpRegen.Value = new decimal(new int[] { 0, 0, 0, 0 });
             nudMpRegen.ValueChanged += nudMpRegen_ValueChanged;
@@ -1821,10 +1838,10 @@ namespace Intersect.Editor.Forms.Editors
             // 
             nudHPRegen.BackColor = System.Drawing.Color.FromArgb(69, 73, 74);
             nudHPRegen.ForeColor = System.Drawing.Color.Gainsboro;
-            nudHPRegen.Location = new System.Drawing.Point(13, 42);
+            nudHPRegen.Location = new System.Drawing.Point(10, 42);
             nudHPRegen.Margin = new Padding(4, 3, 4, 3);
             nudHPRegen.Name = "nudHPRegen";
-            nudHPRegen.Size = new Size(112, 23);
+            nudHPRegen.Size = new Size(88, 23);
             nudHPRegen.TabIndex = 30;
             nudHPRegen.Value = new decimal(new int[] { 0, 0, 0, 0 });
             nudHPRegen.ValueChanged += nudHPRegen_ValueChanged;
@@ -1842,12 +1859,22 @@ namespace Intersect.Editor.Forms.Editors
             // lblManaRegen
             // 
             lblManaRegen.AutoSize = true;
-            lblManaRegen.Location = new System.Drawing.Point(155, 22);
+            lblManaRegen.Location = new System.Drawing.Point(105, 22);
             lblManaRegen.Margin = new Padding(2, 0, 2, 0);
             lblManaRegen.Name = "lblManaRegen";
             lblManaRegen.Size = new Size(61, 15);
             lblManaRegen.TabIndex = 27;
             lblManaRegen.Text = "Mana: (%)";
+            // 
+            // lblEnergyRegen
+            // 
+            lblEnergyRegen.AutoSize = true;
+            lblEnergyRegen.Location = new System.Drawing.Point(204, 22);
+            lblEnergyRegen.Margin = new Padding(2, 0, 2, 0);
+            lblEnergyRegen.Name = "lblEnergyRegen";
+            lblEnergyRegen.Size = new Size(55, 15);
+            lblEnergyRegen.TabIndex = 28;
+            lblEnergyRegen.Text = "EN (%):";
             // 
             // lblRegenHint
             // 
@@ -3170,6 +3197,7 @@ namespace Intersect.Editor.Forms.Editors
             grpRegen.ResumeLayout(false);
             grpRegen.PerformLayout();
             ((ISupportInitialize)nudMpRegen).EndInit();
+        ((ISupportInitialize)nudEnergyRegen).EndInit();
             ((ISupportInitialize)nudHPRegen).EndInit();
             grpVitalBonuses.ResumeLayout(false);
             grpVitalBonuses.PerformLayout();
@@ -3362,9 +3390,11 @@ namespace Intersect.Editor.Forms.Editors
         private Label lblPlus6;
         private DarkGroupBox grpRegen;
         private DarkNumericUpDown nudMpRegen;
+        private DarkNumericUpDown nudEnergyRegen;
         private DarkNumericUpDown nudHPRegen;
         private Label lblHpRegen;
         private Label lblManaRegen;
+        private Label lblEnergyRegen;
         private Label lblRegenHint;
         private DarkComboBox cmbCooldownGroup;
         private Label lblCooldownGroup;

@@ -279,6 +279,7 @@ public partial class FrmItem : EditorForm
         grpRegen.Text = Strings.ItemEditor.regen;
         lblHpRegen.Text = Strings.ItemEditor.hpregen;
         lblManaRegen.Text = Strings.ItemEditor.mpregen;
+        lblEnergyRegen.Text = Strings.ItemEditor.energyregen;
         lblRegenHint.Text = Strings.ItemEditor.regenhint;
 
         grpAttackSpeed.Text = Strings.ItemEditor.attackspeed;
@@ -381,8 +382,9 @@ public partial class FrmItem : EditorForm
             nudHPPercentage.Value = mEditorItem.PercentageVitalsGiven[0];
             nudMPPercentage.Value = mEditorItem.PercentageVitalsGiven[1];
             nudEnergyPercentage.Value = mEditorItem.PercentageVitalsGiven[(int)Vital.Energy];
-            nudHPRegen.Value = mEditorItem.VitalsRegen[0];
-            nudMpRegen.Value = mEditorItem.VitalsRegen[1];
+            nudHPRegen.Value = mEditorItem.VitalsRegen[(int)Vital.Health];
+            nudMpRegen.Value = mEditorItem.VitalsRegen[(int)Vital.Mana];
+            nudEnergyRegen.Value = mEditorItem.VitalsRegen[(int)Vital.Energy];
 
             nudDamage.Value = mEditorItem.Damage;
             nudCritChance.Value = mEditorItem.CritChance;
@@ -1044,7 +1046,12 @@ public partial class FrmItem : EditorForm
 
     private void nudMpRegen_ValueChanged(object sender, EventArgs e)
     {
-        mEditorItem.VitalsRegen[1] = (int)nudMpRegen.Value;
+        mEditorItem.VitalsRegen[(int)Vital.Mana] = (int)nudMpRegen.Value;
+    }
+
+    private void nudEnergyRegen_ValueChanged(object sender, EventArgs e)
+    {
+        mEditorItem.VitalsRegen[(int)Vital.Energy] = (int)nudEnergyRegen.Value;
     }
 
     private void cmbEquipmentAnimation_SelectedIndexChanged(object sender, EventArgs e)

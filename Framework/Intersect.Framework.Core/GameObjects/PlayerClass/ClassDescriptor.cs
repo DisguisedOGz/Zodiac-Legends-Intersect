@@ -86,7 +86,7 @@ public partial class ClassDescriptor : DatabaseObject<ClassDescriptor>, IFoldera
     }
 
     [JsonProperty(nameof(StatIncrease)), NotMapped]
-    public IReadOnlyDictionary<Stat, int> StatIncreaseLookup
+    public IReadOnlyDictionary<Stat, double> StatIncreaseLookup
     {
         get =>
             StatIncrease.Select((statValue, index) => (statValue, index))
@@ -119,7 +119,7 @@ public partial class ClassDescriptor : DatabaseObject<ClassDescriptor>, IFoldera
     public List<ClassSprite> Sprites { get; set; } = [];
 
     [NotMapped, JsonIgnore]
-    public int[] StatIncrease { get; set; } = new int[Enum.GetValues<Stat>().Length];
+    public double[] StatIncrease { get; set; } = new double[Enum.GetValues<Stat>().Length];
 
     [NotMapped, JsonIgnore]
     public long[] VitalIncrease { get; set; } = new long[Enum.GetValues<Vital>().Length];
@@ -283,8 +283,8 @@ public partial class ClassDescriptor : DatabaseObject<ClassDescriptor>, IFoldera
     [Column("StatIncreases")]
     public string StatIncreaseJson
     {
-        get => DatabaseUtils.SaveIntArray(StatIncrease, Enum.GetValues<Stat>().Length);
-        set => StatIncrease = DatabaseUtils.LoadIntArray(value, Enum.GetValues<Stat>().Length);
+        get => DatabaseUtils.SaveDoubleArray(StatIncrease, Enum.GetValues<Stat>().Length);
+        set => StatIncrease = DatabaseUtils.LoadDoubleArray(value, Enum.GetValues<Stat>().Length);
     }
 
     //Vital Increases (per level0

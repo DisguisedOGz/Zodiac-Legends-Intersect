@@ -133,9 +133,11 @@ namespace Intersect.Editor.Forms.Editors
             chkAggressive = new DarkCheckBox();
             grpRegen = new DarkGroupBox();
             nudMpRegen = new DarkNumericUpDown();
+            nudEnergyRegen = new DarkNumericUpDown();
             nudHpRegen = new DarkNumericUpDown();
             lblHpRegen = new Label();
             lblManaRegen = new Label();
+            lblEnergyRegen = new Label();
             lblRegenHint = new Label();
             grpDrops = new DarkGroupBox();
             nudDropMinAmount = new DarkNumericUpDown();
@@ -217,6 +219,7 @@ namespace Intersect.Editor.Forms.Editors
             grpConditions.SuspendLayout();
             grpRegen.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)nudMpRegen).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)nudEnergyRegen).BeginInit();
             ((System.ComponentModel.ISupportInitialize)nudHpRegen).BeginInit();
             grpDrops.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)nudDropMinAmount).BeginInit();
@@ -1576,10 +1579,12 @@ namespace Intersect.Editor.Forms.Editors
             // 
             grpRegen.BackColor = System.Drawing.Color.FromArgb(45, 45, 48);
             grpRegen.BorderColor = System.Drawing.Color.FromArgb(90, 90, 90);
+            grpRegen.Controls.Add(nudEnergyRegen);
             grpRegen.Controls.Add(nudMpRegen);
             grpRegen.Controls.Add(nudHpRegen);
             grpRegen.Controls.Add(lblHpRegen);
             grpRegen.Controls.Add(lblManaRegen);
+            grpRegen.Controls.Add(lblEnergyRegen);
             grpRegen.Controls.Add(lblRegenHint);
             grpRegen.ForeColor = System.Drawing.Color.Gainsboro;
             grpRegen.Location = new System.Drawing.Point(259, 6);
@@ -1591,14 +1596,26 @@ namespace Intersect.Editor.Forms.Editors
             grpRegen.TabStop = false;
             grpRegen.Text = "Regen";
             // 
+            // nudEnergyRegen
+            // 
+            nudEnergyRegen.BackColor = System.Drawing.Color.FromArgb(69, 73, 74);
+            nudEnergyRegen.ForeColor = System.Drawing.Color.Gainsboro;
+            nudEnergyRegen.Location = new System.Drawing.Point(180, 47);
+            nudEnergyRegen.Margin = new Padding(4, 3, 4, 3);
+            nudEnergyRegen.Name = "nudEnergyRegen";
+            nudEnergyRegen.Size = new Size(78, 23);
+            nudEnergyRegen.TabIndex = 32;
+            nudEnergyRegen.Value = new decimal(new int[] { 0, 0, 0, 0 });
+            nudEnergyRegen.ValueChanged += nudEnergyRegen_ValueChanged;
+            // 
             // nudMpRegen
             // 
             nudMpRegen.BackColor = System.Drawing.Color.FromArgb(69, 73, 74);
             nudMpRegen.ForeColor = System.Drawing.Color.Gainsboro;
-            nudMpRegen.Location = new System.Drawing.Point(140, 47);
+            nudMpRegen.Location = new System.Drawing.Point(95, 47);
             nudMpRegen.Margin = new Padding(4, 3, 4, 3);
             nudMpRegen.Name = "nudMpRegen";
-            nudMpRegen.Size = new Size(117, 23);
+            nudMpRegen.Size = new Size(78, 23);
             nudMpRegen.TabIndex = 31;
             nudMpRegen.Value = new decimal(new int[] { 0, 0, 0, 0 });
             nudMpRegen.ValueChanged += nudMpRegen_ValueChanged;
@@ -1607,10 +1624,10 @@ namespace Intersect.Editor.Forms.Editors
             // 
             nudHpRegen.BackColor = System.Drawing.Color.FromArgb(69, 73, 74);
             nudHpRegen.ForeColor = System.Drawing.Color.Gainsboro;
-            nudHpRegen.Location = new System.Drawing.Point(13, 47);
+            nudHpRegen.Location = new System.Drawing.Point(10, 47);
             nudHpRegen.Margin = new Padding(4, 3, 4, 3);
             nudHpRegen.Name = "nudHpRegen";
-            nudHpRegen.Size = new Size(117, 23);
+            nudHpRegen.Size = new Size(78, 23);
             nudHpRegen.TabIndex = 30;
             nudHpRegen.Value = new decimal(new int[] { 0, 0, 0, 0 });
             nudHpRegen.ValueChanged += nudHpRegen_ValueChanged;
@@ -1628,12 +1645,22 @@ namespace Intersect.Editor.Forms.Editors
             // lblManaRegen
             // 
             lblManaRegen.AutoSize = true;
-            lblManaRegen.Location = new System.Drawing.Point(136, 25);
+            lblManaRegen.Location = new System.Drawing.Point(94, 25);
             lblManaRegen.Margin = new Padding(2, 0, 2, 0);
             lblManaRegen.Name = "lblManaRegen";
             lblManaRegen.Size = new Size(61, 15);
             lblManaRegen.TabIndex = 27;
             lblManaRegen.Text = "Mana: (%)";
+            // 
+            // lblEnergyRegen
+            // 
+            lblEnergyRegen.AutoSize = true;
+            lblEnergyRegen.Location = new System.Drawing.Point(179, 25);
+            lblEnergyRegen.Margin = new Padding(2, 0, 2, 0);
+            lblEnergyRegen.Name = "lblEnergyRegen";
+            lblEnergyRegen.Size = new Size(55, 15);
+            lblEnergyRegen.TabIndex = 28;
+            lblEnergyRegen.Text = "EN (%):";
             // 
             // lblRegenHint
             // 
@@ -2258,6 +2285,7 @@ namespace Intersect.Editor.Forms.Editors
             grpRegen.ResumeLayout(false);
             grpRegen.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)nudMpRegen).EndInit();
+        ((System.ComponentModel.ISupportInitialize)nudEnergyRegen).EndInit();
             ((System.ComponentModel.ISupportInitialize)nudHpRegen).EndInit();
             grpDrops.ResumeLayout(false);
             grpDrops.PerformLayout();
@@ -2361,9 +2389,11 @@ namespace Intersect.Editor.Forms.Editors
         private System.Windows.Forms.Label lblDropItem;
         private DarkGroupBox grpRegen;
         private DarkNumericUpDown nudMpRegen;
+        private DarkNumericUpDown nudEnergyRegen;
         private DarkNumericUpDown nudHpRegen;
         private System.Windows.Forms.Label lblHpRegen;
         private System.Windows.Forms.Label lblManaRegen;
+        private System.Windows.Forms.Label lblEnergyRegen;
         private System.Windows.Forms.Label lblRegenHint;
         private DarkGroupBox grpCommonEvents;
         private DarkGroupBox grpBehavior;

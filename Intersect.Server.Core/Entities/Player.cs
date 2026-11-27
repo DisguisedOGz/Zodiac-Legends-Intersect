@@ -1984,19 +1984,19 @@ public partial class Player : Entity
         {
             for (var i = 0; i < Enum.GetValues<Stat>().Length; i++)
             {
-                var s = playerClass.BaseStat[i];
+                double s = playerClass.BaseStat[i];
 
                 //Add class stat scaling
                 if (playerClass.IncreasePercentage) //% increase per level
                 {
-                    s = (int)(s * Math.Pow(1 + (double)playerClass.StatIncrease[i] / 100, effectiveLevel - 1));
+                    s = s * Math.Pow(1 + playerClass.StatIncrease[i] / 100.0, effectiveLevel - 1);
                 }
                 else //Static value increase per level
                 {
                     s += playerClass.StatIncrease[i] * (effectiveLevel - 1);
                 }
 
-                BaseStats[i] = s;
+                BaseStats[i] = (int)Math.Floor(s);
             }
 
             //Handle Changes in Points

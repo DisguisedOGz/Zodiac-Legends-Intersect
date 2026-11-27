@@ -1,4 +1,4 @@
-﻿using Newtonsoft.Json;
+using Newtonsoft.Json;
 
 namespace Intersect.Utilities;
 
@@ -83,6 +83,36 @@ public static partial class DatabaseUtils
         array ??= new long[arrayLen];
 
         var output = new List<long>();
+        for (var i = 0; i < arrayLen; i++)
+        {
+            output.Add(i < array.Length ? array[i] : 0);
+        }
+
+        return JsonConvert.SerializeObject(output);
+    }
+
+    public static double[] LoadDoubleArray(string json, int arrayLen)
+    {
+        var output = new double[arrayLen];
+        var jsonList = json != null ? JsonConvert.DeserializeObject<List<double>>(json) : new List<double>();
+        if (jsonList == null)
+        {
+            return output;
+        }
+
+        for (var i = 0; i < arrayLen && i < jsonList.Count; i++)
+        {
+            output[i] = jsonList[i];
+        }
+
+        return output;
+    }
+
+    public static string SaveDoubleArray(double[] array, int arrayLen)
+    {
+        array ??= new double[arrayLen];
+
+        var output = new List<double>();
         for (var i = 0; i < arrayLen; i++)
         {
             output.Add(i < array.Length ? array[i] : 0);
